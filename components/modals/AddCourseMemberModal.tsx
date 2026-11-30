@@ -56,11 +56,11 @@ export default function AddCourseMemberModal({ courseId, canAssignRole, isOpen, 
     };
 
     const { mutate, isPending } = useMutation({
-        mutationFn: (data: AddCourseMemberRequest) => courseMemberApi.addMember(courseId, data),
+        mutationFn: (data: AddCourseMemberRequest) => courseMemberApi.add(courseId, data),
         onSuccess: async () => {
             await Promise.all([
                 queryClient.invalidateQueries({ queryKey: courseMemberKeys.list(courseId) }),
-                queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId), exact: true }),
+                queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId) }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.lists() }),
                 queryClient.invalidateQueries({ queryKey: studentKeys.lists() }),
             ]);

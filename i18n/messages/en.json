@@ -70,7 +70,8 @@
     "writing": {
         "breadcrumbs": {
             "practices": "Practice",
-            "writing": "Writing"
+            "writing": "Writing",
+            "essay": "Essay"
         },
         "title": "Writing",
         "subtitle": "Pick a prompt to write. AI grades it on 4 criteria as soon as you submit.",
@@ -173,7 +174,7 @@
         "breadcrumbs": {
             "courses": "Courses",
             "detail": "Course Detail",
-            "writingAssignment": "Writing assignment"
+            "essay": "Essay"
         },
         "tabs": { 
             "weeks": "Weeks", 

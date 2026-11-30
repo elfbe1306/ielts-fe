@@ -28,7 +28,7 @@ export default function CourseHeader() {
     const [isUpdateModalOpen, setIsUpdateModalOpen] = useState<boolean>(false);
 
     const { mutateAsync } = useMutation({
-        mutationFn: () => courseApi.deleteCourse(courseId),
+        mutationFn: () => courseApi.delete(courseId),
         onSuccess: () => {
             message.success(t("deleteSuccess"));
             router.replace(ROUTES.courses);

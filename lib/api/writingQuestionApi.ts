@@ -28,6 +28,8 @@ export const writingQuestionApi = {
 
     list: (params: WritingQuestionListParams) => http.get<WritingQuestionListResponse>(`/api/writing-questions?${buildQuery(params)}`),
 
+    get: (id: string) => http.get<WritingQuestion>(`/api/writing-questions/${id}`),
+
     update: (id: string, payload: UpdateWritingQuestionRequest) => {
         const formData = new FormData();
         if (payload.title !== undefined) formData.append("title", payload.title);

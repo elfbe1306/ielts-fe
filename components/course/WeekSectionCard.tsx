@@ -14,6 +14,7 @@ import { courseKeys } from "@/lib/queries/courseQueries";
 import UpdateWeekSectionModal from "../modals/UpdateWeekSectionModal";
 import CreateWritingAssignmentModal from "../modals/CreateWritingAssignmentModal";
 import AssignmentList from "./AssignmentList";
+import { weekSectionKeys } from "@/lib/queries/weekSectionQueries";
 
 type WeekSectionCardProps = {
     courseId: string;
@@ -33,9 +34,10 @@ export default function WeekSectionCard({ courseId, weekSection } : WeekSectionC
     const [isCreateWritingAssignmentModalOpen, setIsCreateWritingAssignmentModalOpen] = useState<boolean>(false);
 
     const { mutateAsync } = useMutation({
-        mutationFn: () => weekSectionApi.deleteWeekSection(courseId, weekSection.id),
+        mutationFn: () => weekSectionApi.delete(courseId, weekSection.id),
         onSuccess: async () => {
             await Promise.all([
+                queryClient.invalidateQueries({ queryKey: weekSectionKeys.list(courseId) }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId) }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.lists() }),
             ]);

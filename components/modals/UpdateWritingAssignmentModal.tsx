@@ -58,7 +58,7 @@ export default function UpdateWritingAssignmentModal({ courseId, assignment, isO
     }
 
     const { mutate, isPending } = useMutation({
-        mutationFn: (data: UpdateWritingAssignmentRequest) => writingAssignmentApi.updateWritingAssignment(courseId, assignment.id, data),
+        mutationFn: (data: UpdateWritingAssignmentRequest) => writingAssignmentApi.update(courseId, assignment.id, data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: weekSectionKeys.list(courseId) });
             message.success(t("updateSuccess"));

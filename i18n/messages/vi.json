@@ -70,7 +70,8 @@
     "writing": {
         "breadcrumbs": {
             "practices": "Luyện tập",
-            "writing": "Writing"
+            "writing": "Writing",
+            "essay": "Bài viết"
         },
         "title": "Writing",
         "subtitle": "Chọn một đề để viết. AI chấm theo 4 tiêu chí ngay khi bạn nộp.",
@@ -173,7 +174,7 @@
         "breadcrumbs": {
             "courses": "Khoá học",
             "detail": "Chi tiết khoá học",
-            "writingAssignment": "Bài tập viết"
+            "essay": "Bài viết"
         },
         "tabs": { 
             "weeks": "Tuần học", 

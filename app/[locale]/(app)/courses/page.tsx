@@ -28,12 +28,12 @@ export default function CoursesPage() {
 
     const teacherQuery = useQuery({
         ...courseQueries.list(params),
-        enabled: isTeacher,
+        enabled: !!user && isTeacher,
     });
 
     const studentQuery = useQuery({
         ...enrolledCourseQueries.list(params),
-        enabled: !isTeacher,
+        enabled: !!user && !isTeacher,
     });
 
     const { data, isLoading, isPlaceholderData, error } = isTeacher ? teacherQuery : studentQuery;
@@ -142,7 +142,7 @@ export default function CoursesPage() {
 
             {isTeacher && isCreateModalOpen && (
                 <CreateCourseModal
-                    isOpen={isCreateModalOpen} 
+                    isOpen={isCreateModalOpen}
                     onClose={() => setIsCreateModalOpen(false)}
                 />
             )}

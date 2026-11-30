@@ -70,7 +70,7 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
     };
 
     const { mutate, isPending } = useMutation({
-        mutationFn: (data: CreateWritingAssignmentRequest) => writingAssignmentApi.createWritingAssignment(courseId, weekSectionId, data),
+        mutationFn: (data: CreateWritingAssignmentRequest) => writingAssignmentApi.create(courseId, weekSectionId, data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: weekSectionKeys.list(courseId) });
             message.success(t("createSuccess"));

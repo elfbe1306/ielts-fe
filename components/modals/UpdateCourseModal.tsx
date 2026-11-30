@@ -51,7 +51,7 @@ export default function UpdateCourseModal({ course, isOpen, onClose } : UpdateCo
     }, [name, session, minStudents, maxStudents, startDate, course]);
 
     const { mutate, isPending } = useMutation({
-        mutationFn: (data: UpdateCourseRequest) => courseApi.updateCourse(course.id, data),
+        mutationFn: (data: UpdateCourseRequest) => courseApi.update(course.id, data),
         onSuccess: async () => {
             await Promise.all([
                 queryClient.invalidateQueries({ queryKey: courseKeys.detail(course.id), exact: true }),

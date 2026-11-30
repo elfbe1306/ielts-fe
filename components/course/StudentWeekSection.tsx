@@ -1,14 +1,14 @@
 import { useTranslations } from "next-intl";
 import StudentWeekSectionCard from "./StudentWeekSectionCard";
 import { useParams } from "next/navigation";
-import { enrolledWeekSectionQueries } from "@/lib/queries/weekSectionQueries";
 import { useQuery } from "@tanstack/react-query";
+import { weekSectionQueries } from "@/lib/queries/weekSectionQueries";
 
 export default function StudentWeekSection() {
     const { courseId } = useParams<{ courseId: string; }>();
     const t = useTranslations("courseDetail.weekSection");
 
-    const { data: weekSections = [], isLoading } = useQuery(enrolledWeekSectionQueries.list(courseId));
+    const { data: weekSections = [], isLoading } = useQuery(weekSectionQueries.list(courseId));
 
     if (isLoading) {
         return <div className="h-32 animate-pulse rounded-2xl border border-border bg-surface" />;

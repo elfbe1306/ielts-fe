@@ -9,6 +9,7 @@ export const ROUTES = {
         listening: "/practices/listening",
         reading: "/practices/reading",
         writing: "/practices/writing",
+        writingQuestion: (questionId: string) => `/practices/writing/${questionId}`,
         speaking: "/practices/speaking",
     },
 

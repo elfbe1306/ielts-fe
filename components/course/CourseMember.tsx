@@ -35,11 +35,11 @@ export default function CourseMember({ canManage }: CourseMemberProps) {
     const { data: members = [], isLoading, error } = useQuery(courseMemberQueries.list(courseId));
 
     const { mutate: updateMember, isPending: isUpdatingMember } = useMutation({
-        mutationFn: ({ userId, data } : UpdateMemberVariables) => courseMemberApi.updateMember(courseId, userId, data),
+        mutationFn: ({ userId, data } : UpdateMemberVariables) => courseMemberApi.update(courseId, userId, data),
         onSuccess: async () => {
             await Promise.all([
                 queryClient.invalidateQueries({ queryKey: courseMemberKeys.list(courseId) }),
-                queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId), exact: true }),
+                queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId) }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.lists() }),
             ]);
             message.success(t("changeRoleSuccess"));
@@ -50,11 +50,11 @@ export default function CourseMember({ canManage }: CourseMemberProps) {
     });
 
     const { mutateAsync: deleteMember } = useMutation({
-        mutationFn: (userId: string) => courseMemberApi.deleteMember(courseId, userId),
+        mutationFn: (userId: string) => courseMemberApi.delete(courseId, userId),
         onSuccess: async () => {
             await Promise.all([
                 queryClient.invalidateQueries({ queryKey: courseMemberKeys.list(courseId) }),
-                queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId), exact: true }),
+                queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId) }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.lists() }),
                 queryClient.invalidateQueries({ queryKey: studentKeys.lists() }),
             ]);

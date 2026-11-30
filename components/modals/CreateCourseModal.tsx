@@ -41,7 +41,7 @@ export default function CreateCourseModal({ isOpen, onClose }: CreateCourseModal
     const queryClient = useQueryClient();
 
     const { mutate, isPending } = useMutation({
-        mutationFn: (data: CreateCourseRequest) => courseApi.createCourse(data),
+        mutationFn: (data: CreateCourseRequest) => courseApi.create(data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: courseKeys.lists() });
             message.success(t("createSuccess"));

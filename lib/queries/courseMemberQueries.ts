@@ -1,26 +1,22 @@
 import { queryOptions } from "@tanstack/react-query";
-import { courseKeys, enrolledCourseKeys } from "./courseQueries";
 import { courseMemberApi } from "../api/courseMemberApi";
- 
-// ===== Teacher =====
- 
+
 export const courseMemberKeys = {
-    list: (courseId: string) => [...courseKeys.detail(courseId), "members"] as const,
-    me: (courseId: string) => [...courseKeys.detail(courseId), "membership"] as const,
+    all: ["course-members"] as const,
+    list: (courseId: string) => [...courseMemberKeys.all, courseId] as const,
 }
- 
+
 export const courseMemberQueries = {
     list: (courseId: string) =>
         queryOptions({
             queryKey: courseMemberKeys.list(courseId),
-            queryFn: () => courseMemberApi.getMembers(courseId),
+            queryFn: () => courseMemberApi.list(courseId),
         }),
 }
 
-// ===== Any member =====
-
 export const myMembershipKeys = {
-    detail: (courseId: string) => [...courseKeys.detail(courseId), "membership"] as const,
+    all: ["course-membership"] as const,
+    detail: (courseId: string) => [...myMembershipKeys.all, courseId] as const,
 }
 
 export const myMembershipQueries = {
@@ -29,19 +25,5 @@ export const myMembershipQueries = {
             queryKey: myMembershipKeys.detail(courseId),
             queryFn: () => courseMemberApi.getMyMembership(courseId),
             staleTime: 5 * 60 * 1000,
-        }),
-}
- 
-// ===== Student =====
- 
-export const enrolledCourseMemberKeys = {
-    list: (courseId: string) => [...enrolledCourseKeys.detail(courseId), "members"] as const,
-}
- 
-export const enrolledCourseMemberQueries = {
-    list: (courseId: string) =>
-        queryOptions({
-            queryKey: enrolledCourseMemberKeys.list(courseId),
-            queryFn: () => courseMemberApi.getEnrolledMembers(courseId),
         }),
 }

@@ -8,7 +8,7 @@ import { formatDateDDMMYYYY } from "@/lib/utils";
 import { Progress } from "antd";
 import BookIcon from "../icons/BookIcon";
 
-type CourseCardProps = { 
+type CourseCardProps = {
     course: Course | StudentCourse;
 }
 

@@ -2,21 +2,13 @@ import { AddCourseMemberRequest, CourseMember, UpdateCourseMemberRequest } from 
 import { http } from "./http";
 
 export const courseMemberApi = {
-    // ===== Teacher =====
- 
-    getMembers: (courseId: string) => http.get<CourseMember[]>(`/api/courses/${courseId}/members`),
-
-    addMember: (courseId: string, data: AddCourseMemberRequest) => http.post<CourseMember>(`/api/courses/${courseId}/members`, data),
-
-    updateMember: (courseId: string, userId: string, data: UpdateCourseMemberRequest) => http.patch<CourseMember>(`/api/courses/${courseId}/members/${userId}`, data),
-
-    deleteMember: (courseId: string, userId: string) => http.delete<void>(`/api/courses/${courseId}/members/${userId}`),
-
-    // ===== Any member =====
+    list: (courseId: string) => http.get<CourseMember[]>(`/api/courses/${courseId}/members`),
 
     getMyMembership: (courseId: string) => http.get<CourseMember>(`/api/courses/${courseId}/members/me`),
 
-    // ===== Student =====
- 
-    getEnrolledMembers: (courseId: string) => http.get<CourseMember[]>(`/api/courses/enrolled/${courseId}/members`),
+    add: (courseId: string, data: AddCourseMemberRequest) => http.post<CourseMember>(`/api/courses/${courseId}/members`, data),
+
+    update: (courseId: string, userId: string, data: UpdateCourseMemberRequest) => http.patch<CourseMember>(`/api/courses/${courseId}/members/${userId}`, data),
+
+    delete: (courseId: string, userId: string) => http.delete<void>(`/api/courses/${courseId}/members/${userId}`),
 }

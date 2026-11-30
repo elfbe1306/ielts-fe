@@ -17,19 +17,19 @@ function buildQuery(params: CourseListParams): string {
 export const courseApi = {
     // ===== Teacher =====
 
-    createCourse: (data: CreateCourseRequest) => http.post<Course>("/api/courses", data),
+    create: (data: CreateCourseRequest) => http.post<Course>("/api/courses", data),
 
-    listCourses: (params: CourseListParams) => http.get<CourseListResponse>(`/api/courses?${buildQuery(params)}`),
+    list: (params: CourseListParams) => http.get<CourseListResponse>(`/api/courses?${buildQuery(params)}`),
 
-    getCourse: (courseId: string) => http.get<Course>(`/api/courses/${courseId}`),
+    get: (courseId: string) => http.get<Course>(`/api/courses/${courseId}`),
 
-    updateCourse: (courseId: string, data: UpdateCourseRequest) => http.patch<Course>(`/api/courses/${courseId}`, data),
+    update: (courseId: string, data: UpdateCourseRequest) => http.patch<Course>(`/api/courses/${courseId}`, data),
 
-    deleteCourse: (courseId: string) => http.delete<void>(`/api/courses/${courseId}`),
-    
+    delete: (courseId: string) => http.delete<void>(`/api/courses/${courseId}`),
+
     // ===== Student =====
 
-    getEnrolledCourses: (params: CourseListParams) => http.get<StudentCourseListResponse>(`/api/courses/enrolled?${buildQuery(params)}`),
+    listEnrolled: (params: CourseListParams) => http.get<StudentCourseListResponse>(`/api/courses/enrolled?${buildQuery(params)}`),
 
-    getEnrolledCourseById: (courseId: string) => http.get<StudentCourse>(`/api/courses/enrolled/${courseId}`),
+    getEnrolled: (courseId: string) => http.get<StudentCourse>(`/api/courses/enrolled/${courseId}`),
 }

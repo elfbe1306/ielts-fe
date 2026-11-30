@@ -1,4 +1,4 @@
-import { enrolledCourseMemberQueries } from "@/lib/queries/courseMemberQueries";
+import { courseMemberQueries } from "@/lib/queries/courseMemberQueries";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation";
@@ -9,7 +9,7 @@ export default function StudentCourseMember() {
     const { courseId } = useParams<{ courseId: string; }>();
     const t = useTranslations("courseDetail.courseMember");
 
-    const { data: members = [], isLoading, error } = useQuery(enrolledCourseMemberQueries.list(courseId));
+    const { data: members = [], isLoading, error } = useQuery(courseMemberQueries.list(courseId));
 
     if (isLoading) {
         return <div className="h-32 animate-pulse rounded-2xl border border-border bg-surface" />;

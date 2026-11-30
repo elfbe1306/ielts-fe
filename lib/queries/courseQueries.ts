@@ -13,17 +13,17 @@ export const courseKeys = {
 }
 
 export const courseQueries = {
-    list: (params: CourseListParams) => 
+    list: (params: CourseListParams) =>
         queryOptions({
             queryKey: courseKeys.list(params),
-            queryFn: () => courseApi.listCourses(params),
+            queryFn: () => courseApi.list(params),
             placeholderData: keepPreviousData
         }),
 
     detail: (courseId: string) =>
         queryOptions({
             queryKey: courseKeys.detail(courseId),
-            queryFn: () => courseApi.getCourse(courseId),
+            queryFn: () => courseApi.get(courseId),
         })
 }
 
@@ -41,13 +41,13 @@ export const enrolledCourseQueries = {
     list: (params: CourseListParams) =>
         queryOptions({
             queryKey: enrolledCourseKeys.list(params),
-            queryFn: () => courseApi.getEnrolledCourses(params),
+            queryFn: () => courseApi.listEnrolled(params),
             placeholderData: keepPreviousData
         }),
-        
+
     detail: (courseId: string) =>
         queryOptions({
             queryKey: enrolledCourseKeys.detail(courseId),
-            queryFn: () => courseApi.getEnrolledCourseById(courseId),
+            queryFn: () => courseApi.getEnrolled(courseId),
         })
 }

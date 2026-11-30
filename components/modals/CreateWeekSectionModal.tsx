@@ -10,6 +10,7 @@ import { weekSectionApi } from "@/lib/api/weekSectionApi";
 import { courseKeys } from "@/lib/queries/courseQueries";
 import TextInput from "../form-input/TextInput";
 import WeekCard from "../course/WeekCard";
+import { weekSectionKeys } from "@/lib/queries/weekSectionQueries";
 
 const MIN_SESSIONS = 1;
 const MAX_SESSIONS = 7;
@@ -91,9 +92,10 @@ export default function CreateWeekSectionModal({ courseId, weekSections, isOpen,
     }
 
     const { mutate, isPending } = useMutation({
-        mutationFn: (data: CreateWeekSectionRequest) => weekSectionApi.createWeekSection(courseId, data),
+        mutationFn: (data: CreateWeekSectionRequest) => weekSectionApi.create(courseId, data),
         onSuccess: async () => {
             await Promise.all([
+                queryClient.invalidateQueries({ queryKey: weekSectionKeys.list(courseId) }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId) }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.lists() }),
             ]);

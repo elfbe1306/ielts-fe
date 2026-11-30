@@ -35,7 +35,7 @@ export default function AssignmentList({ courseId, writingAssignments } : Assign
     const [selectedAssignment, setSelectedAssignment] = useState<WritingAssignment | null>(null);
 
     const { mutateAsync } = useMutation({
-        mutationFn: (assignmentId: string) => writingAssignmentApi.deleteWritingAssignment(courseId, assignmentId),
+        mutationFn: (assignmentId: string) => writingAssignmentApi.delete(courseId, assignmentId),
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: weekSectionKeys.list(courseId) });
             message.success(t("deleteSuccess"));
