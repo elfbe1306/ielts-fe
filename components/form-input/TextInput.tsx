@@ -45,7 +45,7 @@ const SIZE_STYLES: Record<TextInputSize, { field: string; input: string; textare
         field: "px-3 text-sm",
         input: "h-9",
         textarea: "py-2",
-        label: "text-xs",
+        label: "text-sm",
         passwordInput: "pr-9",
         eyeButton: "right-1 top-1 h-7 w-7",
         eyeIcon: 16,

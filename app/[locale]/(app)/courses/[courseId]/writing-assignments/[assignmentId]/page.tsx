@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Splitter } from "antd";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import type { Editor } from "@tiptap/react";
 
 type PanelSize = number | string;
 
@@ -19,6 +20,7 @@ const SIZES_THREE_PANELS: PanelSize[] = ["25%", "50%", "25%"];
 export default function WritingAssignmentPage() {
     const { courseId, assignmentId } = useParams<{ courseId: string; assignmentId: string }>();
 
+    const [editor, setEditor] = useState<Editor | null>(null);
     const [showCorrectionPanel, setShowCorrectionPanel] = useState<boolean>(false);
     const [sizes, setSizes] = useState<PanelSize[]>(SIZES_TWO_PANELS);
     const [isCorrectionMode, setIsCorrectionMode] = useState<boolean>(false);
@@ -79,6 +81,7 @@ export default function WritingAssignmentPage() {
                         canCorrect={isStaff}
                         isCorrectionMode={isCorrectionMode}
                         onToggleCorrectionMode={handleToggleCorrectionMode}
+                        onEditorChange={setEditor}
                     />
                 </div>
             </Splitter.Panel>
@@ -87,7 +90,7 @@ export default function WritingAssignmentPage() {
                 <Splitter.Panel size={sizes[2]} min="20%" max="40%">
                     <div className="relative h-full">
                         <div className="absolute inset-0 flex flex-col p-6">
-                            <CorrectionPanel />
+                            <CorrectionPanel editor={editor} />
                         </div>
                     </div>
                 </Splitter.Panel>

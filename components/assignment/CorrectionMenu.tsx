@@ -1,21 +1,18 @@
+import { CorrectionType, CRITERIA, Criterion, CRITERION_STYLES } from "@/types/writing-criterion-type";
 import { useEditorState, type Editor } from "@tiptap/react";
 import { Segmented } from "antd";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import Button from "../Button";
 import TextInput from "../form-input/TextInput";
-import { CorrectionType, CRITERIA, Criterion, CRITERION_STYLES } from "@/types/writing-criterion-type";
+import Button from "../Button";
 
 const TYPES: CorrectionType[] = ["REPLACE", "DELETE", "INSERT", "COMMENT"];
-
-const CRITERION_BUTTON_BASE_CLASS = "rounded-md py-1.5 text-sm transition-colors";
-const CRITERION_BUTTON_INACTIVE_CLASS = "bg-bg text-muted inset-ring inset-ring-border";
 
 type CorrectionMenuProps = {
     editor: Editor;
 };
 
-export default function CorrectionMenu({ editor }: CorrectionMenuProps) {
+export default function CorrectionMenu({ editor } : CorrectionMenuProps) {
     const t = useTranslations("writingWorkspace.correctionMenu");
 
     const [type, setType] = useState<CorrectionType>("REPLACE");
@@ -34,10 +31,7 @@ export default function CorrectionMenu({ editor }: CorrectionMenuProps) {
     const needsText = type === "REPLACE" || type === "INSERT";
     const isComment = type === "COMMENT";
 
-    const canSubmit =
-        selection.from !== selection.to &&
-        (!needsText || text.trim() !== "") &&
-        (!isComment || description.trim() !== "");
+    const canSubmit = selection.from !== selection.to && (!needsText || text.trim() !== "") && (!isComment || description.trim() !== "");
 
     const handleTypeChange = (value: CorrectionType) => {
         setType(value);
@@ -68,7 +62,7 @@ export default function CorrectionMenu({ editor }: CorrectionMenuProps) {
     };
 
     return (
-        <div className="flex w-90 flex-col gap-2 p-2">
+        <div className="flex w-95 flex-col gap-2 p-2">
             <Segmented<CorrectionType>
                 block
                 value={type}
@@ -93,7 +87,7 @@ export default function CorrectionMenu({ editor }: CorrectionMenuProps) {
             {type === "INSERT" && (
                 <TextInput
                     size="sm"
-                    label={t("insertText")}
+                    label={t("insertAfter")}
                     placeholder={t("insertPlaceholder")}
                     value={text}
                     onChange={setText}
@@ -112,8 +106,8 @@ export default function CorrectionMenu({ editor }: CorrectionMenuProps) {
                                 key={value}
                                 type="button"
                                 onClick={() => setCriterion(value)}
-                                className={`${CRITERION_BUTTON_BASE_CLASS} ${
-                                    isActive ? style.active : `${CRITERION_BUTTON_INACTIVE_CLASS} ${style.hover}`
+                                className={`cursor-pointer rounded-md py-1.5 text-sm transition-colors ${
+                                    isActive ? style.active : `bg-bg text-muted inset-ring inset-ring-border ${style.hover}`
                                 }`}
                             >
                                 {value}
@@ -134,7 +128,13 @@ export default function CorrectionMenu({ editor }: CorrectionMenuProps) {
             />
 
             <div className="flex justify-end">
-                <Button label={t("submit")} type="button" size="sm" disabled={!canSubmit} onClick={handleSubmit} />
+                <Button
+                    label={t("add")}
+                    type="button"
+                    size="sm"
+                    disabled={!canSubmit}
+                    onClick={handleSubmit}
+                />
             </div>
         </div>
     );

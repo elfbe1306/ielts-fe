@@ -1,10 +1,12 @@
-"use client";
-
 import { Placeholder, Selection as BlurSelection } from "@tiptap/extensions";
-import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Switch } from "antd";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+import { CorrectionMark } from "./CorrectionMark";
+import { BubbleMenu } from "@tiptap/react/menus";
+import CorrectionMenu from "../assignment/CorrectionMenu";
 
 const EDITOR_CLASS = [
     "flex-1 p-5 leading-relaxed text-fg outline-none",
@@ -28,9 +30,10 @@ type WritingEditorProps = {
     canCorrect?: boolean;
     isCorrectionMode?: boolean;
     onToggleCorrectionMode?: () => void;
+    onEditorChange?: (editor: Editor | null) => void;
 }
 
-export default function WritingEditor({ isCorrectionPanelOpen, onToggleCorrectionPanel, canCorrect = false, isCorrectionMode = false, onToggleCorrectionMode } : WritingEditorProps) {
+export default function WritingEditor({ isCorrectionPanelOpen, onToggleCorrectionPanel, canCorrect = false, isCorrectionMode = false, onToggleCorrectionMode, onEditorChange } : WritingEditorProps) {
     const t = useTranslations("writingWorkspace.writingEditor");
 
     const editor = useEditor({
@@ -53,6 +56,7 @@ export default function WritingEditor({ isCorrectionPanelOpen, onToggleCorrectio
             }),
             Placeholder.configure({ placeholder: t("placeholder") }),
             BlurSelection.configure({ className: "bg-highlight/40" }),
+            CorrectionMark,
         ],
         immediatelyRender: false,
         enableInputRules: false,
@@ -64,6 +68,12 @@ export default function WritingEditor({ isCorrectionPanelOpen, onToggleCorrectio
             },
         },
     });
+
+    useEffect(() => {
+        if (!onEditorChange) return;
+        onEditorChange(editor);
+        return () => onEditorChange(null);
+    }, [editor, onEditorChange]);
 
     const wordCount = useEditorState({
         editor,
@@ -99,6 +109,18 @@ export default function WritingEditor({ isCorrectionPanelOpen, onToggleCorrectio
 
                 <p className="whitespace-nowrap text-sm text-muted">{t("wordCount", { count: wordCount })}</p>
             </div>
+
+            {editor && canCorrect && isCorrectionMode && (
+                <BubbleMenu
+                    editor={editor}
+                    options={{ placement: "bottom", offset: 8, flip: false, shift: { padding: 8 } }}
+                    className="z-50"
+                >
+                    <div className="rounded-lg border border-border bg-bg shadow-lg">
+                        <CorrectionMenu editor={editor} />
+                    </div>
+                </BubbleMenu>
+            )}
 
             <EditorContent editor={editor} className="flex flex-1 flex-col" />
         </div>

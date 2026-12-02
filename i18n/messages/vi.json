@@ -526,7 +526,39 @@
         },
         "correctionPanel": {
             "title": "Bảng sửa lỗi",
-            "all": "Tất cả"
+            "all": "Tất cả",
+            "empty": "Chưa có lỗi nào",
+            "types": {
+                "REPLACE": "Thay thế",
+                "DELETE": "Xoá",
+                "INSERT": "Chèn",
+                "COMMENT": "Nhận xét"
+            },
+            "deletePopconfirm": {
+                "title": "Xoá lỗi này?",
+                "subtitle": "Đoạn chữ vẫn giữ nguyên, chỉ bỏ đánh dấu lỗi.",
+                "okText": "Xoá",
+                "cancelText": "Huỷ"
+            }
+        },
+        "correctionMenu": {
+            "types": {
+                "REPLACE": "Thay thế",
+                "DELETE": "Xoá",
+                "INSERT": "Chèn",
+                "COMMENT": "Nhận xét"
+            },
+            "selected": "Đoạn chọn",
+            "replaceWith": "Thay bằng",
+            "replacePlaceholder": "Chữ sửa lại",
+            "insertAfter": "Chèn sau đoạn chọn",
+            "insertPlaceholder": "Chữ cần thêm",
+            "criterion": "Tiêu chí",
+            "description": "Giải thích",
+            "descriptionPlaceholder": "Không bắt buộc",
+            "comment": "Nhận xét",
+            "commentPlaceholder": "Viết nhận xét cho đoạn này",
+            "add": "Thêm"        
         }
     }
 }
