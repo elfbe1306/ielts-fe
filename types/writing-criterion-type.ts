@@ -37,3 +37,31 @@ export const CRITERION_STYLES: Record<Criterion, { active: string; hover: string
         badge: "bg-gra text-white",
     },
 };
+
+export const CRITERION_FILTER_STYLES: Record<CriterionFilter, { active: string; inactive: string; dot: string }> = {
+    ALL: {
+        active: "bg-accent-bg text-accent inset-ring-2 inset-ring-accent",
+        inactive: "bg-bg text-muted inset-ring inset-ring-border hover:bg-accent-bg/60 hover:text-accent",
+        dot: "bg-accent",
+    },
+    TR: {
+        active: "bg-tr-bg text-tr inset-ring-2 inset-ring-tr",
+        inactive: "bg-bg text-muted inset-ring inset-ring-border hover:bg-tr-bg/60 hover:text-tr",
+        dot: "bg-tr",
+    },
+    CC: {
+        active: "bg-cc-bg text-cc inset-ring-2 inset-ring-cc",
+        inactive: "bg-bg text-muted inset-ring inset-ring-border hover:bg-cc-bg/60 hover:text-cc",
+        dot: "bg-cc",
+    },
+    LR: {
+        active: "bg-lr-bg text-lr inset-ring-2 inset-ring-lr",
+        inactive: "bg-bg text-muted inset-ring inset-ring-border hover:bg-lr-bg/60 hover:text-lr",
+        dot: "bg-lr",
+    },
+    GRA: {
+        active: "bg-gra-bg text-gra inset-ring-2 inset-ring-gra",
+        inactive: "bg-bg text-muted inset-ring inset-ring-border hover:bg-gra-bg/60 hover:text-gra",
+        dot: "bg-gra",
+    },
+};

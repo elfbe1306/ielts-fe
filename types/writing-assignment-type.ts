@@ -18,6 +18,6 @@ export type WritingAssignment = {
     writingQuestion: WritingQuestion;
     dueDate: string;
     dueTime: string;
-    description?: string;
+    description: string | null;
     createdAt: string;
 }

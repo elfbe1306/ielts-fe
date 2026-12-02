@@ -509,163 +509,22 @@
         }
     },
     "writingWorkspace": {
-        "header": {
-            "dueLabel": "Hạn nộp",
-            "overdue": "Quá hạn",
-            "submit": "Nộp bài",
-            "submitSuccess": "Đã nộp bài"
-        },
-        "tabs": {
-            "draft": "Bản nháp",
-            "attempts": "Bài đã nộp"
-        },
-        "drafts": {
-            "correctionMode": "Chế độ chấm bài",
-            "correctionPanel": "Bảng chỗ sửa",
-            "on": "Bật",
-            "off": "Tắt",
-            "aiApplied": "Đã thêm {count} góp ý",
-            "aiSkipped": "{count} góp ý không tìm được vị trí trong bài"
-        },
-        "attempts": {
-            "title": "Lần nộp",
-            "label": "Lần {index}",
-            "status": {
-                "SUBMITTED": "Đã nộp",
-                "GRADED": "Đã chấm"
-            },
-            "views": {
-                "original": "Bản gốc",
-                "graded": "Bản sửa"
-            },
-            "sideTabs": {
-                "corrections": "Chỗ sửa",
-                "grading": "Chấm điểm"            
-            },
-            "empty": "Chưa có lần nộp nào",
-            "notGraded": "Bài này chưa được chấm",
-            "emptyHint": "Bài sẽ hiện ở đây sau khi bạn bấm Nộp bài ở tab Bản nháp",
-            "goToDraft": "Về bản nháp",
-            "aiGrade": "AI chấm bài",
-            "aiApplied": "Đã thêm {count} góp ý",
-            "aiSkipped": "{count} góp ý không tìm được vị trí trong bài",
-            "correctionPanel": "Bảng chỗ sửa",
-            "on": "Bật",
-            "off": "Tắt",
-            "gradeSuccess": "Đã lưu điểm"
-        },
-        "errors": {
-            "emptyEssay": "Bài viết đang trống",
-            "aiFailed": "Không thể áp dụng sửa lỗi từ AI",
-            "aiPendingCorrections": "Còn {count} chỗ sửa chưa xử lý. Chấp nhận hoặc từ chối hết trước khi tiếp tục.",
-            "aiGradeHasCorrections": "Bài đã có {count} chỗ sửa. Xoá hết trước khi chấm lại bằng AI."
-        },
-        "attemptViewer": {
-            "wordCount": "{count} từ",
-            "formats": {
-                "bold": "In đậm (Ctrl+B)",
-                "italic": "In nghiêng (Ctrl+I)",
-                "underline": "Gạch chân (Ctrl+U)",
-                "strike": "Gạch ngang (Ctrl+Shift+S)"
-            },
-            "saveStatus": {
-                "saving": "Đang lưu...",
-                "saved": "Đã lưu"
-            }
-        },
         "writingQuestionPanel": {
-            "titleLabel": "Đề bài",
+            "titleLabel": "Đề bài"
+        },
+        "assignmentNote": {
             "noteLabel": "Ghi chú",
             "noNote": "Không"
         },
         "writingEditor": {
-            "placeholder": "Viết bài của bạn ở đây...",
-            "formats": {
-                "bold": "In đậm (Ctrl+B)",
-                "italic": "In nghiêng (Ctrl+I)",
-                "underline": "Gạch chân (Ctrl+U)",
-                "strike": "Gạch ngang (Ctrl+Shift+S)"
-            },
-            "textColor": "Màu chữ",
-            "saveStatus": {
-                "saving": "Đang lưu...",
-                "saved": "Đã lưu"
-            },
-            "wordCount": "{count} từ"
-        },
-        "memberSwitcher": {
-            "teacher": "Giáo viên",
-            "assistant": "Trợ giảng",
-            "you": "Bạn",
-            "placeholder": "Chọn thành viên"
-        },
-        "correctionMenu": {
-            "types": {
-                "REPLACE": "Thay thế",
-                "DELETE": "Xoá",
-                "INSERT": "Chèn",
-                "COMMENT": "Nhận xét"
-            },
-            "selected": "Đoạn chọn",
-            "replaceWith": "Sửa thành",
-            "replacePlaceholder": "Nhập từ/cụm từ đúng",
-            "insertText": "Chèn thêm",
-            "insertPlaceholder": "Nhập nội dung cần chèn",
-            "criterion": "Tiêu chí",
-            "comment": "Nhận xét",
-            "commentPlaceholder": "Nhập nhận xét cho đoạn này",
-            "description": "Giải thích (không bắt buộc)",
-            "descriptionPlaceholder": "Giải thích lỗi cho học viên",
-            "submit": "Tạo",
-            "save": "Lưu",
-            "cancel": "Huỷ"
+            "wordCount": "{count} từ",
+            "correctionPanel": "Bảng sửa lỗi",
+            "on": "Bật",
+            "off": "Tắt"
         },
         "correctionPanel": {
-            "title": "Chỗ sửa",
-            "all": "Tất cả",
-            "empty": "Chưa có chỗ sửa nào",
-            "types": {
-                "REPLACE": "Thay thế",
-                "DELETE": "Xoá",
-                "INSERT": "Chèn",
-                "COMMENT": "Nhận xét"
-            },
-            "deletePopconfirm": {
-                "title": "Xoá chỗ sửa",
-                "subtitle": "Bạn có chắc chắn muốn xoá chỗ sửa này?",
-                "okText": "Xoá",
-                "cancelText": "Huỷ"
-            },
-            "apply": "Áp dụng",
-            "applyAll": "Áp dụng tất cả",
-            "deleteAll": "Xoá tất cả",
-            "applyAllPopconfirm": {
-                "title": "Áp dụng tất cả chỗ sửa?",
-                "subtitle": "Sẽ áp dụng {count} chỗ sửa vào bài.",
-                "okText": "Áp dụng"
-            },
-            "deleteAllPopconfirm": {
-                "title": "Xoá tất cả chỗ sửa?",
-                "subtitle": "Sẽ xoá {count} chỗ sửa, không thể hoàn tác."
-            }
-        },
-        "gradingPanel": {
-            "criteria": {
-                "taskResponse": "Hoàn thành yêu cầu đề",
-                "coherenceCohesion": "Mạch lạc & liên kết",
-                "lexicalResource": "Từ vựng",
-                "grammaticalRange": "Ngữ pháp"
-            },
-            "overall": "Điểm tổng",
-            "submit": "Hoàn tất chấm",
-            "feedbackPlaceholder": "Nhận xét cho tiêu chí này",
-            "generalFeedback": "Nhận xét chung",
-            "generalFeedbackPlaceholder": "Điểm mạnh, điểm cần cải thiện cho bài sau",
-            "noFeedback": "Chưa có nhận xét"        
-        },
-        "aiAssistMenu": {
-            "fix": "AI sửa lỗi",
-            "start": "Bắt đầu"
+            "title": "Bảng sửa lỗi",
+            "all": "Tất cả"
         }
     }
 }
