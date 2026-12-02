@@ -519,8 +519,10 @@
         "writingEditor": {
             "wordCount": "{count} từ",
             "correctionPanel": "Bảng sửa lỗi",
+            "correctionMode": "Chế độ sửa bài",
             "on": "Bật",
-            "off": "Tắt"
+            "off": "Tắt",
+            "placeholder": "Bắt đầu viết bài của bạn tại đây..."
         },
         "correctionPanel": {
             "title": "Bảng sửa lỗi",

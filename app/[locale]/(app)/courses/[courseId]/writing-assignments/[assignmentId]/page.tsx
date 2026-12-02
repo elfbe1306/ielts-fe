@@ -4,6 +4,7 @@ import AssignmentNote from "@/components/assignment/AssignmentNote";
 import CorrectionPanel from "@/components/writing/CorrectionPanel";
 import WritingEditor from "@/components/writing/WritingEditor";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
+import { myMembershipQueries } from "@/lib/queries/courseMemberQueries";
 import { writingAssignmentQueries } from "@/lib/queries/writingAssignmentQueries";
 import { useQuery } from "@tanstack/react-query";
 import { Splitter } from "antd";
@@ -20,8 +21,18 @@ export default function WritingAssignmentPage() {
 
     const [showCorrectionPanel, setShowCorrectionPanel] = useState<boolean>(false);
     const [sizes, setSizes] = useState<PanelSize[]>(SIZES_TWO_PANELS);
+    const [isCorrectionMode, setIsCorrectionMode] = useState<boolean>(false);
 
-    const { data: assignment, isLoading, error } = useQuery(writingAssignmentQueries.detail(courseId, assignmentId));
+    const assignmentQuery = useQuery(writingAssignmentQueries.detail(courseId, assignmentId));
+    const membershipQuery = useQuery(myMembershipQueries.detail(courseId));
+
+    const assignment = assignmentQuery.data;
+    const membership = membershipQuery.data;
+
+    const isLoading = assignmentQuery.isLoading || membershipQuery.isLoading;
+    const error = assignmentQuery.error ?? membershipQuery.error;
+
+    const isStaff = membership?.role === "TEACHER" || membership?.role === "ASSISTANT";
 
     const handleToggleCorrectionPanel = () => {
         if (showCorrectionPanel) {
@@ -31,6 +42,10 @@ export default function WritingAssignmentPage() {
             setShowCorrectionPanel(true);
             setSizes(SIZES_THREE_PANELS);
         }
+    };
+
+    const handleToggleCorrectionMode = () => {
+        setIsCorrectionMode(!isCorrectionMode);
     };
 
     if (isLoading) {
@@ -45,7 +60,7 @@ export default function WritingAssignmentPage() {
         );
     }
 
-    if (!assignment) return null;
+    if (!assignment || !membership) return null;
 
     return (
         <Splitter className="rounded-2xl border border-border bg-bg" onResize={setSizes}>
@@ -61,6 +76,9 @@ export default function WritingAssignmentPage() {
                     <WritingEditor
                         isCorrectionPanelOpen={showCorrectionPanel}
                         onToggleCorrectionPanel={handleToggleCorrectionPanel}
+                        canCorrect={isStaff}
+                        isCorrectionMode={isCorrectionMode}
+                        onToggleCorrectionMode={handleToggleCorrectionMode}
                     />
                 </div>
             </Splitter.Panel>

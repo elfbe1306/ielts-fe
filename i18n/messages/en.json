@@ -519,8 +519,10 @@
         "writingEditor": {
             "wordCount": "{count} words",
             "correctionPanel": "Correction panel",
+            "correctionMode": "Correction mode",
             "on": "On",
-            "off": "Off"
+            "off": "Off",
+            "placeholder": "Start writing your essay here..."
         },
         "correctionPanel": {
             "title": "Corrections",
