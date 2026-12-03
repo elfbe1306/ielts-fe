@@ -539,6 +539,18 @@
                 "subtitle": "The text stays the same, only the correction is removed.",
                 "okText": "Delete",
                 "cancelText": "Cancel"
+            },
+            "apply": "Apply",
+            "applyAll": "Apply all",
+            "deleteAll": "Delete all",
+            "applyAllPopconfirm": {
+                "title": "Apply all?",
+                "subtitle": "Fix {count} visible corrections in the essay.",
+                "okText": "Apply"
+            },
+            "deleteAllPopconfirm": {
+                "title": "Delete all?",
+                "subtitle": "Remove {count} visible corrections. The text stays the same."
             }
         },
         "correctionMenu": {
@@ -558,7 +570,9 @@
             "descriptionPlaceholder": "Optional",
             "comment": "Comment",
             "commentPlaceholder": "Write a comment for this part",        
-            "add": "Add"                
+            "add": "Add",
+            "save": "Save", 
+            "cancel": "Cancel"             
         }
     }
 }

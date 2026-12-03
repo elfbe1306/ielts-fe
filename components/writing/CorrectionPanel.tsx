@@ -6,6 +6,9 @@ import { useState } from "react";
 import { collectCorrections, CorrectionMark } from "./CorrectionMark";
 import { Popconfirm } from "antd";
 import TrashIcon from "../icons/TrashIcon";
+import PencilIcon from "../icons/PencilIcon";
+import Button from "../Button";
+import CorrectionEditForm, { CorrectionPatch } from "../assignment/CorrectionEditForm";
 
 const FILTERS: CriterionFilter[] = ["ALL", ...CRITERIA];
 
@@ -16,12 +19,14 @@ type CorrectionItem = CorrectionRange & {
 
 type CorrectionPanelProps = {
     editor: Editor | null;
+    canEdit?: boolean;
 };
 
-export default function CorrectionPanel ({ editor } : CorrectionPanelProps) {
+export default function CorrectionPanel ({ editor, canEdit = false } : CorrectionPanelProps) {
     const t = useTranslations("writingWorkspace.correctionPanel");
 
     const [filter, setFilter] = useState<CriterionFilter>("ALL");
+    const [editingId, setEditingId] = useState<string | null>(null);
 
     const corrections: CorrectionItem[] = useEditorState({
         editor,
@@ -49,6 +54,27 @@ export default function CorrectionPanel ({ editor } : CorrectionPanelProps) {
         editor.commands.removeCorrection(id);
     };
 
+    const handleApply = (id: string) => {
+        if (!editor) return;
+        editor.commands.applyCorrection(id);
+    };
+
+    const handleApplyAll = () => {
+        if (!editor) return;
+        [...visible].reverse().forEach((item) => editor.commands.applyCorrection(item.attrs.id));
+    };
+
+    const handleRemoveAll = () => {
+        if (!editor) return;
+        [...visible].reverse().forEach((item) => editor.commands.removeCorrection(item.attrs.id));
+    };
+
+    const handleUpdate = (id: string, patch: CorrectionPatch) => {
+        if (!editor) return;
+        editor.commands.updateCorrection(id, patch);
+        setEditingId(null);
+    };
+
     const renderContent = ({ attrs, original }: CorrectionItem) => {
         switch (attrs.type) {
             case "REPLACE":
@@ -74,7 +100,7 @@ export default function CorrectionPanel ({ editor } : CorrectionPanelProps) {
     };
 
     return (
-        <div className="flex flex-1 flex-col gap-3">
+        <div className="flex min-h-0 flex-1 flex-col gap-3">
             <p className="font-semibold text-fg">{t("title")}</p>
 
             <div className="flex flex-wrap gap-1.5">
@@ -106,6 +132,7 @@ export default function CorrectionPanel ({ editor } : CorrectionPanelProps) {
                     <div className="flex flex-col gap-2">
                         {visible.map((item) => {
                             const style = CRITERION_STYLES[item.attrs.criterion];
+                            const isEditing = editingId === item.attrs.id;
 
                             return (
                                 <div key={item.attrs.id} className="flex flex-col gap-2 rounded-xl border border-border bg-bg p-3">
@@ -120,29 +147,65 @@ export default function CorrectionPanel ({ editor } : CorrectionPanelProps) {
                                             <span className="truncate text-sm text-muted">{t(`types.${item.attrs.type}`)}</span>
                                         </div>
 
-                                        <Popconfirm
-                                            title={t("deletePopconfirm.title")}
-                                            description={t("deletePopconfirm.subtitle")}
-                                            placement="bottomRight"
-                                            okText={t("deletePopconfirm.okText")}
-                                            cancelText={t("deletePopconfirm.cancelText")}
-                                            okButtonProps={{ style: { cursor: "pointer" } }}
-                                            cancelButtonProps={{ style: { cursor: "pointer" } }}
-                                            onConfirm={() => handleRemove(item.attrs.id)}
-                                        >
-                                            <button
-                                                type="button"
-                                                className="inline-flex h-7 w-7 flex-none cursor-pointer items-center justify-center rounded-md border border-border bg-bg text-muted transition-colors hover:border-error hover:bg-error-bg hover:text-error"
-                                            >
-                                                <TrashIcon width={16} height={16} />
-                                            </button>
-                                        </Popconfirm>
+                                        {!isEditing && (
+                                            <div className="flex shrink-0 items-center gap-1.5">
+                                                {canEdit && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setEditingId(item.attrs.id)}
+                                                        className="inline-flex h-7 w-7 flex-none cursor-pointer items-center justify-center rounded-md border border-border bg-bg text-muted transition-colors hover:border-accent hover:bg-accent-bg hover:text-accent"
+                                                    >
+                                                        <PencilIcon width={16} height={16} />
+                                                    </button>
+                                                )}
+
+                                                <Popconfirm
+                                                    title={t("deletePopconfirm.title")}
+                                                    description={t("deletePopconfirm.subtitle")}
+                                                    placement="bottomRight"
+                                                    okText={t("deletePopconfirm.okText")}
+                                                    cancelText={t("deletePopconfirm.cancelText")}
+                                                    okButtonProps={{ style: { cursor: "pointer" } }}
+                                                    cancelButtonProps={{ style: { cursor: "pointer" } }}
+                                                    onConfirm={() => handleRemove(item.attrs.id)}
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        className="inline-flex h-7 w-7 flex-none cursor-pointer items-center justify-center rounded-md border border-border bg-bg text-muted transition-colors hover:border-error hover:bg-error-bg hover:text-error"
+                                                    >
+                                                        <TrashIcon width={16} height={16} />
+                                                    </button>
+                                                </Popconfirm>
+                                            </div>
+                                        )}
                                     </div>
 
-                                    <div className="text-sm">{renderContent(item)}</div>
+                                    {isEditing ? (
+                                        <CorrectionEditForm
+                                            key={item.attrs.id}
+                                            attrs={item.attrs}
+                                            original={item.original}
+                                            onSave={(patch) => handleUpdate(item.attrs.id, patch)}
+                                            onCancel={() => setEditingId(null)}
+                                        />
+                                    ) : (
+                                        <>
+                                            <div className="text-sm">{renderContent(item)}</div>
 
-                                    {item.attrs.description && (
-                                        <p className="text-sm text-fg/80">{item.attrs.description}</p>
+                                            {item.attrs.description && (
+                                                <p className="text-sm text-fg/80">{item.attrs.description}</p>
+                                            )}
+
+                                            <div className="mt-1 flex justify-end">
+                                                <Button
+                                                    label={t("apply")}
+                                                    type="button"
+                                                    variant="tertiary"
+                                                    size="sm"
+                                                    onClick={() => handleApply(item.attrs.id)}
+                                                />
+                                            </div>
+                                        </>
                                     )}
                                 </div>
                             );
@@ -150,6 +213,40 @@ export default function CorrectionPanel ({ editor } : CorrectionPanelProps) {
                     </div>
                 )}
             </div>
+
+            {visible.length > 0 && (
+                <div className="flex items-center justify-end gap-1.5 border-t border-border pt-3">
+                    <Popconfirm
+                        title={t("applyAllPopconfirm.title")}
+                        description={t("applyAllPopconfirm.subtitle", { count: visible.length })}
+                        placement="topRight"
+                        okText={t("applyAllPopconfirm.okText")}
+                        cancelText={t("deletePopconfirm.cancelText")}
+                        okButtonProps={{ style: { cursor: "pointer" } }}
+                        cancelButtonProps={{ style: { cursor: "pointer" } }}
+                        onConfirm={handleApplyAll}
+                    >
+                        <span>
+                            <Button label={t("applyAll")} type="button" variant="tertiary" size="sm" />
+                        </span>
+                    </Popconfirm>
+
+                    <Popconfirm
+                        title={t("deleteAllPopconfirm.title")}
+                        description={t("deleteAllPopconfirm.subtitle", { count: visible.length })}
+                        placement="topRight"
+                        okText={t("deletePopconfirm.okText")}
+                        cancelText={t("deletePopconfirm.cancelText")}
+                        okButtonProps={{ style: { cursor: "pointer" } }}
+                        cancelButtonProps={{ style: { cursor: "pointer" } }}
+                        onConfirm={handleRemoveAll}
+                    >
+                        <span>
+                            <Button label={t("deleteAll")} type="button" variant="tertiary" size="sm" />
+                        </span>
+                    </Popconfirm>
+                </div>
+            )}
         </div>
     )
 }

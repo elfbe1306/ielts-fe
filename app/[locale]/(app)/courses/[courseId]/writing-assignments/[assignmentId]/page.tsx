@@ -90,7 +90,10 @@ export default function WritingAssignmentPage() {
                 <Splitter.Panel size={sizes[2]} min="20%" max="40%">
                     <div className="relative h-full">
                         <div className="absolute inset-0 flex flex-col p-6">
-                            <CorrectionPanel editor={editor} />
+                            <CorrectionPanel 
+                                editor={editor} 
+                                canEdit={isStaff}
+                            />
                         </div>
                     </div>
                 </Splitter.Panel>

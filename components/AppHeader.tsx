@@ -127,7 +127,7 @@ export default function AppHeader() {
                                             <p className="truncate text-sm font-semibold text-fg">
                                                 {user.fullName}
                                             </p>
-                                            <span className="mt-1 inline-flex items-center rounded-full bg-accent-bg px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
+                                            <span className="mt-1 inline-flex items-center rounded-full bg-accent-bg px-2 py-0.5 text-sm font-semibold uppercase tracking-wide text-accent">
                                                 {t(`roles.${user.role}`)}
                                             </span>
                                         </div>

@@ -539,6 +539,18 @@
                 "subtitle": "Đoạn chữ vẫn giữ nguyên, chỉ bỏ đánh dấu lỗi.",
                 "okText": "Xoá",
                 "cancelText": "Huỷ"
+            },
+            "apply": "Áp dụng",
+            "applyAll": "Áp dụng tất cả",
+            "deleteAll": "Xoá tất cả",
+            "applyAllPopconfirm": {
+                "title": "Áp dụng tất cả?",
+                "subtitle": "Sửa {count} lỗi đang hiển thị vào bài viết.",
+                "okText": "Áp dụng"
+            },
+            "deleteAllPopconfirm": {
+                "title": "Xoá tất cả?",
+                "subtitle": "Bỏ đánh dấu {count} lỗi đang hiển thị. Chữ trong bài vẫn giữ nguyên."
             }
         },
         "correctionMenu": {
@@ -558,7 +570,9 @@
             "descriptionPlaceholder": "Không bắt buộc",
             "comment": "Nhận xét",
             "commentPlaceholder": "Viết nhận xét cho đoạn này",
-            "add": "Thêm"        
+            "add": "Thêm",
+            "save": "Lưu", 
+            "cancel": "Huỷ"   
         }
     }
 }
