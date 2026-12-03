@@ -1,11 +1,9 @@
-import { CorrectionAttrs } from "@/types/writing-correction-type";
+import { CorrectionAttrs, CorrectionPatch } from "@/types/writing-correction-type";
 import { CRITERIA, Criterion, CRITERION_STYLES } from "@/types/writing-criterion-type";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import Button from "../Button";
 import TextInput from "../form-input/TextInput";
-
-export type CorrectionPatch = Pick<CorrectionAttrs, "criterion" | "text" | "description">;
 
 type CorrectionEditFormProps = {
     attrs: CorrectionAttrs;

@@ -522,7 +522,14 @@
             "correctionMode": "Correction mode",
             "on": "On",
             "off": "Off",
-            "placeholder": "Start writing your essay here..."
+            "placeholder": "Start writing your essay here...",
+            "saveStatus": {
+                "saving": "Saving…",
+                "saved": "Saved",
+                "error": "Couldn't save"
+            },
+            "fix": "Fix with AI", 
+            "submit": "Submit"
         },
         "correctionPanel": {
             "title": "Corrections",

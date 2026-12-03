@@ -4,11 +4,15 @@ import CorrectionPanel from "@/components/writing/CorrectionPanel";
 import WritingEditor from "@/components/writing/WritingEditor";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
 import { writingQuestionQueries } from "@/lib/queries/writingQuestionQueries";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Splitter } from "antd";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Editor } from "@tiptap/react";
+import { practiceDraftKeys, practiceDraftQueries } from "@/lib/queries/practiceWritingQueries";
+import { useDebounce } from "@/hooks/useDebounce";
+import { practiceWritingApi } from "@/lib/api/practiceWritingApi";
+import { SaveStatus } from "@/types/writing-attempt-type";
 
 type PanelSize = number | string;
 
@@ -17,12 +21,46 @@ const SIZES_THREE_PANELS: PanelSize[] = ["25%", "50%", "25%"];
 
 export default function WritingPracticeQuestionPage() {
     const { questionId } = useParams<{ questionId: string }>();
+    const queryClient = useQueryClient();
 
     const [editor, setEditor] = useState<Editor | null>(null);
     const [showCorrectionPanel, setShowCorrectionPanel] = useState<boolean>(false);
     const [sizes, setSizes] = useState<PanelSize[]>(SIZES_TWO_PANELS);
 
-    const { data: question, isLoading, error } = useQuery(writingQuestionQueries.detail(questionId));
+    const [content, setContent] = useState<string | null>(null);
+    const [savedContent, setSavedContent] = useState<string | null>(null);
+    const debouncedContent = useDebounce(content, 1500);
+
+    const questionQuery = useQuery(writingQuestionQueries.detail(questionId));
+    const draftQuery = useQuery(practiceDraftQueries.detail(questionId));
+
+    const question = questionQuery.data;
+    const draft = draftQuery.data;
+
+    const isLoading = questionQuery.isLoading || draftQuery.isLoading;
+    const error = questionQuery.error ?? draftQuery.error;
+
+    const { mutate: saveDraft, isPending: isSaving, isError: isSaveError } = useMutation({
+        mutationFn: (value: string) => practiceWritingApi.saveDraft(questionId, { content: value }),
+        onSuccess: (data, value) => {
+            setSavedContent(value);
+            queryClient.setQueryData(practiceDraftKeys.detail(questionId), data);
+        },
+    });
+
+    useEffect(() => {
+        if (debouncedContent === null || debouncedContent === savedContent) return;
+        saveDraft(debouncedContent);
+    }, [debouncedContent, savedContent, saveDraft]);
+
+    let saveStatus: SaveStatus | null = null;
+    if (isSaveError) {
+        saveStatus = "error";
+    } else if (isSaving || (content !== null && content !== savedContent)) {
+        saveStatus = "saving";
+    } else if (savedContent !== null || draft) {
+        saveStatus = "saved";
+    }
 
     const handleToggleCorrectionPanel = () => {
         if (showCorrectionPanel) {
@@ -62,6 +100,9 @@ export default function WritingPracticeQuestionPage() {
                         isCorrectionPanelOpen={showCorrectionPanel}
                         onToggleCorrectionPanel={handleToggleCorrectionPanel}
                         onEditorChange={setEditor}
+                        initialContent={draft?.content}
+                        onContentChange={setContent}
+                        saveStatus={saveStatus}
                     />
                 </div>
             </Splitter.Panel>

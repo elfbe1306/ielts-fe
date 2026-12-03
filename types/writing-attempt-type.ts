@@ -1,40 +1,22 @@
-export type CreateWritingAttemptRequest = {
-    assignmentId: string;
-    content: string;
-};
+// ===== UI Types =====
 
-export type UpdateWritingAttemptRequest = {
-    gradedContent: string;
-};
+export type SaveStatus = "saving" | "saved" | "error";
 
-export type GradeWritingAttemptRequest = {
-    grade: WritingGrade;
-};
 
-export type WritingAttemptStatus = "SUBMITTED" | "GRADED";
+// ===== Types ======
 
-export type CriterionGrade = {
-    score: number;
-    feedback: string | null;
-};
-
-export type WritingGrade = {
-    taskResponse: CriterionGrade;
-    coherenceCohesion: CriterionGrade;
-    lexicalResource: CriterionGrade;
-    grammaticalRange: CriterionGrade;
-    overall: number;
-    generalFeedback: string | null;
-};
+export type WritingAttemptStatus = "DRAFT" | "SUBMITTED" | "GRADING" | "GRADED";
 
 export type WritingAttempt = {
     id: string;
-    originalContent: string;
-    gradedContent: string | null;
+    writingQuestionId: string;
     status: WritingAttemptStatus;
-    submittedAt: string;
-    grade: WritingGrade | null;
+    content: string | null;
+    createdAt: string;
+    updatedAt: string;
+    submittedAt: string | null;
 };
 
-export type WritingAttemptSummary = Omit<WritingAttempt, "originalContent" | "gradedContent">;
-
+export type SaveWritingAttemptRequest = {
+    content: string;
+};

@@ -1,5 +1,5 @@
 import { CRITERIA, CRITERION_FILTER_STYLES, CRITERION_STYLES, CriterionFilter } from "@/types/writing-criterion-type";
-import { CorrectionRange } from "@/types/writing-correction-type";
+import { CorrectionPatch, CorrectionRange } from "@/types/writing-correction-type";
 import { useEditorState, type Editor } from "@tiptap/react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -8,7 +8,7 @@ import { Popconfirm } from "antd";
 import TrashIcon from "../icons/TrashIcon";
 import PencilIcon from "../icons/PencilIcon";
 import Button from "../Button";
-import CorrectionEditForm, { CorrectionPatch } from "../assignment/CorrectionEditForm";
+import CorrectionEditForm from "../assignment/CorrectionEditForm";
 
 const FILTERS: CriterionFilter[] = ["ALL", ...CRITERIA];
 

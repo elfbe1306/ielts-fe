@@ -7,6 +7,10 @@ import { useEffect } from "react";
 import { CorrectionMark } from "./CorrectionMark";
 import { BubbleMenu } from "@tiptap/react/menus";
 import CorrectionMenu from "../assignment/CorrectionMenu";
+import { SaveStatus } from "@/types/writing-attempt-type";
+import PencilAiIcon from "../icons/PencilAiIcon";
+import Button from "../Button";
+import FileEditIcon from "../icons/FileEditIcon";
 
 const EDITOR_CLASS = [
     "flex-1 p-5 leading-relaxed text-fg outline-none",
@@ -31,9 +35,22 @@ type WritingEditorProps = {
     isCorrectionMode?: boolean;
     onToggleCorrectionMode?: () => void;
     onEditorChange?: (editor: Editor | null) => void;
+    initialContent?: string | null;
+    onContentChange?: (content: string) => void;
+    saveStatus?: SaveStatus | null;
 }
 
-export default function WritingEditor({ isCorrectionPanelOpen, onToggleCorrectionPanel, canCorrect = false, isCorrectionMode = false, onToggleCorrectionMode, onEditorChange } : WritingEditorProps) {
+export default function WritingEditor({
+    isCorrectionPanelOpen,
+    onToggleCorrectionPanel,
+    canCorrect = false,
+    isCorrectionMode = false,
+    onToggleCorrectionMode,
+    onEditorChange,
+    initialContent,
+    onContentChange,
+    saveStatus,
+} : WritingEditorProps) {
     const t = useTranslations("writingWorkspace.writingEditor");
 
     const editor = useEditor({
@@ -58,6 +75,8 @@ export default function WritingEditor({ isCorrectionPanelOpen, onToggleCorrectio
             BlurSelection.configure({ className: "bg-highlight/40" }),
             CorrectionMark,
         ],
+        content: initialContent ? JSON.parse(initialContent) : undefined,
+        onUpdate: ({ editor }) => onContentChange?.(JSON.stringify(editor.getJSON())),
         immediatelyRender: false,
         enableInputRules: false,
         enablePasteRules: false,
@@ -81,33 +100,46 @@ export default function WritingEditor({ isCorrectionPanelOpen, onToggleCorrectio
     }) ?? 0;
 
     return (
-        <div className="flex min-h-180 flex-1 flex-col rounded-xl border border-border">
-            <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-2">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                    {canCorrect && (
-                        <div className="flex items-center gap-1.5">
-                            <p className="whitespace-nowrap text-muted">{t("correctionMode")}</p>
-                            <Switch
-                                checked={isCorrectionMode}
-                                onChange={onToggleCorrectionMode}
-                                checkedChildren={t("on")}
-                                unCheckedChildren={t("off")}
-                            />
-                        </div>
-                    )}
-
+        <div className="flex min-h-160 flex-1 flex-col rounded-xl border border-border">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-5 py-2">
+                {canCorrect && (
                     <div className="flex items-center gap-1.5">
-                        <p className="whitespace-nowrap text-muted">{t("correctionPanel")}</p>
+                        <p className="whitespace-nowrap text-muted">{t("correctionMode")}</p>
                         <Switch
-                            checked={isCorrectionPanelOpen}
-                            onChange={onToggleCorrectionPanel}
+                            checked={isCorrectionMode}
+                            onChange={onToggleCorrectionMode}
                             checkedChildren={t("on")}
                             unCheckedChildren={t("off")}
                         />
                     </div>
+                )}
+
+                <div className="flex items-center gap-1.5">
+                    <p className="whitespace-nowrap text-muted">{t("correctionPanel")}</p>
+                    <Switch
+                        checked={isCorrectionPanelOpen}
+                        onChange={onToggleCorrectionPanel}
+                        checkedChildren={t("on")}
+                        unCheckedChildren={t("off")}
+                    />
                 </div>
 
-                <p className="whitespace-nowrap text-sm text-muted">{t("wordCount", { count: wordCount })}</p>
+                <div className="ml-auto flex items-center gap-2">
+                    <Button
+                        label={t("fix")}
+                        type="button"
+                        variant="tertiary"
+                        size="sm"
+                        icon={<PencilAiIcon width={16} height={16} />}
+                    />
+
+                    <Button
+                        label={t("submit")}
+                        type="button"
+                        size="sm"
+                        icon={<FileEditIcon className="text-white" width={16} height={16} />}
+                    />
+                </div>
             </div>
 
             {editor && canCorrect && isCorrectionMode && (
@@ -123,6 +155,14 @@ export default function WritingEditor({ isCorrectionPanelOpen, onToggleCorrectio
             )}
 
             <EditorContent editor={editor} className="flex flex-1 flex-col" />
+
+            <div className="flex items-center justify-end gap-3 border-t border-border px-5 py-2 text-sm">
+                <p className="whitespace-nowrap text-muted">{t("wordCount", { count: wordCount })}</p>
+
+                {saveStatus === "saving" && <p className="whitespace-nowrap text-accent">{t("saveStatus.saving")}</p>}
+                {saveStatus === "saved" && <p className="whitespace-nowrap text-success">{t("saveStatus.saved")}</p>}
+                {saveStatus === "error" && <p className="whitespace-nowrap text-error">{t("saveStatus.error")}</p>}
+            </div>
         </div>
     );
 }

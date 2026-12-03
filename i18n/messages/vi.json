@@ -522,7 +522,14 @@
             "correctionMode": "Chế độ sửa bài",
             "on": "Bật",
             "off": "Tắt",
-            "placeholder": "Bắt đầu viết bài của bạn tại đây..."
+            "placeholder": "Bắt đầu viết bài của bạn tại đây...",
+            "saveStatus": {
+                "saving": "Đang lưu…",
+                "saved": "Đã lưu",
+                "error": "Lưu thất bại"
+            },
+            "fix": "Sửa bằng AI", 
+            "submit": "Nộp bài"
         },
         "correctionPanel": {
             "title": "Bảng sửa lỗi",
