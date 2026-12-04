@@ -531,6 +531,13 @@
             "fix": "Sửa bằng AI", 
             "submit": "Nộp bài"
         },
+        "aiCorrection": {
+            "pendingCorrections": "Còn {count} lỗi chưa xử lý. Hãy áp dụng hoặc xoá hết trước khi sửa tiếp bằng AI",
+            "applied": "Đã thêm {count} lỗi",
+            "skipped": "{count} lỗi không tìm thấy vị trí trong bài nên đã bỏ qua",
+            "noCorrections": "Không tìm thấy lỗi nào",
+            "emptyEssay": "Hãy viết bài trước khi sửa bằng AI"
+        },
         "correctionPanel": {
             "title": "Bảng sửa lỗi",
             "all": "Tất cả",

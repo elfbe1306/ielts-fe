@@ -20,12 +20,9 @@ export type CorrectionPatch = Pick<CorrectionAttrs, "criterion" | "text" | "desc
 
 // === AI Corrections ===
 
-export type ResponseLanguage = "VI" | "EN";
-
 export type GenerateCorrectionsRequest = {
     writingQuestionId: string;
     essay: string;
-    language: ResponseLanguage;
 };
 
 export type AiCorrection = {
@@ -46,7 +43,6 @@ export type GenerateCorrectionsResponse = {
 // export type GenerateGradeRequest = {
 //     writingQuestionId: string;
 //     essay: string;
-//     language: ResponseLanguage;
 // };
 
 // export type GenerateGradeResponse = {

@@ -5,6 +5,8 @@ import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { Plugin, PluginKey } from "@tiptap/pm/state";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
 
+export const CORRECTION_MARK_NAME = "correction";
+
 declare module "@tiptap/core" {
     interface Commands<ReturnType> {
         correction: {
@@ -89,7 +91,7 @@ function buildDecorations(doc: ProseMirrorNode, markName: string): DecorationSet
 }
 
 export const CorrectionMark = Mark.create({
-    name: "correction",
+    name: CORRECTION_MARK_NAME,
 
     inclusive: false,
 

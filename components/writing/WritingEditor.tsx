@@ -38,6 +38,8 @@ type WritingEditorProps = {
     initialContent?: string | null;
     onContentChange?: (content: string) => void;
     saveStatus?: SaveStatus | null;
+    onFix?: () => void;
+    isFixing?: boolean;
 }
 
 export default function WritingEditor({
@@ -50,6 +52,8 @@ export default function WritingEditor({
     initialContent,
     onContentChange,
     saveStatus,
+    onFix,
+    isFixing = false,
 } : WritingEditorProps) {
     const t = useTranslations("writingWorkspace.writingEditor");
 
@@ -131,6 +135,8 @@ export default function WritingEditor({
                         variant="tertiary"
                         size="sm"
                         icon={<PencilAiIcon width={16} height={16} />}
+                        loading={isFixing}
+                        onClick={onFix}
                     />
 
                     <Button

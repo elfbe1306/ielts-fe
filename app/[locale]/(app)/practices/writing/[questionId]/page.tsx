@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import { practiceDraftKeys, practiceDraftQueries } from "@/lib/queries/practiceWritingQueries";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useAiCorrections } from "@/hooks/useAiCorrections";
 import { practiceWritingApi } from "@/lib/api/practiceWritingApi";
 import { SaveStatus } from "@/types/writing-attempt-type";
 
@@ -40,12 +41,33 @@ export default function WritingPracticeQuestionPage() {
     const isLoading = questionQuery.isLoading || draftQuery.isLoading;
     const error = questionQuery.error ?? draftQuery.error;
 
+    const openCorrectionPanel = () => {
+        if (showCorrectionPanel) return;
+        setShowCorrectionPanel(true);
+        setSizes(SIZES_THREE_PANELS);
+    };
+
+    const handleToggleCorrectionPanel = () => {
+        if (showCorrectionPanel) {
+            setShowCorrectionPanel(false);
+            setSizes(SIZES_TWO_PANELS);
+        } else {
+            openCorrectionPanel();
+        }
+    };
+
     const { mutate: saveDraft, isPending: isSaving, isError: isSaveError } = useMutation({
         mutationFn: (value: string) => practiceWritingApi.saveDraft(questionId, { content: value }),
         onSuccess: (data, value) => {
             setSavedContent(value);
             queryClient.setQueryData(practiceDraftKeys.detail(questionId), data);
         },
+    });
+
+    const { generate: generateCorrections, isGenerating } = useAiCorrections({
+        editor,
+        writingQuestionId: questionId,
+        onApplied: openCorrectionPanel,
     });
 
     useEffect(() => {
@@ -61,16 +83,6 @@ export default function WritingPracticeQuestionPage() {
     } else if (savedContent !== null || draft) {
         saveStatus = "saved";
     }
-
-    const handleToggleCorrectionPanel = () => {
-        if (showCorrectionPanel) {
-            setShowCorrectionPanel(false);
-            setSizes(SIZES_TWO_PANELS);
-        } else {
-            setShowCorrectionPanel(true);
-            setSizes(SIZES_THREE_PANELS);
-        }
-    };
 
     if (isLoading) {
         return <div className="h-96 animate-pulse rounded-2xl border border-border bg-surface" />;
@@ -103,6 +115,8 @@ export default function WritingPracticeQuestionPage() {
                         initialContent={draft?.content}
                         onContentChange={setContent}
                         saveStatus={saveStatus}
+                        onFix={generateCorrections}
+                        isFixing={isGenerating}
                     />
                 </div>
             </Splitter.Panel>

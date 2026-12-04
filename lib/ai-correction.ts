@@ -1,8 +1,7 @@
+import { CORRECTION_MARK_NAME } from "@/components/writing/CorrectionMark";
 import { AiCorrection, CorrectionAttrs } from "@/types/writing-correction-type";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import type { Editor } from "@tiptap/react";
-
-export const CORRECTION_MARK_NAME = "correction";
 
 const BLOCK_SEPARATOR = "\n\n";
 const NO_POS = -1;
@@ -98,16 +97,4 @@ export function applyAiCorrections(editor: Editor, corrections: AiCorrection[]) 
     if (applied > 0) editor.view.dispatch(tr);
 
     return { applied, skipped: corrections.length - applied };
-}
-
-export function countPendingCorrections(doc: ProseMirrorNode): number {
-    const ids = new Set<string>();
-    doc.descendants((node) => {
-        for (const mark of node.marks) {
-            if (mark.type.name === CORRECTION_MARK_NAME && mark.attrs.id) {
-                ids.add(mark.attrs.id);
-            }
-        }
-    });
-    return ids.size;
 }

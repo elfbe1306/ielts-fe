@@ -531,6 +531,13 @@
             "fix": "Fix with AI", 
             "submit": "Submit"
         },
+        "aiCorrection": {
+            "pendingCorrections": "There are {count} corrections left. Apply or delete them all before using AI fix again",
+            "applied": "Added {count} corrections",
+            "skipped": "{count} corrections could not be located in the essay and were skipped",
+            "noCorrections": "No mistakes found",
+            "emptyEssay": "Write your essay before using AI fix"
+        },
         "correctionPanel": {
             "title": "Corrections",
             "all": "All",

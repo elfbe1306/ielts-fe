@@ -6,6 +6,7 @@ import WritingEditor from "@/components/writing/WritingEditor";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
 import { myMembershipQueries } from "@/lib/queries/courseMemberQueries";
 import { writingAssignmentQueries } from "@/lib/queries/writingAssignmentQueries";
+import { useAiCorrections } from "@/hooks/useAiCorrections";
 import { useQuery } from "@tanstack/react-query";
 import { Splitter } from "antd";
 import { useParams } from "next/navigation";
@@ -36,19 +37,30 @@ export default function WritingAssignmentPage() {
 
     const isStaff = membership?.role === "TEACHER" || membership?.role === "ASSISTANT";
 
+    const openCorrectionPanel = () => {
+        if (showCorrectionPanel) return;
+        setShowCorrectionPanel(true);
+        setSizes(SIZES_THREE_PANELS);
+    };
+
     const handleToggleCorrectionPanel = () => {
         if (showCorrectionPanel) {
             setShowCorrectionPanel(false);
             setSizes(SIZES_TWO_PANELS);
         } else {
-            setShowCorrectionPanel(true);
-            setSizes(SIZES_THREE_PANELS);
+            openCorrectionPanel();
         }
     };
 
     const handleToggleCorrectionMode = () => {
         setIsCorrectionMode(!isCorrectionMode);
     };
+
+    const { generate: generateCorrections, isGenerating } = useAiCorrections({
+        editor,
+        writingQuestionId: assignment?.writingQuestion.id,
+        onApplied: openCorrectionPanel,
+    });
 
     if (isLoading) {
         return <div className="h-96 animate-pulse rounded-2xl border border-border bg-surface" />;
@@ -82,6 +94,8 @@ export default function WritingAssignmentPage() {
                         isCorrectionMode={isCorrectionMode}
                         onToggleCorrectionMode={handleToggleCorrectionMode}
                         onEditorChange={setEditor}
+                        onFix={generateCorrections}
+                        isFixing={isGenerating}
                     />
                 </div>
             </Splitter.Panel>
