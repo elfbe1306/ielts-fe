@@ -71,7 +71,8 @@
         "breadcrumbs": {
             "practices": "Practice",
             "writing": "Writing",
-            "essay": "Essay"
+            "essay": "Essay",
+            "attempt": "Attempt"
         },
         "title": "Writing",
         "subtitle": "Pick a prompt to write. AI grades it on 4 criteria as soon as you submit.",
@@ -511,6 +512,54 @@
     "writingWorkspace": {
         "writingQuestionPanel": {
             "titleLabel": "Question"
+        },
+        "writingAttemptPanel": {
+            "titleLabel": "Your attempts",
+            "start": "Start writing",
+            "continueAttempt": "Continue writing",
+            "emptyTitle": "No attempts yet",
+            "emptySubtitle": "Click \"Start writing\" to begin your first attempt",
+            "mode": {
+                "PRACTICE": "Practice",
+                "MOCK_TEST": "Mock test"
+            },
+            "status": {
+                "DRAFT": "In progress",
+                "SUBMITTED": "Submitted",
+                "GRADING": "Grading",
+                "GRADED": "Graded"
+            },
+            "updated": "Updated {date}",
+            "submitted": "Submitted {date}",
+            "grade": {
+                "taskResponse": "Task Response",
+                "coherenceCohesion": "Coherence & Cohesion",
+                "lexicalResource": "Lexical Resource",
+                "grammaticalRange": "Grammatical Range"
+            },
+            "continue": "Continue",
+            "createAttemptModal": {
+                "title": "Choose a mode",
+                "subtitle": "How would you like to write this time?",
+                "practice": {
+                    "title": "Practice",
+                    "description": "Write at your own pace with AI pointing out mistakes as you go.",
+                    "features": {
+                        "ai": "AI corrections",
+                        "correctionPanel": "Correction panel",
+                        "noTimeLimit": "No time limit"
+                    }
+                },
+                "mockTest": {
+                    "title": "Mock test",
+                    "description": "Real exam conditions, graded after you submit.",
+                    "features": {
+                        "noAi": "No AI corrections",
+                        "grading": "Graded on 4 criteria",
+                        "timer": "Timed like the real exam"
+                    }
+                }
+            }
         },
         "assignmentNote": {
             "noteLabel": "Note",

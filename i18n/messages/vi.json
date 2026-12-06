@@ -71,7 +71,8 @@
         "breadcrumbs": {
             "practices": "Luyện tập",
             "writing": "Writing",
-            "essay": "Bài viết"
+            "essay": "Bài viết",
+            "attempt": "Bài làm"
         },
         "title": "Writing",
         "subtitle": "Chọn một đề để viết. AI chấm theo 4 tiêu chí ngay khi bạn nộp.",
@@ -511,6 +512,54 @@
     "writingWorkspace": {
         "writingQuestionPanel": {
             "titleLabel": "Đề bài"
+        },
+        "writingAttemptPanel": {
+            "titleLabel": "Các lần làm bài",
+            "start": "Làm bài",
+            "continueAttempt": "Tiếp tục làm bài",
+            "emptyTitle": "Chưa có lần làm nào",
+            "emptySubtitle": "Bấm \"Làm bài\" để bắt đầu lần đầu tiên",
+            "mode": {
+                "PRACTICE": "Luyện tập",
+                "MOCK_TEST": "Thi thử"
+            },
+            "status": {
+                "DRAFT": "Đang làm",
+                "SUBMITTED": "Đã nộp",
+                "GRADING": "Đang chấm",
+                "GRADED": "Đã chấm"
+            },
+            "updated": "Cập nhật {date}",
+            "submitted": "Nộp {date}",
+            "grade": {
+                "taskResponse": "Hoàn thành yêu cầu đề",
+                "coherenceCohesion": "Mạch lạc và liên kết",
+                "lexicalResource": "Từ vựng",
+                "grammaticalRange": "Ngữ pháp"
+            },
+            "continue": "Tiếp tục",
+            "createAttemptModal": {
+                "title": "Chọn chế độ làm bài",
+                "subtitle": "Bạn muốn làm bài theo chế độ nào?",
+                "practice": {
+                    "title": "Luyện tập",
+                    "description": "Viết thoải mái, được AI chỉ lỗi trong lúc viết.",
+                    "features": {
+                        "ai": "Sửa bằng AI",
+                        "correctionPanel": "Bảng sửa lỗi",
+                        "noTimeLimit": "Không giới hạn thời gian"
+                    }
+                },
+                "mockTest": {
+                    "title": "Thi thử",
+                    "description": "Giống phòng thi thật, chấm điểm sau khi nộp.",
+                    "features": {
+                        "noAi": "Không có sửa bằng AI",
+                        "grading": "Chấm điểm 4 tiêu chí",
+                        "timer": "Đếm giờ như thi thật"
+                    }
+                }            
+            }
         },
         "assignmentNote": {
             "noteLabel": "Ghi chú",

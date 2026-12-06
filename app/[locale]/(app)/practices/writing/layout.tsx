@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 
 export default function WritingPracticeLayout({ children } : { children: React.ReactNode }) {
-    const { questionId } = useParams<{ questionId?: string }>();
+    const { questionId, attemptId } = useParams<{ questionId?: string; attemptId?: string }>();
     const t = useTranslations("writing.breadcrumbs");
 
     const breadcrumbItems: BreadcrumbItem[] = [
@@ -24,6 +24,13 @@ export default function WritingPracticeLayout({ children } : { children: React.R
         breadcrumbItems.push({
             title: t("essay"),
             path: ROUTES.practices.writingQuestion(questionId),
+        });
+    }
+
+    if (questionId && attemptId) {
+        breadcrumbItems.push({
+            title: t("attempt"),
+            path: ROUTES.practices.writingAttempt(questionId, attemptId),
         });
     }
 

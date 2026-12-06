@@ -1,88 +1,24 @@
 "use client";
 
-import CorrectionPanel from "@/components/writing/CorrectionPanel";
-import WritingEditor from "@/components/writing/WritingEditor";
+import AttemptPanel from "@/components/writing/AttemptPanel";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
+import { practiceAttemptQueries } from "@/lib/queries/practiceAttemptQueries";
 import { writingQuestionQueries } from "@/lib/queries/writingQuestionQueries";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Splitter } from "antd";
+import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import type { Editor } from "@tiptap/react";
-import { practiceDraftKeys, practiceDraftQueries } from "@/lib/queries/practiceWritingQueries";
-import { useDebounce } from "@/hooks/useDebounce";
-import { useAiCorrections } from "@/hooks/useAiCorrections";
-import { practiceWritingApi } from "@/lib/api/practiceWritingApi";
-import { SaveStatus } from "@/types/writing-attempt-type";
-
-type PanelSize = number | string;
-
-const SIZES_TWO_PANELS: PanelSize[] = ["40%", "60%"];
-const SIZES_THREE_PANELS: PanelSize[] = ["25%", "50%", "25%"];
 
 export default function WritingPracticeQuestionPage() {
     const { questionId } = useParams<{ questionId: string }>();
-    const queryClient = useQueryClient();
-
-    const [editor, setEditor] = useState<Editor | null>(null);
-    const [showCorrectionPanel, setShowCorrectionPanel] = useState<boolean>(false);
-    const [sizes, setSizes] = useState<PanelSize[]>(SIZES_TWO_PANELS);
-
-    const [content, setContent] = useState<string | null>(null);
-    const [savedContent, setSavedContent] = useState<string | null>(null);
-    const debouncedContent = useDebounce(content, 1500);
 
     const questionQuery = useQuery(writingQuestionQueries.detail(questionId));
-    const draftQuery = useQuery(practiceDraftQueries.detail(questionId));
+    const attemptsQuery = useQuery(practiceAttemptQueries.list(questionId));
 
     const question = questionQuery.data;
-    const draft = draftQuery.data;
+    const attempts = attemptsQuery.data ?? [];
 
-    const isLoading = questionQuery.isLoading || draftQuery.isLoading;
-    const error = questionQuery.error ?? draftQuery.error;
+    const isLoading = questionQuery.isLoading || attemptsQuery.isLoading;
 
-    const openCorrectionPanel = () => {
-        if (showCorrectionPanel) return;
-        setShowCorrectionPanel(true);
-        setSizes(SIZES_THREE_PANELS);
-    };
-
-    const handleToggleCorrectionPanel = () => {
-        if (showCorrectionPanel) {
-            setShowCorrectionPanel(false);
-            setSizes(SIZES_TWO_PANELS);
-        } else {
-            openCorrectionPanel();
-        }
-    };
-
-    const { mutate: saveDraft, isPending: isSaving, isError: isSaveError } = useMutation({
-        mutationFn: (value: string) => practiceWritingApi.saveDraft(questionId, { content: value }),
-        onSuccess: (data, value) => {
-            setSavedContent(value);
-            queryClient.setQueryData(practiceDraftKeys.detail(questionId), data);
-        },
-    });
-
-    const { generate: generateCorrections, isGenerating } = useAiCorrections({
-        editor,
-        writingQuestionId: questionId,
-        onApplied: openCorrectionPanel,
-    });
-
-    useEffect(() => {
-        if (debouncedContent === null || debouncedContent === savedContent) return;
-        saveDraft(debouncedContent);
-    }, [debouncedContent, savedContent, saveDraft]);
-
-    let saveStatus: SaveStatus | null = null;
-    if (isSaveError) {
-        saveStatus = "error";
-    } else if (isSaving || (content !== null && content !== savedContent)) {
-        saveStatus = "saving";
-    } else if (savedContent !== null || draft) {
-        saveStatus = "saved";
-    }
+    const error = questionQuery.error ?? attemptsQuery.error;
 
     if (isLoading) {
         return <div className="h-96 animate-pulse rounded-2xl border border-border bg-surface" />;
@@ -99,37 +35,17 @@ export default function WritingPracticeQuestionPage() {
     if (!question) return null;
 
     return (
-        <Splitter className="rounded-2xl border border-border bg-bg" onResize={setSizes}>
-            <Splitter.Panel size={sizes[0]} min="20%" max="50%">
-                <div className="p-6">
+        <>
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
+                <div className="min-w-0 flex-1 rounded-2xl border border-border bg-bg p-6">
                     <WritingQuestionPanel question={question} />
                 </div>
-            </Splitter.Panel>
 
-            <Splitter.Panel size={sizes[1]} min="30%">
-                <div className="p-6">
-                    <WritingEditor
-                        isCorrectionPanelOpen={showCorrectionPanel}
-                        onToggleCorrectionPanel={handleToggleCorrectionPanel}
-                        onEditorChange={setEditor}
-                        initialContent={draft?.content}
-                        onContentChange={setContent}
-                        saveStatus={saveStatus}
-                        onFix={generateCorrections}
-                        isFixing={isGenerating}
-                    />
-                </div>
-            </Splitter.Panel>
-
-            {showCorrectionPanel && (
-                <Splitter.Panel size={sizes[2]} min="20%" max="40%">
-                    <div className="relative h-full">
-                        <div className="absolute inset-0 flex flex-col p-6">
-                            <CorrectionPanel editor={editor} />
-                        </div>
-                    </div>
-                </Splitter.Panel>
-            )}
-        </Splitter>
-    );
+                <AttemptPanel
+                    questionId={questionId}
+                    attempts={attempts}
+                />
+            </div>
+        </>
+    )
 }
