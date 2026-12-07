@@ -115,3 +115,11 @@
 //         </Splitter>
 //     );
 // }
+
+export default function WritingAssignmentPage() {
+    return (
+        <div>
+
+        </div>
+    );
+}
