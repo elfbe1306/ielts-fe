@@ -587,6 +587,45 @@
             "noCorrections": "No mistakes found",
             "emptyEssay": "Write your essay before using AI fix"
         },
+        "submitAttempt": {
+            "emptyEssay": "Write your essay before submitting"
+        },
+        "gradingProgress": {
+            "mode": {
+                "PRACTICE": "Practice",
+                "MOCK_TEST": "Mock test"
+            },
+            "steps": {
+                "submit": { "title": "Submit", "description": "Save your final essay" },
+                "grade": { "title": "AI grading", "description": "Score 4 criteria and find mistakes" },
+                "save": { "title": "Save results", "description": "Mark mistakes in your essay" },
+                "complete": { "title": "Done", "description": "Ready to view your results" }
+            },        
+            "running": {
+                "title": "Grading your essay",
+                "subtitle": "AI is reading your essay and scoring it on the 4 IELTS criteria. Hang on a moment."            
+            },
+            "complete": {
+                "title": "Your essay has been graded",
+                "subtitle": "See your score for each criterion and the mistakes marked in your essay."
+            },
+            "failed": {
+                "title": "Grading didn't finish",
+                "subtitle": "Something went wrong while calling the AI. Your essay is unchanged.",
+                "retry": "Try again"
+            },
+            "hint": "This usually takes 30–60 seconds. If you close this page, open the attempt again to continue."                
+        },
+        "attemptResult": {
+            "criteria": {
+                "taskResponse": "Task Response",
+                "coherenceCohesion": "Coherence & Cohesion",
+                "lexicalResource": "Lexical Resource",
+                "grammaticalRange": "Grammatical Range"
+            },
+            "overallScore": "Overall Band",
+            "overallFeedback": "Overall Feedback"
+        },
         "correctionPanel": {
             "title": "Corrections",
             "all": "All",

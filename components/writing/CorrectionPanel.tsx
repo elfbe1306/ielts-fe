@@ -20,9 +20,10 @@ type CorrectionItem = CorrectionRange & {
 type CorrectionPanelProps = {
     editor: Editor | null;
     canEdit?: boolean;
+    readOnly?: boolean;
 };
 
-export default function CorrectionPanel ({ editor, canEdit = false } : CorrectionPanelProps) {
+export default function CorrectionPanel ({ editor, canEdit = false, readOnly = false } : CorrectionPanelProps) {
     const t = useTranslations("writingWorkspace.correctionPanel");
 
     const [filter, setFilter] = useState<CriterionFilter>("ALL");
@@ -147,7 +148,7 @@ export default function CorrectionPanel ({ editor, canEdit = false } : Correctio
                                             <span className="truncate text-sm text-muted">{t(`types.${item.attrs.type}`)}</span>
                                         </div>
 
-                                        {!isEditing && (
+                                        {!isEditing && !readOnly && (
                                             <div className="flex shrink-0 items-center gap-1.5">
                                                 {canEdit && (
                                                     <button
@@ -196,15 +197,17 @@ export default function CorrectionPanel ({ editor, canEdit = false } : Correctio
                                                 <p className="text-sm text-fg/80">{item.attrs.description}</p>
                                             )}
 
-                                            <div className="mt-1 flex justify-end">
-                                                <Button
-                                                    label={t("apply")}
-                                                    type="button"
-                                                    variant="tertiary"
-                                                    size="sm"
-                                                    onClick={() => handleApply(item.attrs.id)}
-                                                />
-                                            </div>
+                                            {!readOnly && (
+                                                <div className="mt-1 flex justify-end">
+                                                    <Button
+                                                        label={t("apply")}
+                                                        type="button"
+                                                        variant="tertiary"
+                                                        size="sm"
+                                                        onClick={() => handleApply(item.attrs.id)}
+                                                    />
+                                                </div>
+                                            )}
                                         </>
                                     )}
                                 </div>
@@ -214,7 +217,7 @@ export default function CorrectionPanel ({ editor, canEdit = false } : Correctio
                 )}
             </div>
 
-            {visible.length > 0 && (
+            {!readOnly && visible.length > 0 && (
                 <div className="flex items-center justify-end gap-1.5 border-t border-border pt-3">
                     <Popconfirm
                         title={t("applyAllPopconfirm.title")}

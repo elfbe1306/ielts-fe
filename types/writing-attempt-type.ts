@@ -45,3 +45,8 @@ export type CreatePracticeAttemptRequest = {
 export type SaveWritingAttemptRequest = {
     content: string;
 };
+
+export type GradePracticeAttemptRequest = {
+    grade: WritingGrade;
+    gradedContent: string;
+};

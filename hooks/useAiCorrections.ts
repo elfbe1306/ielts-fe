@@ -9,13 +9,13 @@ import { GenerateCorrectionsRequest } from "@/types/writing-correction-type";
 
 type UseAiCorrectionsOptions = {
     editor: Editor | null;
-    writingQuestionId: string | undefined;
+    writingQuestionId: string;
     onApplied: () => void;
 };
 
 export function useAiCorrections({ editor, writingQuestionId, onApplied }: UseAiCorrectionsOptions) {
-    const message = useAppMessage();
     const t = useTranslations("writingWorkspace.aiCorrection");
+    const message = useAppMessage();
 
     const { mutate, isPending } = useMutation({
         mutationFn: (request: GenerateCorrectionsRequest) => writingAiApi.generateCorrections(request),

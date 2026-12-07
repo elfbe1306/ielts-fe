@@ -29,6 +29,7 @@ function countWords(text: string): number {
 }
 
 type WritingEditorProps = {
+    readOnly?: boolean;
     isCorrectionPanelOpen: boolean;
     onToggleCorrectionPanel: () => void;
     canCorrect?: boolean;
@@ -40,9 +41,12 @@ type WritingEditorProps = {
     saveStatus?: SaveStatus | null;
     onFix?: () => void;
     isFixing?: boolean;
+    onSubmit?: () => void;
+    isSubmitting?: boolean;
 }
 
 export default function WritingEditor({
+    readOnly = false,
     isCorrectionPanelOpen,
     onToggleCorrectionPanel,
     canCorrect = false,
@@ -54,6 +58,8 @@ export default function WritingEditor({
     saveStatus,
     onFix,
     isFixing = false,
+    onSubmit,
+    isSubmitting = false,
 } : WritingEditorProps) {
     const t = useTranslations("writingWorkspace.writingEditor");
 
@@ -80,6 +86,7 @@ export default function WritingEditor({
             CorrectionMark,
         ],
         content: initialContent ? JSON.parse(initialContent) : undefined,
+        editable: !readOnly,
         onUpdate: ({ editor }) => onContentChange?.(JSON.stringify(editor.getJSON())),
         immediatelyRender: false,
         enableInputRules: false,
@@ -128,24 +135,28 @@ export default function WritingEditor({
                     />
                 </div>
 
-                <div className="ml-auto flex items-center gap-2">
-                    <Button
-                        label={t("fix")}
-                        type="button"
-                        variant="tertiary"
-                        size="sm"
-                        icon={<PencilAiIcon width={16} height={16} />}
-                        loading={isFixing}
-                        onClick={onFix}
-                    />
+                {!readOnly && (
+                    <div className="ml-auto flex items-center gap-2">
+                        <Button
+                            label={t("fix")}
+                            type="button"
+                            variant="tertiary"
+                            size="sm"
+                            icon={<PencilAiIcon width={16} height={16} />}
+                            loading={isFixing}
+                            onClick={onFix}
+                        />
 
-                    <Button
-                        label={t("submit")}
-                        type="button"
-                        size="sm"
-                        icon={<FileEditIcon className="text-white" width={16} height={16} />}
-                    />
-                </div>
+                        <Button
+                            label={t("submit")}
+                            type="button"
+                            size="sm"
+                            icon={<FileEditIcon className="text-white" width={16} height={16} />}
+                            loading={isSubmitting}
+                            onClick={onSubmit}
+                        />
+                    </div>
+                )}
             </div>
 
             {editor && canCorrect && isCorrectionMode && (

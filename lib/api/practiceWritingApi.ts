@@ -1,4 +1,4 @@
-import { CreatePracticeAttemptRequest, SaveWritingAttemptRequest, WritingAttempt, WritingAttemptSummary } from "@/types/writing-attempt-type";
+import { CreatePracticeAttemptRequest, GradePracticeAttemptRequest, SaveWritingAttemptRequest, WritingAttempt, WritingAttemptSummary } from "@/types/writing-attempt-type";
 import { http } from "./http";
 
 export const practiceWritingApi = {
@@ -13,4 +13,10 @@ export const practiceWritingApi = {
 
     updateAttempt: (attemptId: string, data: SaveWritingAttemptRequest) =>
         http.patch<WritingAttempt>(`/api/practices/writing-attempts/${attemptId}`, data),
+
+    submitAttempt: (attemptId: string, data: SaveWritingAttemptRequest) =>
+        http.post<WritingAttempt>(`/api/practices/writing-attempts/${attemptId}/submit`, data),
+
+    gradeAttempt: (attemptId: string, data: GradePracticeAttemptRequest) =>
+        http.post<WritingAttempt>(`/api/practices/writing-attempts/${attemptId}/grade`, data),
 }

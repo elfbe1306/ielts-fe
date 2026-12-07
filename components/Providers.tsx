@@ -164,6 +164,9 @@ export default function Providers({ children }: ProviderProps) {
                                     inkBarColor: "var(--color-accent)",
                                     // đường kẻ dưới thanh tab
                                     colorBorderSecondary: "var(--color-border)",
+                                },
+                                Timeline: {
+                                    colorPrimary: "var(--color-accent)"
                                 }
                             }
                         }}

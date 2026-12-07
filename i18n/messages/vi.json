@@ -587,6 +587,45 @@
             "noCorrections": "Không tìm thấy lỗi nào",
             "emptyEssay": "Hãy viết bài trước khi sửa bằng AI"
         },
+        "submitAttempt": {
+            "emptyEssay": "Hãy viết bài trước khi nộp"
+        },
+        "gradingProgress": {
+            "mode": {
+                "PRACTICE": "Luyện tập",
+                "MOCK_TEST": "Thi thử"
+            },
+            "steps": {
+                "submit": { "title": "Nộp bài", "description": "Lưu bài làm cuối cùng" },
+                "grade": { "title": "AI chấm điểm", "description": "Chấm 4 tiêu chí và tìm lỗi" },
+                "save": { "title": "Lưu kết quả", "description": "Đánh dấu lỗi vào bài" },
+                "complete": { "title": "Hoàn tất", "description": "Sẵn sàng xem kết quả" }
+            },        
+            "running": {
+                "title": "Đang chấm bài của bạn",
+                "subtitle": "AI đang đọc bài và chấm theo 4 tiêu chí IELTS. Bạn chờ một chút nhé."
+            },
+            "complete": {
+                "title": "Bài của bạn đã được chấm",
+                "subtitle": "Xem điểm từng tiêu chí và các lỗi được đánh dấu trong bài."
+            },
+            "failed": {
+                "title": "Chấm bài chưa thành công",
+                "subtitle": "Đã có lỗi khi gọi AI. Bài làm vẫn được giữ nguyên.",
+                "retry": "Thử lại"
+            },
+            "hint": "Thường mất 30–60 giây. Nếu lỡ đóng trang, mở lại bài làm để chạy tiếp."       
+        },
+        "attemptResult": {
+            "criteria": {
+                "taskResponse": "Hoàn thành yêu cầu đề",
+                "coherenceCohesion": "Mạch lạc và liên kết",
+                "lexicalResource": "Từ vựng",
+                "grammaticalRange": "Ngữ pháp"
+            },
+            "overallScore": "Overall",
+            "overallFeedback": "Nhận xét chung"
+        },
         "correctionPanel": {
             "title": "Bảng sửa lỗi",
             "all": "Tất cả",
