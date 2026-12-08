@@ -2,7 +2,7 @@ import { CorrectionAttrs, CorrectionRange } from "@/types/writing-correction-typ
 import { CorrectionType, CRITERION_STYLES } from "@/types/writing-criterion-type";
 import { Mark, mergeAttributes } from "@tiptap/core";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
-import { Plugin, PluginKey } from "@tiptap/pm/state";
+import { EditorState, Plugin, PluginKey } from "@tiptap/pm/state";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
 
 export const CORRECTION_MARK_NAME = "correction";
@@ -31,6 +31,12 @@ const MARK_CLASS: Record<CorrectionType, string> = {
 const LEADING_PUNCTUATION = /^[,.;:!?)\]]/;
 
 const correctionWidgetsKey = new PluginKey<DecorationSet>("correctionWidgets");
+
+export const activeCorrectionKey = new PluginKey<string | null>("activeCorrection");
+
+export function getActiveCorrectionId(state: EditorState): string | null {
+    return activeCorrectionKey.getState(state) ?? null;
+}
 
 export function collectCorrections(doc: ProseMirrorNode, markName: string): CorrectionRange[] {
     const ranges = new Map<string, CorrectionRange>();
@@ -71,8 +77,10 @@ function createWidget({ attrs }: CorrectionRange, index: number): HTMLElement {
     }
 
     const badge = document.createElement("span");
-    badge.className = `relative -top-2 ml-0.5 inline-flex size-4 select-none items-center justify-center rounded-full text-xs font-semibold leading-none ${CRITERION_STYLES[attrs.criterion].badge}`;
+    badge.className = `relative -top-2 ml-0.5 inline-flex size-4 cursor-pointer select-none items-center justify-center rounded-full text-xs font-semibold leading-none ${CRITERION_STYLES[attrs.criterion].badge}`;
     badge.textContent = String(index + 1);
+    badge.dataset.correctionBadge = "";
+    badge.dataset.correctionId = attrs.id;
     wrapper.appendChild(badge);
 
     return wrapper;
@@ -255,6 +263,43 @@ export const CorrectionMark = Mark.create({
                 },
                 props: {
                     decorations: (state) => correctionWidgetsKey.getState(state),
+                },
+            }),
+
+            new Plugin<string | null>({
+                key: activeCorrectionKey,
+                state: {
+                    init: () => null,
+                    apply: (tr, value) => {
+                        const clickedId = tr.getMeta(activeCorrectionKey);
+
+                        if (clickedId !== undefined) {
+                            return clickedId;
+                        }
+
+                        return value;
+                    },
+                },
+                props: {
+                    handleClick: (view, _pos, event) => {
+                        let clickedId: string | null = null;
+
+                        if (event.target instanceof HTMLElement) {
+                            const badge = event.target.closest<HTMLElement>("[data-correction-badge]");
+
+                            if (badge) {
+                                clickedId = badge.dataset.correctionId ?? null;
+                            }
+                        }
+
+                        view.dispatch(view.state.tr.setMeta(activeCorrectionKey, clickedId));
+
+                        if (clickedId) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    },
                 },
             }),
         ];

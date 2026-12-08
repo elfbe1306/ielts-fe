@@ -2,8 +2,8 @@ import { CRITERIA, CRITERION_FILTER_STYLES, CRITERION_STYLES, CriterionFilter } 
 import { CorrectionPatch, CorrectionRange } from "@/types/writing-correction-type";
 import { useEditorState, type Editor } from "@tiptap/react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
-import { collectCorrections, CorrectionMark } from "./CorrectionMark";
+import { useEffect, useRef, useState } from "react";
+import { collectCorrections, CorrectionMark, getActiveCorrectionId } from "./CorrectionMark";
 import { Popconfirm } from "antd";
 import TrashIcon from "../icons/TrashIcon";
 import PencilIcon from "../icons/PencilIcon";
@@ -29,6 +29,8 @@ export default function CorrectionPanel ({ editor, canEdit = false, readOnly = f
     const [filter, setFilter] = useState<CriterionFilter>("ALL");
     const [editingId, setEditingId] = useState<string | null>(null);
 
+    const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
+
     const corrections: CorrectionItem[] = useEditorState({
         editor,
         selector: ({ editor }) => {
@@ -42,6 +44,28 @@ export default function CorrectionPanel ({ editor, canEdit = false, readOnly = f
             }));
         },
     }) ?? [];
+
+    const activeCorrectionId = useEditorState({
+        editor,
+        selector: ({ editor }) => (editor ? getActiveCorrectionId(editor.state) : null),
+    }) ?? null;
+
+    const [prevActiveId, setPrevActiveId] = useState<string | null>(activeCorrectionId);
+    if (activeCorrectionId !== prevActiveId) {
+        setPrevActiveId(activeCorrectionId);
+
+        const active = corrections.find((item) => item.attrs.id === activeCorrectionId);
+        if (active && filter !== "ALL" && filter !== active.attrs.criterion) {
+            setFilter("ALL");
+        }
+    }
+
+    useEffect(() => {
+        if (!activeCorrectionId) return;
+
+        const card = cardRefs.current.get(activeCorrectionId);
+        card?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }, [activeCorrectionId]);
 
     const countOf = (item: CriterionFilter) => {
         if (item === "ALL") return corrections.length;
@@ -134,9 +158,20 @@ export default function CorrectionPanel ({ editor, canEdit = false, readOnly = f
                         {visible.map((item) => {
                             const style = CRITERION_STYLES[item.attrs.criterion];
                             const isEditing = editingId === item.attrs.id;
+                            const isActiveCard = activeCorrectionId === item.attrs.id;
 
                             return (
-                                <div key={item.attrs.id} className="flex flex-col gap-2 rounded-xl border border-border bg-bg p-3">
+                                <div
+                                    key={item.attrs.id}
+                                    ref={(element) => {
+                                        if (element) {
+                                            cardRefs.current.set(item.attrs.id, element);
+                                        } else {
+                                            cardRefs.current.delete(item.attrs.id);
+                                        }
+                                    }}
+                                    className={`flex flex-col gap-2 rounded-xl bg-bg p-3 ${isActiveCard ? "border-accent border-2" : "border-border border"}`}
+                                >
                                     <div className="flex items-center justify-between gap-2">
                                         <div className="flex min-w-0 items-center gap-2">
                                             <span className={`flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${style.badge}`}>

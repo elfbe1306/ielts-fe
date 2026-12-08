@@ -1,11 +1,12 @@
 import { practiceAttemptKeys } from "@/lib/queries/practiceAttemptQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Splitter } from "antd";
-import type { Editor } from "@tiptap/react";
+import { useEditorState, type Editor } from "@tiptap/react";
 import { useEffect, useState } from "react";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
 import WritingEditor from "@/components/writing/WritingEditor";
 import CorrectionPanel from "@/components/writing/CorrectionPanel";
+import { getActiveCorrectionId } from "@/components/writing/CorrectionMark";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAiCorrections } from "@/hooks/useAiCorrections";
 import useSubmitAttempt from "@/hooks/useSubmitAttempt";
@@ -48,6 +49,20 @@ export default function AttemptWritingView({ question, attempt } : AttemptWritin
             openCorrectionPanel();
         }
     };
+
+    const activeCorrectionId = useEditorState({
+        editor,
+        selector: ({ editor }) => (editor ? getActiveCorrectionId(editor.state) : null),
+    }) ?? null;
+
+    const [prevActiveId, setPrevActiveId] = useState<string | null>(null);
+    if (activeCorrectionId !== prevActiveId) {
+        setPrevActiveId(activeCorrectionId);
+
+        if (activeCorrectionId) {
+            openCorrectionPanel();
+        }
+    }
 
     const { mutate: saveAttempt, isPending: isSaving, isError: isSaveError } = useMutation({
         mutationFn: (value: string) => practiceWritingApi.updateAttempt(attempt.id, { content: value }),

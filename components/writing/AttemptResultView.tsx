@@ -4,9 +4,10 @@ import { Splitter } from "antd";
 import { useTranslations } from "next-intl";
 import WritingQuestionPanel from "./WritingQuestionPanel";
 import { useState } from "react";
-import type { Editor } from "@tiptap/react";
+import { useEditorState, type Editor } from "@tiptap/react";
 import CorrectionPanel from "./CorrectionPanel";
 import WritingEditor from "./WritingEditor";
+import { getActiveCorrectionId } from "./CorrectionMark";
 
 type PanelSize = number | string;
 
@@ -79,6 +80,21 @@ export default function AttemptResultView({ question, attempt } : AttemptResultV
         setShowCorrectionPanel(next);
         setSizes(next ? SIZES_THREE_PANELS : SIZES_TWO_PANELS);
     };
+
+    const activeCorrectionId = useEditorState({
+        editor,
+        selector: ({ editor }) => (editor ? getActiveCorrectionId(editor.state) : null),
+    }) ?? null;
+
+    const [prevActiveId, setPrevActiveId] = useState<string | null>(null);
+    if (activeCorrectionId !== prevActiveId) {
+        setPrevActiveId(activeCorrectionId);
+
+        if (activeCorrectionId && !showCorrectionPanel) {
+            setShowCorrectionPanel(true);
+            setSizes(SIZES_THREE_PANELS);
+        }
+    }
 
     return (
         <div className="flex flex-col gap-4">
