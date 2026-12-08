@@ -50,10 +50,10 @@ type OverallCardProps = {
 
 function OverallCard({ scoreLabel, feedbackLabel, score, feedback } : OverallCardProps) {
     return (
-        <div className="flex flex-row items-stretch gap-4 rounded-2xl border border-border bg-bg p-5">
-            <div className="flex shrink-0 flex-col items-center justify-center gap-1 rounded-xl bg-accent-bg px-8 py-4">
+        <div className="flex flex-row items-center gap-5 rounded-2xl border border-border bg-bg p-5">
+            <div className="flex size-28 shrink-0 flex-col items-center justify-center gap-1 rounded-full border-3 border-accent bg-accent-bg">
                 <p className="text-sm font-semibold text-accent">{scoreLabel}</p>
-                <p className="text-4xl font-bold tabular-nums text-accent">{score.toFixed(1)}</p>
+                <p className="text-4xl font-bold leading-none tabular-nums text-accent">{score.toFixed(1)}</p>
             </div>
 
             {feedback && (
