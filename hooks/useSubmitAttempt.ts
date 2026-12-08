@@ -6,6 +6,7 @@ import { SaveWritingAttemptRequest } from "@/types/writing-attempt-type";
 import { practiceWritingApi } from "@/lib/api/practiceWritingApi";
 import { buildTextIndex } from "@/lib/ai-correction";
 import { practiceAttemptKeys } from "@/lib/queries/practiceAttemptQueries";
+import { collectCorrections, CORRECTION_MARK_NAME } from "@/components/writing/CorrectionMark";
 
 type UseSubmitAttemptOptions = {
     editor: Editor | null;
@@ -36,6 +37,13 @@ export default function useSubmitAttempt({ editor, questionId, attemptId } : Use
 
         if (text.trim() === "") {
             message.warning(t("emptyEssay"));
+            return;
+        }
+
+        const pendingCount = collectCorrections(editor.state.doc, CORRECTION_MARK_NAME).length;
+
+        if (pendingCount > 0) {
+            message.warning(t("pendingCorrections", { count: pendingCount }));
             return;
         }
 

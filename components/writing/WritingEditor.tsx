@@ -1,9 +1,9 @@
 import { Placeholder, Selection as BlurSelection } from "@tiptap/extensions";
-import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
+import { EditorContent, useEditor, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Switch } from "antd";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { CorrectionMark } from "./CorrectionMark";
 import { BubbleMenu } from "@tiptap/react/menus";
 import CorrectionMenu from "../assignment/CorrectionMenu";
@@ -63,6 +63,8 @@ export default function WritingEditor({
 } : WritingEditorProps) {
     const t = useTranslations("writingWorkspace.writingEditor");
 
+    const [wordCount, setWordCount] = useState<number>(0);
+
     const editor = useEditor({
         extensions: [
             StarterKit.configure({
@@ -87,7 +89,13 @@ export default function WritingEditor({
         ],
         content: initialContent ? JSON.parse(initialContent) : undefined,
         editable: !readOnly,
-        onUpdate: ({ editor }) => onContentChange?.(JSON.stringify(editor.getJSON())),
+        onCreate: ({ editor }) => {
+            setWordCount(countWords(editor.getText()));
+        },
+        onUpdate: ({ editor }) => {
+            setWordCount(countWords(editor.getText()));
+            onContentChange?.(JSON.stringify(editor.getJSON()));
+        },
         immediatelyRender: false,
         enableInputRules: false,
         enablePasteRules: false,
@@ -104,11 +112,6 @@ export default function WritingEditor({
         onEditorChange(editor);
         return () => onEditorChange(null);
     }, [editor, onEditorChange]);
-
-    const wordCount = useEditorState({
-        editor,
-        selector: ({ editor }) => countWords(editor?.getText() ?? ""),
-    }) ?? 0;
 
     return (
         <div className="flex min-h-160 flex-1 flex-col rounded-xl border border-border">

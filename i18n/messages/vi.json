@@ -588,7 +588,8 @@
             "emptyEssay": "Hãy viết bài trước khi sửa bằng AI"
         },
         "submitAttempt": {
-            "emptyEssay": "Hãy viết bài trước khi nộp"
+            "emptyEssay": "Hãy viết bài trước khi nộp",
+            "pendingCorrections": "Còn {count} lỗi chưa xử lý. Hãy áp dụng hoặc xoá hết trước khi nộp bài"
         },
         "gradingProgress": {
             "mode": {

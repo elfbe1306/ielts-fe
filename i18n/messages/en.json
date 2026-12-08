@@ -588,7 +588,8 @@
             "emptyEssay": "Write your essay before using AI fix"
         },
         "submitAttempt": {
-            "emptyEssay": "Write your essay before submitting"
+            "emptyEssay": "Write your essay before submitting",
+            "pendingCorrections": "There are {count} corrections left. Apply or delete them all before submitting"
         },
         "gradingProgress": {
             "mode": {
