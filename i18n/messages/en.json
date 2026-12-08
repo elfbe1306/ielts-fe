@@ -330,6 +330,10 @@
             "dueTimeLabel": "Due time",
             "descriptionLabel": "Description (Optional)",
             "descriptionPlaceholder": "Add any extra notes for students about this assignment...",
+            "allowAiLabel": "Allow AI",
+            "allowAiDescription": "Students can use \"Fix with AI\" while writing.",
+            "allowLateSubmissionLabel": "Allow late submission",
+            "allowLateSubmissionDescription": "Students can still start and submit after the deadline.",
             "filterPanel": {
                 "title": "Question type",
                 "clear": "Clear"
@@ -351,6 +355,10 @@
             "dueTimeLabel": "Due time",
             "descriptionLabel": "Description (Optional)",
             "descriptionPlaceholder": "Add notes for students about this assignment...",
+            "allowAiLabel": "Allow AI",
+            "allowAiDescription": "Students can use \"Fix with AI\" while writing.",
+            "allowLateSubmissionLabel": "Allow late submission",
+            "allowLateSubmissionDescription": "Students can still start and submit after the deadline.",
             "submit": "Update",
             "errors": {
                 "dueDateRequired": "Please select a due date.",

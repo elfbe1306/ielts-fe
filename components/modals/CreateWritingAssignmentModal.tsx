@@ -14,6 +14,7 @@ import TextInput from "../form-input/TextInput";
 import { CreateWritingAssignmentRequest } from "@/types/writing-assignment-type";
 import { writingAssignmentApi } from "@/lib/api/writingAssignmentApi";
 import AlignLeftIcon from "../icons/AlignLeftIcon";
+import SwitchInput from "../form-input/SwitchInput";
 
 const DEFAULT_PAGE_SIZE = 5;
 const THUMB_SIZE = 64;
@@ -41,6 +42,8 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
     const [dueDate, setDueDate] = useState<string>("");
     const [dueTime, setDueTime] = useState<string>("");
     const [description, setDescription] = useState<string>("");
+    const [allowAi, setAllowAi] = useState<boolean>(true);
+    const [allowLateSubmission, setAllowLateSubmission] = useState<boolean>(false);
 
     const [errors, setErrors] = useState<Errors>({});
 
@@ -101,6 +104,8 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
             dueDate,
             dueTime,
             description: description.trim() || undefined,
+            allowAi,
+            allowLateSubmission,
         });
     }
 
@@ -266,6 +271,21 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
                         value={dueTime}
                         onChange={setDueTime}
                         error={errors.dueTimeError}
+                    />
+                </div>
+
+                <div className="flex flex-col divide-y divide-border rounded-xl border border-border">
+                    <SwitchInput
+                        label={t("allowAiLabel")}
+                        description={t("allowAiDescription")}
+                        checked={allowAi}
+                        onChange={setAllowAi}
+                    />
+                    <SwitchInput
+                        label={t("allowLateSubmissionLabel")}
+                        description={t("allowLateSubmissionDescription")}
+                        checked={allowLateSubmission}
+                        onChange={setAllowLateSubmission}
                     />
                 </div>
 

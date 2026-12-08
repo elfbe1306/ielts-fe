@@ -13,6 +13,7 @@ import { weekSectionKeys } from "@/lib/queries/weekSectionQueries";
 import DateInput from "../form-input/DateInput";
 import TimeInput from "../form-input/TimeInput";
 import TextInput from "../form-input/TextInput";
+import SwitchInput from "../form-input/SwitchInput";
 import AlignLeftIcon from "../icons/AlignLeftIcon";
 
 const THUMB_SIZE = 64;
@@ -41,18 +42,24 @@ export default function UpdateWritingAssignmentModal({ courseId, assignment, isO
     const [dueDate, setDueDate] = useState<string>(assignment.dueDate);
     const [dueTime, setDueTime] = useState<string>(initialDueTime);
     const [description, setDescription] = useState<string>(assignment.description ?? "");
+    const [allowAi, setAllowAi] = useState<boolean>(assignment.allowAi);
+    const [allowLateSubmission, setAllowLateSubmission] = useState<boolean>(assignment.allowLateSubmission);
 
     const [errors, setErrors] = useState<Errors>({});
 
     const isDueDateDirty = dueDate !== assignment.dueDate;
     const isDueTimeDirty = dueTime !== initialDueTime;
     const isDescriptionDirty = description.trim() !== initialDescription;
-    const isDirty = isDueDateDirty || isDueTimeDirty || isDescriptionDirty;
+    const isAllowAiDirty = allowAi !== assignment.allowAi;
+    const isAllowLateSubmissionDirty = allowLateSubmission !== assignment.allowLateSubmission;
+    const isDirty = isDueDateDirty || isDueTimeDirty || isDescriptionDirty || isAllowAiDirty || isAllowLateSubmissionDirty;
 
     const handleClose = () => {
         setDueDate(assignment.dueDate);
         setDueTime(initialDueTime);
         setDescription(assignment.description ?? "");
+        setAllowAi(assignment.allowAi);
+        setAllowLateSubmission(assignment.allowLateSubmission);
         setErrors({});
         onClose();
     }
@@ -88,6 +95,8 @@ export default function UpdateWritingAssignmentModal({ courseId, assignment, isO
         if (isDueDateDirty) payload.dueDate = dueDate;
         if (isDueTimeDirty) payload.dueTime = dueTime;
         if (isDescriptionDirty) payload.description = description.trim();
+        if (isAllowAiDirty) payload.allowAi = allowAi;
+        if (isAllowLateSubmissionDirty) payload.allowLateSubmission = allowLateSubmission;
 
         mutate(payload);
     }
@@ -150,6 +159,21 @@ export default function UpdateWritingAssignmentModal({ courseId, assignment, isO
                         value={dueTime}
                         onChange={setDueTime}
                         error={errors.dueTimeError}
+                    />
+                </div>
+
+                <div className="flex flex-col divide-y divide-border rounded-xl border border-border">
+                    <SwitchInput
+                        label={t("allowAiLabel")}
+                        description={t("allowAiDescription")}
+                        checked={allowAi}
+                        onChange={setAllowAi}
+                    />
+                    <SwitchInput
+                        label={t("allowLateSubmissionLabel")}
+                        description={t("allowLateSubmissionDescription")}
+                        checked={allowLateSubmission}
+                        onChange={setAllowLateSubmission}
                     />
                 </div>
 

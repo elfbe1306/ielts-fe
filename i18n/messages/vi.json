@@ -330,6 +330,10 @@
             "dueTimeLabel": "Giờ nộp",
             "descriptionLabel": "Mô tả (Tuỳ chọn)",
             "descriptionPlaceholder": "Ghi chú thêm cho học viên về phần bài tập này...",
+            "allowAiLabel": "Cho phép dùng AI",
+            "allowAiDescription": "Học viên được dùng \"Sửa bằng AI\" trong lúc làm bài.",
+            "allowLateSubmissionLabel": "Cho phép nộp trễ",
+            "allowLateSubmissionDescription": "Học viên vẫn bắt đầu và nộp bài được sau hạn chót.",
             "filterPanel": {
                 "title": "Dạng bài",
                 "clear": "Bỏ chọn"
@@ -351,6 +355,10 @@
             "dueTimeLabel": "Giờ nộp",
             "descriptionLabel": "Mô tả (Tuỳ chọn)",
             "descriptionPlaceholder": "Ghi chú thêm cho học viên về phần bài tập này...",
+            "allowAiLabel": "Cho phép dùng AI",
+            "allowAiDescription": "Học viên được dùng \"Sửa bằng AI\" trong lúc làm bài.",
+            "allowLateSubmissionLabel": "Cho phép nộp trễ",
+            "allowLateSubmissionDescription": "Học viên vẫn bắt đầu và nộp bài được sau hạn chót.",
             "submit": "Cập nhật",
             "errors": {
                 "dueDateRequired": "Vui lòng chọn hạn nộp.",
