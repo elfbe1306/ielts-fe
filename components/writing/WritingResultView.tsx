@@ -14,7 +14,7 @@ type PanelSize = number | string;
 const SIZES_TWO_PANELS: PanelSize[] = ["40%", "60%"];
 const SIZES_THREE_PANELS: PanelSize[] = ["25%", "50%", "25%"];
 
-type AttemptResultViewProps = {
+type WritingResultViewProps = {
     question: WritingQuestion;
     attempt: WritingAttempt;
 };
@@ -66,7 +66,7 @@ function OverallCard({ scoreLabel, feedbackLabel, score, feedback } : OverallCar
     );
 }
 
-export default function AttemptResultView({ question, attempt } : AttemptResultViewProps) {
+export default function WritingResultView({ question, attempt } : WritingResultViewProps) {
     const t = useTranslations("writingWorkspace.attemptResult");
 
     const [showCorrectionPanel, setShowCorrectionPanel] = useState<boolean>(false);

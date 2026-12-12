@@ -1,13 +1,12 @@
 import { WritingAssignment } from "@/types/writing-assignment-type";
 import { WritingAttempt } from "@/types/writing-attempt-type";
 
-type AssignmentAttemptWritingViewProps = {
-    courseId: string;
+type AssignmentWritingGradingViewProps = {
     assignment: WritingAssignment;
     attempt: WritingAttempt;
 };
 
-export default function AssignmentAttemptWritingView({ courseId, assignment, attempt } : AssignmentAttemptWritingViewProps) {
+export default function AssignmentWritingGradingView({ assignment, attempt } : AssignmentWritingGradingViewProps) {
     return (
         <div>
 

@@ -3,11 +3,11 @@ import GradingProgress from "./GradingProgress";
 import { useAiGrade } from "@/hooks/useAiGrade";
 import { useEffect, useRef } from "react";
 
-type AttemptGradingViewProps = {
+type PracticeWritingGradingViewProps = {
     attempt: WritingAttempt;
 };
 
-export default function AttemptGradingView({ attempt } : AttemptGradingViewProps) {
+export default function PracticeWritingGradingView({ attempt } : PracticeWritingGradingViewProps) {
     const { grade, isSaving, isDone, isFailed } = useAiGrade({
         attemptId: attempt.id,
         originalContent: attempt.originalContent,

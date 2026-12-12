@@ -8,7 +8,7 @@ import { Popconfirm } from "antd";
 import TrashIcon from "../icons/TrashIcon";
 import PencilIcon from "../icons/PencilIcon";
 import Button from "../Button";
-import CorrectionEditForm from "../assignment/CorrectionEditForm";
+import CorrectionEditForm from "./CorrectionEditForm";
 
 const FILTERS: CriterionFilter[] = ["ALL", ...CRITERIA];
 

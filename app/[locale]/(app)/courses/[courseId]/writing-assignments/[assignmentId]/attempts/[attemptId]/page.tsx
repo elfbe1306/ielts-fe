@@ -1,14 +1,14 @@
 "use client";
 
-import AssignmentAttemptGradingView from "@/components/assignment/AssignmentAttemptGradingView";
-import AssignmentAttemptWritingView from "@/components/assignment/AssignmentAttemptWritingView";
-import AttemptResultView from "@/components/writing/AttemptResultView";
+import AssignmentWritingDraftView from "@/components/writing/assignment/AssignmentWritingDraftView";
+import AssignmentWritingGradingView from "@/components/writing/assignment/AssignmentWritingGradingView";
+import WritingResultView from "@/components/writing/WritingResultView";
 import { assignmentWritingAttemptQueries } from "@/lib/queries/assignmentWritingAttemptQueries";
 import { writingAssignmentQueries } from "@/lib/queries/writingAssignmentQueries";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 
-export default function AssignmentwritingAttemptPage() {
+export default function AssignmentWritingAttemptPage() {
     const { courseId, assignmentId, attemptId } = useParams<{ courseId: string; assignmentId: string; attemptId: string }>();
 
     const assignmentQuery = useQuery(writingAssignmentQueries.detail(courseId, assignmentId));
@@ -36,12 +36,12 @@ export default function AssignmentwritingAttemptPage() {
     if (!assignment || !attempt) return null;
 
     if (attempt.status === "DRAFT") {
-        return <AssignmentAttemptWritingView courseId={courseId} assignment={assignment} attempt={attempt} />;
+        return <AssignmentWritingDraftView courseId={courseId} assignment={assignment} attempt={attempt} />;
     }
 
     if (attempt.status === "SUBMITTED") {
-        return <AssignmentAttemptGradingView assignment={assignment} attempt={attempt} />;
+        return <AssignmentWritingGradingView assignment={assignment} attempt={attempt} />;
     }
 
-    return <AttemptResultView question={assignment.writingQuestion} attempt={attempt} />;
+    return <WritingResultView question={assignment.writingQuestion} attempt={attempt} />;
 }

@@ -21,12 +21,12 @@ type PanelSize = number | string;
 const SIZES_TWO_PANELS: PanelSize[] = ["40%", "60%"];
 const SIZES_THREE_PANELS: PanelSize[] = ["25%", "50%", "25%"];
 
-type AttemptWritingViewProps = {
+type PracticeWritingDraftViewProps = {
     question: WritingQuestion;
     attempt: WritingAttempt;
 };
 
-export default function AttemptWritingView({ question, attempt } : AttemptWritingViewProps) {
+export default function PracticeWritingDraftView({ question, attempt } : PracticeWritingDraftViewProps) {
     const t = useTranslations("writingWorkspace.submitAttempt");
     const queryClient = useQueryClient();
     const message = useAppMessage();

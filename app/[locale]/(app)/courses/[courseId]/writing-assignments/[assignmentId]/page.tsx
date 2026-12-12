@@ -1,6 +1,6 @@
 "use client";
 
-import AttemptCard from "@/components/assignment/AttemptCard";
+import AssignmentWritingAttemptCard from "@/components/writing/assignment/AssignmentWritingAttemptCard";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
 import { writingAssignmentQueries } from "@/lib/queries/writingAssignmentQueries";
 import { useQuery } from "@tanstack/react-query";
@@ -31,17 +31,15 @@ export default function WritingAssignmentPage() {
     if (!assignment) return null;
 
     return (
-        <>
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
-                <div className="min-w-0 flex-1 rounded-2xl border border-border bg-bg p-6">
-                    <WritingQuestionPanel question={assignment.writingQuestion} />
-                </div>
-
-                <AttemptCard 
-                    courseId={courseId}
-                    assignment={assignment} 
-                />
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
+            <div className="min-w-0 flex-1 rounded-2xl border border-border bg-bg p-6">
+                <WritingQuestionPanel question={assignment.writingQuestion} />
             </div>
-        </>
+
+            <AssignmentWritingAttemptCard 
+                courseId={courseId}
+                assignment={assignment} 
+            />
+        </div>
     );
 }

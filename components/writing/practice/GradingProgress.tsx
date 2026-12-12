@@ -1,7 +1,7 @@
 import { WritingAttemptMode } from "@/types/writing-attempt-type";
 import { Tag, Timeline } from "antd";
 import { useTranslations } from "next-intl";
-import Button from "../Button";
+import Button from "../../Button";
 
 const STEP_KEYS = ["submit", "grade", "save", "complete"] as const;
 const LAST_STEP = STEP_KEYS.length - 1;

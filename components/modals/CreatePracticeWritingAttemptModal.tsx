@@ -12,7 +12,7 @@ import { useRouter } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/route";
 import { useAppMessage } from "@/contexts/message-context";
 
-type CreateAttemptModalProps = {
+type CreatePracticeWritingAttemptModalProps = {
     questionId: string;
     isOpen: boolean;
     onClose: () => void;
@@ -37,7 +37,7 @@ function ModeFeature({ included, label } : ModeFeatureProps) {
     );
 }
 
-export default function CreateAttemptModal({ questionId, isOpen, onClose } : CreateAttemptModalProps) {
+export default function CreatePracticeWritingAttemptModal({ questionId, isOpen, onClose } : CreatePracticeWritingAttemptModalProps) {
     const t = useTranslations("writingWorkspace.writingAttemptPanel.createAttemptModal");
     const queryClient = useQueryClient();
     const router = useRouter();

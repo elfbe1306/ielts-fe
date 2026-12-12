@@ -1,7 +1,7 @@
 import { formatDateDDMMYYYY, formatTime, isOverdue } from "@/lib/utils";
 import { WritingAssignment } from "@/types/writing-assignment-type";
 import { useTranslations } from "next-intl";
-import Button from "../Button";
+import Button from "../../Button";
 import { useRouter } from "@/i18n/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { assignmentWritingAttemptApi } from "@/lib/api/assignmentWritingAttemptApi";
@@ -9,12 +9,12 @@ import { assignmentWritingAttemptKeys, assignmentWritingAttemptQueries } from "@
 import { useAppMessage } from "@/contexts/message-context";
 import { ROUTES } from "@/lib/route";
 
-type AttemptCardProps = {
+type AssignmentWritingAttemptCardProps = {
     courseId: string;
     assignment: WritingAssignment;
 };
 
-export default function AttemptCard({ courseId, assignment } : AttemptCardProps) {
+export default function AssignmentWritingAttemptCard({ courseId, assignment } : AssignmentWritingAttemptCardProps) {
     const t = useTranslations("writingWorkspace.attemptCard");
     const queryClient = useQueryClient();
     const message = useAppMessage();

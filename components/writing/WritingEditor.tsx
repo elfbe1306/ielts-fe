@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { CorrectionMark } from "./CorrectionMark";
 import { BubbleMenu } from "@tiptap/react/menus";
-import CorrectionMenu from "../assignment/CorrectionMenu";
+import CorrectionMenu from "./CorrectionMenu";
 import { SaveStatus } from "@/types/writing-attempt-type";
 import PencilAiIcon from "../icons/PencilAiIcon";
 import Button from "../Button";

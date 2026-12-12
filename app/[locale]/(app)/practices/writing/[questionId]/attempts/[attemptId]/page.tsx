@@ -1,18 +1,18 @@
 "use client";
 
-import AttemptGradingView from "@/components/writing/AttemptGradingView";
-import AttemptResultView from "@/components/writing/AttemptResultView";
-import AttemptWritingView from "@/components/writing/AttemptWritingView";
-import { practiceAttemptQueries } from "@/lib/queries/practiceWritingAttemptQueries";
+import PracticeWritingGradingView from "@/components/writing/practice/PracticeWritingGradingView";
+import PracticeWritingDraftView from "@/components/writing/practice/PracticeWritingDraftView";
+import WritingResultView from "@/components/writing/WritingResultView";
+import { practiceWritingAttemptQueries } from "@/lib/queries/practiceWritingAttemptQueries";
 import { writingQuestionQueries } from "@/lib/queries/writingQuestionQueries";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 
-export default function WritingAttemptPage() {
+export default function PracticeWritingAttemptPage() {
     const { questionId, attemptId } = useParams<{ questionId: string; attemptId: string }>();
 
     const questionQuery = useQuery(writingQuestionQueries.detail(questionId));
-    const attemptQuery = useQuery(practiceAttemptQueries.detail(attemptId));
+    const attemptQuery = useQuery(practiceWritingAttemptQueries.detail(attemptId));
 
     const question = questionQuery.data;
     const attempt = attemptQuery.data;
@@ -36,12 +36,12 @@ export default function WritingAttemptPage() {
     if (!question || !attempt) return null;
 
     if (attempt.status === "DRAFT") {
-        return <AttemptWritingView question={question} attempt={attempt} />;
+        return <PracticeWritingDraftView question={question} attempt={attempt} />;
     }
 
     if (attempt.status === "SUBMITTED") {
-        return <AttemptGradingView attempt={attempt} />;
+        return <PracticeWritingGradingView attempt={attempt} />;
     }
 
-    return <AttemptResultView question={question} attempt={attempt} />; 
+    return <WritingResultView question={question} attempt={attempt} />;
 }

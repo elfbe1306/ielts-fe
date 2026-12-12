@@ -1,17 +1,17 @@
 "use client";
 
-import AttemptPanel from "@/components/writing/AttemptPanel";
+import PracticeWritingAttemptPanel from "@/components/writing/practice/PracticeWritingAttemptPanel";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
-import { practiceAttemptQueries } from "@/lib/queries/practiceWritingAttemptQueries";
+import { practiceWritingAttemptQueries } from "@/lib/queries/practiceWritingAttemptQueries";
 import { writingQuestionQueries } from "@/lib/queries/writingQuestionQueries";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 
-export default function WritingPracticeQuestionPage() {
+export default function PracticeWritingQuestionPage() {
     const { questionId } = useParams<{ questionId: string }>();
 
     const questionQuery = useQuery(writingQuestionQueries.detail(questionId));
-    const attemptsQuery = useQuery(practiceAttemptQueries.list(questionId));
+    const attemptsQuery = useQuery(practiceWritingAttemptQueries.list(questionId));
 
     const question = questionQuery.data;
     const attempts = attemptsQuery.data ?? [];
@@ -35,17 +35,15 @@ export default function WritingPracticeQuestionPage() {
     if (!question) return null;
 
     return (
-        <>
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
-                <div className="min-w-0 flex-1 rounded-2xl border border-border bg-bg p-6">
-                    <WritingQuestionPanel question={question} />
-                </div>
-
-                <AttemptPanel
-                    questionId={questionId}
-                    attempts={attempts}
-                />
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
+            <div className="min-w-0 flex-1 rounded-2xl border border-border bg-bg p-6">
+                <WritingQuestionPanel question={question} />
             </div>
-        </>
-    )
+
+            <PracticeWritingAttemptPanel
+                questionId={questionId}
+                attempts={attempts}
+            />
+        </div>
+    );
 }

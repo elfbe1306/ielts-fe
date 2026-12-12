@@ -1,21 +1,21 @@
 import { WritingAttemptSummary } from "@/types/writing-attempt-type";
 import { useTranslations } from "next-intl";
 import { Tag, Tooltip } from "antd";
-import Button from "../Button";
-import FileEditIcon from "../icons/FileEditIcon";
+import Button from "../../Button";
+import FileEditIcon from "../../icons/FileEditIcon";
 import { Link, useRouter } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/route";
 import { formatInstant } from "@/lib/utils";
-import ArrowRightIcon from "../icons/ArrowRightIcon";
-import CreateAttemptModal from "../modals/CreateAttemptModal";
+import ArrowRightIcon from "../../icons/ArrowRightIcon";
+import CreatePracticeWritingAttemptModal from "../../modals/CreatePracticeWritingAttemptModal";
 import { useState } from "react";
 
-type AttemptPanelProps = {
+type PracticeWritingAttemptPanelProps = {
     questionId: string;
     attempts: WritingAttemptSummary[];
 }
 
-export default function AttemptPanel({ questionId, attempts } : AttemptPanelProps) {
+export default function PracticeWritingAttemptPanel({ questionId, attempts } : PracticeWritingAttemptPanelProps) {
     const t = useTranslations("writingWorkspace.writingAttemptPanel");
     const router = useRouter();
 
@@ -127,7 +127,7 @@ export default function AttemptPanel({ questionId, attempts } : AttemptPanelProp
                 </div>
             )}
 
-            <CreateAttemptModal
+            <CreatePracticeWritingAttemptModal
                 questionId={questionId}
                 isOpen={isCreateAttemptOpen}
                 onClose={() => setIsCreateAttemptOpen(false)}

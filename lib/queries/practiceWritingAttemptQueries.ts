@@ -7,7 +7,7 @@ export const practiceWritingAttemptKeys = {
     detail: (attemptId: string) => [...practiceWritingAttemptKeys.all, "detail", attemptId] as const,
 }
 
-export const practiceAttemptQueries = {
+export const practiceWritingAttemptQueries = {
     list: (questionId: string) =>
         queryOptions({
             queryKey: practiceWritingAttemptKeys.list(questionId),
