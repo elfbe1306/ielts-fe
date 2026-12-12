@@ -1,7 +1,7 @@
 import { useAppMessage } from "@/contexts/message-context";
 import { writingAiApi } from "@/lib/api/writingAiApi";
-import { practiceWritingApi } from "@/lib/api/practiceWritingApi";
-import { practiceAttemptKeys } from "@/lib/queries/practiceAttemptQueries";
+import { practiceWritingAttemptApi } from "@/lib/api/practiceWritingAttemptApi";
+import { practiceWritingAttemptKeys } from "@/lib/queries/practiceWritingAttemptQueries";
 import { buildGradedContent, getEssayText } from "@/lib/graded-content";
 import { GenerateGradeRequest } from "@/types/writing-correction-type";
 import { GradePracticeAttemptRequest } from "@/types/writing-attempt-type";
@@ -18,11 +18,11 @@ export function useAiGrade({ attemptId, originalContent, writingQuestionId } : U
     const message = useAppMessage();
 
     const saveMutation = useMutation({
-        mutationFn: (request: GradePracticeAttemptRequest) => practiceWritingApi.gradeAttempt(attemptId, request),
+        mutationFn: (request: GradePracticeAttemptRequest) => practiceWritingAttemptApi.grade(attemptId, request),
         onSuccess: (data) => {
-            queryClient.invalidateQueries({ queryKey: practiceAttemptKeys.list(writingQuestionId) });
+            queryClient.invalidateQueries({ queryKey: practiceWritingAttemptKeys.list(writingQuestionId) });
             setTimeout(() => {
-                queryClient.setQueryData(practiceAttemptKeys.detail(attemptId), data);
+                queryClient.setQueryData(practiceWritingAttemptKeys.detail(attemptId), data);
             }, 2000);
         },
         onError: (error) => {

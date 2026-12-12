@@ -1,4 +1,4 @@
-import { formatDayMonth, formatTime, isOverdue } from "@/lib/utils";
+import { formatDayMonth, formatTime } from "@/lib/utils";
 import { Image, Listy, Popconfirm, Tag, Tooltip, Typography } from "antd";
 import { useTranslations } from "use-intl";
 import Button from "../Button";
@@ -53,7 +53,6 @@ export default function AssignmentList({ courseId, writingAssignments } : Assign
                 classNames={{ root: "rounded-lg border border-border" }}
                 itemRender={(assignment) => {
                     const question = assignment.writingQuestion;
-                    const overdue = isOverdue(assignment.dueDate, assignment.dueTime);
                     const hasNote = assignment.description?.trim() ? true : false;
 
                     return (
@@ -117,12 +116,9 @@ export default function AssignmentList({ courseId, writingAssignments } : Assign
 
                                 <p className="text-sm">
                                     <span className="font-medium text-muted">{t("dueLabel")}: </span>
-                                    <span className={overdue ? "text-error" : "text-fg"}>
+                                    <span className="text-fg">
                                         {formatTime(assignment.dueTime)} - {formatDayMonth(assignment.dueDate)}
                                     </span>
-                                    {overdue && (
-                                        <span className="ml-1 font-medium text-error">{t("overdue")}</span>
-                                    )}
                                 </p>
                             </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import AttemptCard from "@/components/assignment/AttemptCard";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
 import { writingAssignmentQueries } from "@/lib/queries/writingAssignmentQueries";
 import { useQuery } from "@tanstack/react-query";
@@ -36,10 +37,10 @@ export default function WritingAssignmentPage() {
                     <WritingQuestionPanel question={assignment.writingQuestion} />
                 </div>
 
-                {/* <AttemptPanel
-                    questionId={questionId}
-                    attempts={attempts}
-                /> */}
+                <AttemptCard 
+                    courseId={courseId}
+                    assignment={assignment} 
+                />
             </div>
         </>
     );

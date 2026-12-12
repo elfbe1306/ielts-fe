@@ -175,7 +175,8 @@
         "breadcrumbs": {
             "courses": "Courses",
             "detail": "Course Detail",
-            "essay": "Essay"
+            "essay": "Essay",
+            "attempt": "Attempt"
         },
         "tabs": { 
             "weeks": "Weeks", 
@@ -222,7 +223,6 @@
                 "noteLabel": "Note",
                 "noNote": "None",
                 "dueLabel": "Due",
-                "overdue": "Overdue",
                 "deletePopconfirm": {
                     "title": "Delete this assignment?",
                     "subtitle": "The assignment will be removed from this week.",
@@ -684,6 +684,12 @@
             "add": "Add",
             "save": "Save", 
             "cancel": "Cancel"             
+        },
+        "attemptCard": {
+            "title": "My attempt",
+            "dueLabel": "Due",
+            "start": "Start writing",
+            "continue": "Continue"
         }
     }
 }

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 
 export default function CourseDetailLayout({ children } : { children: React.ReactNode }) {
-    const { courseId, assignmentId } = useParams<{ courseId: string; assignmentId?: string }>();
+    const { courseId, assignmentId, attemptId } = useParams<{ courseId: string; assignmentId?: string; attemptId?: string }>();
     const t = useTranslations("courseDetail.breadcrumbs");
 
     const breadcrumbItems: BreadcrumbItem[] = [
@@ -24,6 +24,13 @@ export default function CourseDetailLayout({ children } : { children: React.Reac
         breadcrumbItems.push({
             title: t("essay"),
             path: ROUTES.writingAssignment(courseId, assignmentId),
+        });
+    }
+
+    if (assignmentId && attemptId) {
+        breadcrumbItems.push({
+            title: t("attempt"),
+            path: ROUTES.writingAssignmentAttempt(courseId, assignmentId, attemptId),
         });
     }
 

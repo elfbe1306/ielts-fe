@@ -5,8 +5,8 @@ import ClockIcon from "../icons/ClockIcon";
 import CheckCircleIcon from "../icons/CheckCircleIcon";
 import CloseIcon from "../icons/CloseIcon";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { practiceWritingApi } from "@/lib/api/practiceWritingApi";
-import { practiceAttemptKeys } from "@/lib/queries/practiceAttemptQueries";
+import { practiceWritingAttemptApi } from "@/lib/api/practiceWritingAttemptApi";
+import { practiceWritingAttemptKeys } from "@/lib/queries/practiceWritingAttemptQueries";
 import { WritingAttemptMode } from "@/types/writing-attempt-type";
 import { useRouter } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/route";
@@ -44,9 +44,9 @@ export default function CreateAttemptModal({ questionId, isOpen, onClose } : Cre
     const message = useAppMessage();
 
     const { mutate: createAttempt, isPending: isCreating } = useMutation({
-        mutationFn: (mode: WritingAttemptMode) => practiceWritingApi.createAttempt(questionId, { mode }),
+        mutationFn: (mode: WritingAttemptMode) => practiceWritingAttemptApi.create(questionId, { mode }),
         onSuccess: (attempt) => {
-            queryClient.invalidateQueries({ queryKey: practiceAttemptKeys.list(questionId) });
+            queryClient.invalidateQueries({ queryKey: practiceWritingAttemptKeys.list(questionId) });
             onClose();
             router.push(ROUTES.practices.writingAttempt(questionId, attempt.id));
         },

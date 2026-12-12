@@ -175,7 +175,8 @@
         "breadcrumbs": {
             "courses": "Khoá học",
             "detail": "Chi tiết khoá học",
-            "essay": "Bài viết"
+            "essay": "Bài viết",
+            "attempt": "Bài làm"
         },
         "tabs": { 
             "weeks": "Tuần học", 
@@ -222,7 +223,6 @@
                 "noteLabel": "Ghi chú",
                 "noNote": "Không",
                 "dueLabel": "Hạn nộp",
-                "overdue": "Quá hạn",
                 "deletePopconfirm": {
                     "title": "Xoá bài tập này?",
                     "subtitle": "Bài tập sẽ bị xoá khỏi tuần học.",
@@ -684,6 +684,12 @@
             "add": "Thêm",
             "save": "Lưu", 
             "cancel": "Huỷ"   
+        },
+        "attemptCard": {
+            "title": "Bài làm của tôi",
+            "dueLabel": "Hạn nộp",
+            "start": "Bắt đầu làm bài",
+            "continue": "Làm tiếp"
         }
     }
 }

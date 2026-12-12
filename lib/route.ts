@@ -17,6 +17,7 @@ export const ROUTES = {
     courses: "/courses",
     courseDetail: (courseId: string) => `/courses/${courseId}`,
     writingAssignment: (courseId: string, assignmentId: string) => `/courses/${courseId}/writing-assignments/${assignmentId}`,
+    writingAssignmentAttempt: (courseId: string, assignmentId: string, attemptId: string) =>`/courses/${courseId}/writing-assignments/${assignmentId}/attempts/${attemptId}`,
 
     students: "/students",
 

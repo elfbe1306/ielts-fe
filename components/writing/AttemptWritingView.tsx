@@ -1,17 +1,19 @@
-import { practiceAttemptKeys } from "@/lib/queries/practiceAttemptQueries";
+import { practiceWritingAttemptKeys } from "@/lib/queries/practiceWritingAttemptQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Splitter } from "antd";
 import { useEditorState, type Editor } from "@tiptap/react";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
 import WritingEditor from "@/components/writing/WritingEditor";
 import CorrectionPanel from "@/components/writing/CorrectionPanel";
-import { getActiveCorrectionId } from "@/components/writing/CorrectionMark";
+import { collectCorrections, CORRECTION_MARK_NAME, getActiveCorrectionId } from "@/components/writing/CorrectionMark";
+import { useAppMessage } from "@/contexts/message-context";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAiCorrections } from "@/hooks/useAiCorrections";
-import useSubmitAttempt from "@/hooks/useSubmitAttempt";
-import { practiceWritingApi } from "@/lib/api/practiceWritingApi";
-import { SaveStatus, WritingAttempt } from "@/types/writing-attempt-type";
+import { buildTextIndex } from "@/lib/ai-correction";
+import { practiceWritingAttemptApi } from "@/lib/api/practiceWritingAttemptApi";
+import { SaveStatus, SaveWritingAttemptRequest, WritingAttempt } from "@/types/writing-attempt-type";
 import { WritingQuestion } from "@/types/writing-question-type";
 
 type PanelSize = number | string;
@@ -25,7 +27,9 @@ type AttemptWritingViewProps = {
 };
 
 export default function AttemptWritingView({ question, attempt } : AttemptWritingViewProps) {
+    const t = useTranslations("writingWorkspace.submitAttempt");
     const queryClient = useQueryClient();
+    const message = useAppMessage();
 
     const [editor, setEditor] = useState<Editor | null>(null);
     const [showCorrectionPanel, setShowCorrectionPanel] = useState<boolean>(false);
@@ -65,18 +69,43 @@ export default function AttemptWritingView({ question, attempt } : AttemptWritin
     }
 
     const { mutate: saveAttempt, isPending: isSaving, isError: isSaveError } = useMutation({
-        mutationFn: (value: string) => practiceWritingApi.updateAttempt(attempt.id, { content: value }),
+        mutationFn: (value: string) => practiceWritingAttemptApi.update(attempt.id, { content: value }),
         onSuccess: (data, value) => {
             setSavedContent(value);
-            queryClient.setQueryData(practiceAttemptKeys.detail(attempt.id), data);
+            queryClient.setQueryData(practiceWritingAttemptKeys.detail(attempt.id), data);
         },
     });
 
-    const { submit: submitAttempt, isSubmitting } = useSubmitAttempt({
-        editor,
-        questionId: attempt.writingQuestionId,
-        attemptId: attempt.id,
+    const { mutate: submitMutate, isPending: isSubmitting } = useMutation({
+        mutationFn: (data: SaveWritingAttemptRequest) => practiceWritingAttemptApi.submit(attempt.id, data),
+        onSuccess: (data) => {
+            queryClient.setQueryData(practiceWritingAttemptKeys.detail(attempt.id), data);
+            queryClient.invalidateQueries({ queryKey: practiceWritingAttemptKeys.list(attempt.writingQuestionId) });
+        },
+        onError: (error) => {
+            message.error(error.message);
+        },
     });
+
+    const submitAttempt = () => {
+        if (!editor) return;
+
+        const { text } = buildTextIndex(editor.state.doc);
+
+        if (text.trim() === "") {
+            message.warning(t("emptyEssay"));
+            return;
+        }
+
+        const pendingCount = collectCorrections(editor.state.doc, CORRECTION_MARK_NAME).length;
+
+        if (pendingCount > 0) {
+            message.warning(t("pendingCorrections", { count: pendingCount }));
+            return;
+        }
+
+        submitMutate({ content: JSON.stringify(editor.getJSON()) });
+    };
 
     const { generate: generateCorrections, isGenerating } = useAiCorrections({
         editor,

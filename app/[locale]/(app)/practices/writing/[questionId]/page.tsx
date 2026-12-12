@@ -2,7 +2,7 @@
 
 import AttemptPanel from "@/components/writing/AttemptPanel";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
-import { practiceAttemptQueries } from "@/lib/queries/practiceAttemptQueries";
+import { practiceAttemptQueries } from "@/lib/queries/practiceWritingAttemptQueries";
 import { writingQuestionQueries } from "@/lib/queries/writingQuestionQueries";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";

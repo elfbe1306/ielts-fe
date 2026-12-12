@@ -3,7 +3,7 @@
 import AttemptGradingView from "@/components/writing/AttemptGradingView";
 import AttemptResultView from "@/components/writing/AttemptResultView";
 import AttemptWritingView from "@/components/writing/AttemptWritingView";
-import { practiceAttemptQueries } from "@/lib/queries/practiceAttemptQueries";
+import { practiceAttemptQueries } from "@/lib/queries/practiceWritingAttemptQueries";
 import { writingQuestionQueries } from "@/lib/queries/writingQuestionQueries";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";

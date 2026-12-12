@@ -43,7 +43,7 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
     const [dueTime, setDueTime] = useState<string>("");
     const [description, setDescription] = useState<string>("");
     const [allowAi, setAllowAi] = useState<boolean>(true);
-    const [allowLateSubmission, setAllowLateSubmission] = useState<boolean>(false);
+    const [allowLateSubmission, setAllowLateSubmission] = useState<boolean>(true);
 
     const [errors, setErrors] = useState<Errors>({});
 
