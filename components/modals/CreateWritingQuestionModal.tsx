@@ -14,7 +14,6 @@ import TextInput from "../form-input/TextInput";
 import FileUploadIcon from "../icons/FileUploadIcon";
 import { writingQuestionApi } from "@/lib/api/writingQuestionApi";
 import { writingQuestionKeys } from "@/lib/queries/writingQuestionQueries";
-import { useCommonActions } from "@/hooks/useCommonActions";
 
 const PROMPT_MAX_LENGTH = 1500;
 const MAX_IMAGE_SIZE_MB = 5;
@@ -33,7 +32,7 @@ type Errors = {
 
 export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateWritingQuestionModalProps) {
     const t = useTranslations("questionBank.writing");
-    const tCommon = useCommonActions();
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 

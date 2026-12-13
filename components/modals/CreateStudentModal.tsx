@@ -10,7 +10,6 @@ import { CreateStudentRequest } from "@/types/student-type";
 import { studentApi } from "@/lib/api/studentApi";
 import TextInput from "../form-input/TextInput";
 import { studentKeys } from "@/lib/queries/studentQueries";
-import { useCommonActions } from "@/hooks/useCommonActions";
 
 type CreateStudentModalProps = {
     isOpen: boolean;
@@ -25,7 +24,7 @@ type Errors = {
 
 export default function CreateStudentModal({ isOpen, onClose } : CreateStudentModalProps) {
     const t = useTranslations("students");
-    const tCommon = useCommonActions();
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 

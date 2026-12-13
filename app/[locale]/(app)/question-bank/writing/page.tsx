@@ -8,7 +8,6 @@ import TrashIcon from "@/components/icons/TrashIcon";
 import CreateWritingQuestionModal from "@/components/modals/CreateWritingQuestionModal";
 import UpdateWritingQuestionModal from "@/components/modals/UpdateWritingQuestionModal";
 import { useAppMessage } from "@/contexts/message-context";
-import { useCommonActions } from "@/hooks/useCommonActions";
 import { writingQuestionApi } from "@/lib/api/writingQuestionApi";
 import { writingQuestionKeys, writingQuestionQueries } from "@/lib/queries/writingQuestionQueries";
 import { QUESTION_TYPE_LABELS, QUESTION_TYPES_BY_TASK, TASK_TYPE_COLORS, TASK_TYPE_LABELS, TASK_TYPES, WritingQuestion, WritingQuestionType, WritingTaskType } from "@/types/writing-question-type";
@@ -22,7 +21,7 @@ const ALL_QUESTION_TYPES: WritingQuestionType[] = TASK_TYPES.flatMap((task) => [
 
 export default function WritingQuestionBankPage() {
     const t = useTranslations("questionBank.writing");
-    const tCommon = useCommonActions();
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 

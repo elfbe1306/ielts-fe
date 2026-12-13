@@ -8,7 +8,6 @@ import TrashIcon from "@/components/icons/TrashIcon";
 import CreateStudentModal from "@/components/modals/CreateStudentModal";
 import UpdateStudentModal from "@/components/modals/UpdateStudentModal";
 import { useAppMessage } from "@/contexts/message-context";
-import { useCommonActions } from "@/hooks/useCommonActions";
 import { useDebounce } from "@/hooks/useDebounce";
 import { studentApi } from "@/lib/api/studentApi";
 import { studentKeys, studentQueries } from "@/lib/queries/studentQueries";
@@ -24,7 +23,7 @@ const DEFAULT_PAGE_SIZE = 10;
 
 export default function StudentsPage() {
     const t = useTranslations("students");
-    const tCommon = useCommonActions();
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
