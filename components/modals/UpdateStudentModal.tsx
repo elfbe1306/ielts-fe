@@ -10,6 +10,7 @@ import { Student, UpdateStudentRequest } from "@/types/student-type";
 import { studentApi } from "@/lib/api/studentApi";
 import TextInput from "../form-input/TextInput";
 import { studentKeys } from "@/lib/queries/studentQueries";
+import { useCommonActions } from "@/hooks/useCommonActions";
 
 type UpdateStudentModalProps = {
     student: Student;
@@ -25,7 +26,7 @@ type Errors = {
 
 export default function UpdateStudentModal({ student, isOpen, onClose } : UpdateStudentModalProps) {
     const t = useTranslations("students");
-    const tCommon = useTranslations("common.actions");
+    const tCommon = useCommonActions();
     const message = useAppMessage();
     const queryClient = useQueryClient();
 

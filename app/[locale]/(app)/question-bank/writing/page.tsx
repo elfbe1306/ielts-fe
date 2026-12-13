@@ -8,6 +8,7 @@ import TrashIcon from "@/components/icons/TrashIcon";
 import CreateWritingQuestionModal from "@/components/modals/CreateWritingQuestionModal";
 import UpdateWritingQuestionModal from "@/components/modals/UpdateWritingQuestionModal";
 import { useAppMessage } from "@/contexts/message-context";
+import { useCommonActions } from "@/hooks/useCommonActions";
 import { writingQuestionApi } from "@/lib/api/writingQuestionApi";
 import { writingQuestionKeys, writingQuestionQueries } from "@/lib/queries/writingQuestionQueries";
 import { QUESTION_TYPE_LABELS, QUESTION_TYPES_BY_TASK, TASK_TYPE_COLORS, TASK_TYPE_LABELS, TASK_TYPES, WritingQuestion, WritingQuestionType, WritingTaskType } from "@/types/writing-question-type";
@@ -20,7 +21,8 @@ const DEFAULT_PAGE_SIZE = 10;
 const ALL_QUESTION_TYPES: WritingQuestionType[] = TASK_TYPES.flatMap((task) => [...QUESTION_TYPES_BY_TASK[task]]);
 
 export default function WritingQuestionBankPage() {
-    const t = useTranslations("writingQuestionBank");
+    const t = useTranslations("questionBank.writing");
+    const tCommon = useCommonActions();
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -139,8 +141,8 @@ export default function WritingQuestionBankPage() {
                         title={t("deletePopconfirm.title")}
                         description={t("deletePopconfirm.subtitle")}
                         placement="bottomRight"
-                        okText={t("deletePopconfirm.okText")}
-                        cancelText={t("deletePopconfirm.cancelText")}
+                        okText={tCommon("delete")}
+                        cancelText={tCommon("cancel")}
                         okButtonProps={{ style: { cursor: "pointer" } }}
                         cancelButtonProps={{ style: { cursor: "pointer" } }}
                         onConfirm={() => mutateAsync(record.id).catch(() => {})}                                

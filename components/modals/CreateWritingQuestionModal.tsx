@@ -14,6 +14,7 @@ import TextInput from "../form-input/TextInput";
 import FileUploadIcon from "../icons/FileUploadIcon";
 import { writingQuestionApi } from "@/lib/api/writingQuestionApi";
 import { writingQuestionKeys } from "@/lib/queries/writingQuestionQueries";
+import { useCommonActions } from "@/hooks/useCommonActions";
 
 const PROMPT_MAX_LENGTH = 1500;
 const MAX_IMAGE_SIZE_MB = 5;
@@ -31,7 +32,8 @@ type Errors = {
 }
 
 export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateWritingQuestionModalProps) {
-    const t = useTranslations("writingQuestionBank.createWritingQuestionModal");
+    const t = useTranslations("questionBank.writing");
+    const tCommon = useCommonActions();
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -66,11 +68,11 @@ export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateW
         fileList,
         beforeUpload: (file) => {
             if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
-                setErrors((prev) => ({ ...prev, image: t("errorImageType") }));
+                setErrors((prev) => ({ ...prev, image: t("form.errors.imageType") }));
                 return Upload.LIST_IGNORE;
             }
             if (file.size / 1024 / 1024 > MAX_IMAGE_SIZE_MB) {
-                setErrors((prev) => ({ ...prev, image: t("errorImageSize", { size: MAX_IMAGE_SIZE_MB }) }));
+                setErrors((prev) => ({ ...prev, image: t("form.errors.imageSize", { size: MAX_IMAGE_SIZE_MB }) }));
                 return Upload.LIST_IGNORE;
             }
             setErrors((prev) => ({ ...prev, image: undefined }));
@@ -88,7 +90,7 @@ export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateW
         mutationFn: (payload: CreateWritingQuestionRequest) => writingQuestionApi.create(payload),
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: writingQuestionKeys.lists() });
-            message.success(t("createSuccess"));
+            message.success(t("createModal.createSuccess"));
             onClose();
         },
         onError: (error) => {
@@ -101,8 +103,8 @@ export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateW
 
         const newErrors: Errors = {};
 
-        if (!title.trim()) newErrors.title = t("errors.titleRequired");
-        if (!prompt.trim()) newErrors.prompt = t("errors.promptRequired");
+        if (!title.trim()) newErrors.title = t("form.errors.titleRequired");
+        if (!prompt.trim()) newErrors.prompt = t("form.errors.promptRequired");
 
         setErrors(newErrors);
         if (Object.keys(newErrors).length > 0) return;
@@ -118,16 +120,16 @@ export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateW
 
     return (
         <Modal
-            title={t("title")}
-            subtitle={t("subtitle")}
+            title={t("createModal.title")}
+            subtitle={t("createModal.subtitle")}
             isOpen={isOpen}
             onClose={onClose}
             size="2xl"
         >
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                 <TextInput
-                    label={t("titleLabel")}
-                    placeholder={t("titlePlaceholder")}
+                    label={t("form.titleLabel")}
+                    placeholder={t("form.titlePlaceholder")}
                     value={title}
                     onChange={setTitle}
                     error={errors.title}
@@ -135,8 +137,8 @@ export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateW
 
                 <TextInput
                     type="textarea"
-                    label={t("promptLabel")}
-                    placeholder={t("promptPlaceholder")}
+                    label={t("form.promptLabel")}
+                    placeholder={t("form.promptPlaceholder")}
                     value={prompt}
                     onChange={setPrompt}
                     maxLength={PROMPT_MAX_LENGTH}
@@ -151,14 +153,14 @@ export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateW
 
                 <div className="grid grid-cols-2 gap-3">
                     <SelectInput
-                        label={t("typeLabel")}
+                        label={t("form.taskTypeLabel")}
                         options={TASK_TYPE_OPTIONS}
                         value={taskType}
                         onChange={handleTaskTypeChange}
                     />
 
                     <SelectInput
-                        label={t("questionTypeLabel")}
+                        label={t("form.questionTypeLabel")}
                         options={QUESTION_TYPE_OPTIONS}
                         value={questionType}
                         onChange={setQuestionType}
@@ -166,13 +168,13 @@ export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateW
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                    <p className="text-sm font-medium text-fg">{t("uploadLabel")}</p>
+                    <p className="text-sm font-medium text-fg">{t("form.uploadLabel")}</p>
 
                     <Dragger {...uploadProps}>
                         <div className="flex flex-col items-center justify-center gap-1.5">
                             <FileUploadIcon width={32} height={32} className="text-accent"/>
-                            <p className="text-sm">{t("uploadText")}</p>
-                            <p className="text-muted text-sm">{t("uploadHint", { size: MAX_IMAGE_SIZE_MB })}</p>
+                            <p className="text-sm">{t("form.uploadText")}</p>
+                            <p className="text-muted text-sm">{t("form.uploadHint", { size: MAX_IMAGE_SIZE_MB })}</p>
                         </div>
                     </Dragger>
 
@@ -181,7 +183,7 @@ export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateW
 
                 <div className="flex justify-end">
                     <Button
-                        label={t("submit")}
+                        label={tCommon("create")}
                         type="submit"
                         loading={isPending}
                     />
