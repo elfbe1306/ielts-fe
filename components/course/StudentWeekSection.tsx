@@ -6,7 +6,7 @@ import { weekSectionQueries } from "@/lib/queries/weekSectionQueries";
 
 export default function StudentWeekSection() {
     const { courseId } = useParams<{ courseId: string; }>();
-    const t = useTranslations("course.weekSection");
+    const t = useTranslations("courses.weekSection");
 
     const { data: weekSections = [], isLoading } = useQuery(weekSectionQueries.list(courseId));
 

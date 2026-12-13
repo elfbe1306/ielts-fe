@@ -280,7 +280,7 @@
             "noNote": "None"
         }
     },
-    "course": {
+    "courses": {
         "status": {
             "UPCOMING": "Upcoming",
             "ACTIVE": "Active",
@@ -536,7 +536,7 @@
             "updateSuccess": "Account updated successfully"
         }
     },
-    "questionBank": {
+    "questionBanks": {
         "writing": {
             "title": "Writing question bank",
             "subtitle": "Writing prompts used across your courses.",

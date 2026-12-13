@@ -17,7 +17,7 @@ type StudentAssignmentListProps = {
 }
 
 export default function StudentAssignmentList({ courseId, writingAssignments } : StudentAssignmentListProps) {
-    const t = useTranslations("course.weekSection.assignments");
+    const t = useTranslations("courses.weekSection.assignments");
 
     const router = useRouter();
 

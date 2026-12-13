@@ -18,7 +18,7 @@ import { isNotFoundError } from "@/lib/api/error";
 
 export default function CourseHeader() {
     const { courseId } = useParams<{ courseId: string; }>();
-    const t = useTranslations("course");
+    const t = useTranslations("courses");
     const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();

@@ -16,7 +16,7 @@ const FILTERS: CourseFilter[] = ["ALL", "UPCOMING", "ACTIVE", "ENDED"];
 const PAGE_SIZE = 9;
 
 export default function CoursesPage() {
-    const t = useTranslations("course");
+    const t = useTranslations("courses");
     const { user } = useAuth();
 
     const [isCreateModalOpen, setIsCreateModalOpen] = useState<boolean>(false);

@@ -28,7 +28,7 @@ type Errors = {
 }
 
 export default function UpdateCourseModal({ course, isOpen, onClose } : UpdateCourseModalProps) {
-    const t = useTranslations("course");
+    const t = useTranslations("courses");
     const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();

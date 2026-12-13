@@ -25,7 +25,7 @@ type AddCourseMemberModalProps = {
 }
 
 export default function AddCourseMemberModal({ courseId, canAssignRole, isOpen, onClose } : AddCourseMemberModalProps) {
-    const t = useTranslations("course.member");
+    const t = useTranslations("courses.member");
     const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();

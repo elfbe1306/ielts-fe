@@ -13,7 +13,7 @@ type CourseCardProps = {
 }
 
 export default function CourseCard({ course } : CourseCardProps) {
-    const t = useTranslations("course");
+    const t = useTranslations("courses");
 
     const progressPercent = Math.min(Math.round((course.completedSessions / course.totalSessions) * 100), 100);
 

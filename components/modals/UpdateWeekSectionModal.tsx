@@ -50,7 +50,7 @@ type Errors = {
 }
 
 export default function UpdateWeekSectionModal({ courseId, weekSection, isOpen, onClose } : UpdateWeekSectionModalProps) {
-    const t = useTranslations("course.weekSection");
+    const t = useTranslations("courses.weekSection");
     const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();

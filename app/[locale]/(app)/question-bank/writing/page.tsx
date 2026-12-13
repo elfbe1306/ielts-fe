@@ -20,7 +20,7 @@ const DEFAULT_PAGE_SIZE = 10;
 const ALL_QUESTION_TYPES: WritingQuestionType[] = TASK_TYPES.flatMap((task) => [...QUESTION_TYPES_BY_TASK[task]]);
 
 export default function WritingQuestionBankPage() {
-    const t = useTranslations("questionBank.writing");
+    const t = useTranslations("questionBanks.writing");
     const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();

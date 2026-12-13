@@ -25,7 +25,7 @@ type AssignmentListProps = {
 }
 
 export default function AssignmentList({ courseId, writingAssignments } : AssignmentListProps) {
-    const t = useTranslations("course.weekSection.assignments");
+    const t = useTranslations("courses.weekSection.assignments");
     const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();

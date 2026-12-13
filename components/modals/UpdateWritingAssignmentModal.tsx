@@ -31,7 +31,7 @@ type Errors = {
 }
 
 export default function UpdateWritingAssignmentModal({ courseId, assignment, isOpen, onClose } : UpdateWritingAssignmentModalProps) {
-    const t = useTranslations("course.writingAssignment");
+    const t = useTranslations("courses.writingAssignment");
     const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();

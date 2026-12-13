@@ -31,7 +31,7 @@ type Errors = {
 }
 
 export default function CreateWritingQuestionModal({ isOpen, onClose } : CreateWritingQuestionModalProps) {
-    const t = useTranslations("questionBank.writing");
+    const t = useTranslations("questionBanks.writing");
     const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();

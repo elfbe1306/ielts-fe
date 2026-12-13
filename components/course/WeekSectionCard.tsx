@@ -22,7 +22,7 @@ type WeekSectionCardProps = {
 }
 
 export default function WeekSectionCard({ courseId, weekSection } : WeekSectionCardProps) {
-    const t = useTranslations("course.weekSection");
+    const t = useTranslations("courses.weekSection");
     const tCommon = useTranslations("common.actions");
     const locale = useLocale();
     const message = useAppMessage();

@@ -280,7 +280,7 @@
             "noNote": "Không"
         }
     },
-    "course": {
+    "courses": {
         "status": {
             "UPCOMING": "Sắp bắt đầu",
             "ACTIVE": "Đang hoạt động",
@@ -536,7 +536,7 @@
             "updateSuccess": "Cập nhật tài khoản thành công"
         }
     },
-    "questionBank": {
+    "questionBanks": {
         "writing": {
             "title": "Kho đề Writing",
             "subtitle": "Danh sách đề thi Writing dùng cho các khoá học.",
