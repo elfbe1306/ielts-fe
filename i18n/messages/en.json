@@ -4,7 +4,9 @@
             "create": "Create",
             "update": "Update",
             "delete": "Delete",
-            "cancel": "Cancel"
+            "cancel": "Cancel",
+            "add": "Add",
+            "remove": "Remove"
         }
     },
     "nav": {
@@ -176,224 +178,158 @@
             "title": "Update course",
             "subtitle": "Adjust the course details below.",
             "updateSuccess": "Course updated"
-        }
-    },
-    "courseDetail": {
-        "notFound": {
-            "title": "Content not found",
-            "subtitle": "This course or assignment doesn't exist or has been deleted.",
-            "backToCourses": "Back to courses"
         },
-        "breadcrumbs": {
-            "courses": "Courses",
-            "detail": "Course Detail",
-            "essay": "Essay",
-            "attempt": "Attempt"
-        },
-        "tabs": { 
-            "weeks": "Weeks", 
-            "members": "Members" 
-        },
-        "courseHeader": {
-            "status": {
-                "UPCOMING": "Upcoming",
-                "ACTIVE": "Active",
-                "ENDED": "Ended"
+        "detail": {
+            "breadcrumbs": {
+                "courses": "Courses",
+                "detail": "Course detail",
+                "essay": "Essay",
+                "attempt": "Attempt"
             },
-            "deletePopconfirm": {
-                "title": "Delete course",
-                "subtitle": "Are you sure you want to delete this course?",
-                "okText": "Delete",
-                "cancelText": "Cancel"
+            "notFound": {
+                "title": "Content not found",
+                "subtitle": "This course or assignment doesn't exist or has been deleted.",
+                "backToCourses": "Back to courses"
             },
-            "deleteSuccess": "Course deleted successfully",
+            "tabs": {
+                "weeks": "Weeks",
+                "members": "Members"
+            }
+        },
+        "header": {
             "statusLabel": "Status",
             "startDateLabel": "Start date",
             "capacityLabel": "Capacity",
             "capacityValue": "{min}–{max} students",
             "progressLabel": "Course progress",
-            "progressValue": "{completed} / {total} sessions"
+            "progressValue": "{completed} / {total} sessions",
+            "deletePopconfirm": {
+                "title": "Delete course",
+                "subtitle": "Are you sure you want to delete this course?"
+            },
+            "deleteSuccess": "Course deleted successfully"
         },
         "weekSection": {
             "createButton": "Create week",
-            "empty": "No weeks yet"
-        },
-        "weekSectionCard" : {
-            "sessionCount": "Session {count}",
-            "deletePopconfirm": {
-                "title": "Delete week",
-                "subtitle": "Are you sure you want to delete this week?",
-                "okText": "Delete",
-                "cancelText": "Cancel"
+            "empty": "No weeks yet",
+            "form": {
+                "weekNameLabel": "Week name",
+                "defaultWeekName": "Week {number}",
+                "sessionCountLabel": "Number of sessions",
+                "sessionTimes": "Session times",
+                "session": {
+                    "sessionLabel": "Session {number}",
+                    "dateLabel": "Date",
+                    "startTimeLabel": "Start time",
+                    "endTimeLabel": "End time"
+                },
+                "errors": {
+                    "weekNameRequired": "Please enter a week name",
+                    "dateRequired": "Please select a date",
+                    "startTimeRequired": "Please select a start time",
+                    "endTimeRequired": "Please select an end time"
+                }
+            },
+            "createModal": {
+                "title": "Create week",
+                "subtitle": "Choose the number of sessions for the week, then fill in the dates and times or use suggestions from the previous week.",
+                "copyFromPreviousLabel": "Copy schedule from previous week",
+                "previousWeekChip": "{name} (previous week)",
+                "createSuccess": "Week created successfully"
+            },
+            "updateModal": {
+                "title": "Update week",
+                "subtitle": "Adjust the week name, add or remove sessions, or update each session's date and time.",
+                "updateSuccess": "Week updated successfully"
+            },
+            "card": {
+                "sessionCount": "Session {count}",
+                "deletePopconfirm": {
+                    "title": "Delete week",
+                    "subtitle": "Are you sure you want to delete this week?"
+                },
+                "deleteSuccess": "Week deleted successfully"
             },
             "assignments": {
                 "title": "Writing assignments",
                 "addButton": "Add assignment",
                 "empty": "No assignments this week yet",
-                "showMore": "Show more", 
+                "showMore": "Show more",
                 "showLess": "Show less",
                 "noteLabel": "Note",
                 "noNote": "None",
                 "dueLabel": "Due",
                 "deletePopconfirm": {
                     "title": "Delete this assignment?",
-                    "subtitle": "The assignment will be removed from this week.",
-                    "okText": "Delete",
-                    "cancelText": "Cancel"
+                    "subtitle": "The assignment will be removed from this week."
                 },
                 "deleteSuccess": "Assignment deleted successfully"
-            },
-            "deleteSuccess": "Week deleted successfully"
+            }
         },
-        "courseMember": {
+        "writingAssignment": {
+            "form": {
+                "dueDateLabel": "Due date",
+                "dueTimeLabel": "Due time",
+                "descriptionLabel": "Description (Optional)",
+                "descriptionPlaceholder": "Add any extra notes for students about this assignment...",
+                "allowAiLabel": "Allow AI",
+                "allowAiDescription": "Students can use \"Fix with AI\" while writing.",
+                "allowLateSubmissionLabel": "Allow late submission",
+                "allowLateSubmissionDescription": "Students can still start and submit after the deadline.",
+                "errors": {
+                    "dueDateRequired": "Please select a due date.",
+                    "dueTimeRequired": "Please select a due time."
+                }
+            },
+            "createModal": {
+                "title": "Add Writing assignment",
+                "subtitle": "Select a writing prompt from the Question Bank, then fill in the assignment details.",
+                "questionLabel": "Writing prompt",
+                "filterPanel": {
+                    "title": "Question type",
+                    "clear": "Clear"
+                },
+                "selected": "Selected",
+                "loadError": "Failed to load writing questions.",
+                "errors": {
+                    "questionRequired": "Please select a writing question."
+                },
+                "createSuccess": "Assignment created successfully"
+            },
+            "updateModal": {
+                "title": "Update Writing assignment",
+                "subtitle": "Edit the details of this Writing assignment.",
+                "updateSuccess": "Assignment updated successfully"
+            }
+        },
+        "member": {
+            "role": {
+                "TEACHER": "Teacher",
+                "ASSISTANT": "Teaching assistant",
+                "STUDENT": "Student"
+            },
             "staffTitle": "Teaching staff",
             "studentTitle": "Students",
             "studentEmpty": "No students yet",
-            "role": { 
-                "TEACHER": "Teacher", 
-                "ASSISTANT": "Teaching assistant", 
-                "STUDENT": "Student" 
-            },
             "addButton": "Add member",
             "changeRoleSuccess": "Role updated",
             "removeSuccess": "Member removed from the course",
             "removePopconfirm": {
                 "title": "Remove this member?",
-                "subtitle": "They will no longer have access to this course.",
-                "okText": "Remove",
-                "cancelText": "Cancel"
+                "subtitle": "They will no longer have access to this course."
+            },
+            "addModal": {
+                "title": "Add member",
+                "subtitle": "Search for an account by email or name. If they don't have one yet, you can create it right here.",
+                "searchLabel": "Email or name",
+                "searchPlaceholder": "e.g. an@gmail.com or Nguyen Van An",
+                "searching": "Searching...",
+                "noResults": "No accounts found",
+                "searchError": "Couldn't load results, please try again",
+                "alreadyMember": "Already in course",
+                "roleLabel": "Role in course",
+                "addSuccess": "Member added to the course"
             }
-        },
-        "updateCourseModal": {
-            "title": "Update course",
-            "subtitle": "Edit the course details below.",
-            "updateSuccess": "Course updated successfully",
-            "nameLabel": "Course name",
-            "namePlaceholder": "e.g. IELTS Foundation - Course A1",
-            "sessionLabel": "Total sessions",
-            "sessionPlaceholder": "e.g. 24",
-            "rangeLabel": "Student count (range)",
-            "minPlaceholder": "Min",
-            "maxPlaceholder": "Max",
-            "rangeSuffix": "students",
-            "dateLabel": "Start date",
-            "save": "Update",
-            "errors": {
-                "nameRequired": "Please enter a course name",
-                "sessionRequired": "Enter a number of sessions greater than 0",
-                "minStudentsRequired": "Enter a minimum of 0 or more",
-                "maxStudentsRequired": "Enter a maximum greater than 0",
-                "startDateRequired": "Please pick a start date",
-                "maxStudentsBelowEnrolled": "Maximum students cannot be less than the current enrolled count ({count})",
-                "rangeInvalid": "Minimum cannot be greater than maximum"
-            }
-        },
-        "createWeekSectionModal": {
-            "title": "Create Week",
-            "subtitle": "Choose the number of sessions for the week, then fill in the dates and times or use suggestions from the previous week.",
-            "weekNameLabel": "Week name",
-            "defaultWeekName": "Week {number}",
-            "sessionCountLabel": "Number of sessions",
-            "copyFromPreviousLabel": "Copy schedule from previous week",
-            "previousWeekChip": "{name} (previous week)",
-            "sessionTimes": "Session Times",
-            "weekCard": {
-                "sessionLabel": "Session {number}",
-                "dateLabel": "Date",
-                "startTimeLabel": "Start time",
-                "endTimeLabel": "End time"
-            },
-            "submit": "Create",
-            "errors": {
-                "weekNameRequired": "Please enter a week name",
-                "dateRequired": "Please select a date",
-                "startTimeRequired": "Please select a start time",
-                "endTimeRequired": "Please select an end time"
-            },
-            "createSuccess": "Week created successfully"
-        },
-        "updateWeekSectionModal": {
-            "title": "Update week",
-            "subtitle": "Adjust the week name, add or remove sessions, or update each session's date and time.",
-            "weekNameLabel": "Week name",
-            "defaultWeekName": "Week {number}",
-            "sessionCountLabel": "Number of sessions",
-            "sessionTimes": "Session Times",
-            "weekCard": {
-                "sessionLabel": "Session {number}",
-                "dateLabel": "Date",
-                "startTimeLabel": "Start time",
-                "endTimeLabel": "End time"
-            },
-            "submit": "Update",
-            "errors": {
-                "weekNameRequired": "Please enter a week name",
-                "dateRequired": "Please select a date",
-                "startTimeRequired": "Please select a start time",
-                "endTimeRequired": "Please select an end time"
-            },
-            "updateSuccess": "Week updated successfully"
-        },
-        "createWritingAssignmentModal": {
-            "title": "Add Writing Assignment",
-            "subtitle": "Select a writing prompt from the Question Bank, then fill in the assignment details.",
-            "writingLabel": "Writing prompt",
-            "dueDateLabel": "Due date",
-            "dueTimeLabel": "Due time",
-            "descriptionLabel": "Description (Optional)",
-            "descriptionPlaceholder": "Add any extra notes for students about this assignment...",
-            "allowAiLabel": "Allow AI",
-            "allowAiDescription": "Students can use \"Fix with AI\" while writing.",
-            "allowLateSubmissionLabel": "Allow late submission",
-            "allowLateSubmissionDescription": "Students can still start and submit after the deadline.",
-            "filterPanel": {
-                "title": "Question type",
-                "clear": "Clear"
-            },
-            "selected": "Selected",
-            "loadError": "Failed to load writing questions.",
-            "submit": "Create",
-            "errors": {
-                "selectedQuestionRequired": "Please select a writing question.",
-                "dueDateRequired": "Please select a due date.",
-                "dueTimeRequired": "Please select a due time."
-            },
-            "createSuccess": "Assignment created successfully"
-        },
-        "updateWritingAssignmentModal": {
-            "title": "Update Writing Assignment",
-            "subtitle": "Edit the details of this Writing assignment.",
-            "dueDateLabel": "Due date",
-            "dueTimeLabel": "Due time",
-            "descriptionLabel": "Description (Optional)",
-            "descriptionPlaceholder": "Add notes for students about this assignment...",
-            "allowAiLabel": "Allow AI",
-            "allowAiDescription": "Students can use \"Fix with AI\" while writing.",
-            "allowLateSubmissionLabel": "Allow late submission",
-            "allowLateSubmissionDescription": "Students can still start and submit after the deadline.",
-            "submit": "Update",
-            "errors": {
-                "dueDateRequired": "Please select a due date.",
-                "dueTimeRequired": "Please select a due time."
-            },
-            "updateSuccess": "Assignment updated successfully"
-        },
-        "addCourseMemberModal": {
-            "title": "Add member",
-            "subtitle": "Search for an account by email or name. If they don't have one yet, you can create it right here.",
-            "searchLabel": "Email or name",
-            "searchPlaceholder": "e.g. an@gmail.com or Nguyen Van An",
-            "searching": "Searching...",
-            "noResults": "No accounts found",
-            "searchError": "Couldn't load results, please try again",
-            "alreadyMember": "Already in course",
-            "roleLabel": "Role in course",
-            "roles": {
-                "STUDENT": "Student",
-                "ASSISTANT": "Teaching assistant"
-            },
-            "submit": "Add",
-            "addSuccess": "Member added to the course"
         }
     },
     "students": {

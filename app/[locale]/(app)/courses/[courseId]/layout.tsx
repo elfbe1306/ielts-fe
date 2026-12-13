@@ -7,7 +7,7 @@ import { useParams } from "next/navigation";
 
 export default function CourseDetailLayout({ children } : { children: React.ReactNode }) {
     const { courseId, assignmentId, attemptId } = useParams<{ courseId: string; assignmentId?: string; attemptId?: string }>();
-    const t = useTranslations("courseDetail.breadcrumbs");
+    const t = useTranslations("course.detail.breadcrumbs");
 
     const breadcrumbItems: BreadcrumbItem[] = [
         {

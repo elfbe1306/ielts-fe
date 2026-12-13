@@ -50,7 +50,8 @@ type Errors = {
 }
 
 export default function UpdateWeekSectionModal({ courseId, weekSection, isOpen, onClose } : UpdateWeekSectionModalProps) {
-    const t = useTranslations("courseDetail.updateWeekSectionModal");
+    const t = useTranslations("course.weekSection");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -110,7 +111,7 @@ export default function UpdateWeekSectionModal({ courseId, weekSection, isOpen, 
                 queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId) }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.lists() }),
             ]);
-            message.success(t("updateSuccess"));
+            message.success(t("updateModal.updateSuccess"));
             onClose();
         },
         onError: (error) => {
@@ -126,7 +127,7 @@ export default function UpdateWeekSectionModal({ courseId, weekSection, isOpen, 
         const newErrors: Errors = {};
 
         if (!weekName.trim()) {
-            newErrors.weekName = t("errors.weekNameRequired");
+            newErrors.weekName = t("form.errors.weekNameRequired");
         }
 
         const sessionErrors: Record<string, SessionErrors> = {};
@@ -134,9 +135,9 @@ export default function UpdateWeekSectionModal({ courseId, weekSection, isOpen, 
         for (const session of sessions) {
             const err: SessionErrors = {};
 
-            if (!session.date) err.date = t("errors.dateRequired");
-            if (!session.startTime) err.startTime = t("errors.startTimeRequired");
-            if (!session.endTime) err.endTime = t("errors.endTimeRequired");
+            if (!session.date) err.date = t("form.errors.dateRequired");
+            if (!session.startTime) err.startTime = t("form.errors.startTimeRequired");
+            if (!session.endTime) err.endTime = t("form.errors.endTimeRequired");
 
             if (Object.keys(err).length > 0) {
                 sessionErrors[session.id] = err;
@@ -173,8 +174,8 @@ export default function UpdateWeekSectionModal({ courseId, weekSection, isOpen, 
 
     return (
         <Modal
-            title={t("title")}
-            subtitle={t("subtitle")}
+            title={t("updateModal.title")}
+            subtitle={t("updateModal.subtitle")}
             isOpen={isOpen}
             onClose={onClose}
             size="2xl"
@@ -183,7 +184,7 @@ export default function UpdateWeekSectionModal({ courseId, weekSection, isOpen, 
                 <div className="grid grid-cols-3 gap-3">
                     <div className="col-span-2 min-w-0">
                         <TextInput
-                            label={t("weekNameLabel")}
+                            label={t("form.weekNameLabel")}
                             value={weekName}
                             onChange={setWeekName}
                             error={errors.weekName}
@@ -193,14 +194,14 @@ export default function UpdateWeekSectionModal({ courseId, weekSection, isOpen, 
                     <div className="col-span-1 min-w-0">
                         <TextInput
                             type="number"
-                            label={t("sessionCountLabel")}
+                            label={t("form.sessionCountLabel")}
                             value={sessionCount}
                             onChange={handleSessionCountChange}
                         />
                     </div>
                 </div>
 
-                <p className="text-sm font-medium text-fg">{t("sessionTimes")}</p>
+                <p className="text-sm font-medium text-fg">{t("form.sessionTimes")}</p>
 
                 <div className="flex flex-col gap-2">
                     {sessions.map((session, i) => (
@@ -218,7 +219,7 @@ export default function UpdateWeekSectionModal({ courseId, weekSection, isOpen, 
 
                 <div className="flex justify-end">
                     <Button
-                        label={t("submit")}
+                        label={tCommon("update")}
                         type="submit"
                         loading={isPending}
                         disabled={!isDirty}

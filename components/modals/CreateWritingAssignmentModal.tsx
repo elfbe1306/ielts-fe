@@ -34,7 +34,8 @@ type Errors = {
 }
 
 export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId, weekSectionId } : CreateWritingAssignmentModalProps) {
-    const t = useTranslations("courseDetail.createWritingAssignmentModal");
+    const t = useTranslations("course.writingAssignment");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -76,7 +77,7 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
         mutationFn: (data: CreateWritingAssignmentRequest) => writingAssignmentApi.create(courseId, weekSectionId, data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: weekSectionKeys.list(courseId) });
-            message.success(t("createSuccess"));
+            message.success(t("createModal.createSuccess"));
             onClose();
         },
         onError: (error) => {
@@ -89,9 +90,9 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
 
         const newErrors: Errors = {};
 
-        if (!selectedQuestion) newErrors.selectedQuestionError = t("errors.selectedQuestionRequired");
-        if (!dueDate) newErrors.dueDateError = t("errors.dueDateRequired");
-        if (!dueTime) newErrors.dueTimeError = t("errors.dueTimeRequired");
+        if (!selectedQuestion) newErrors.selectedQuestionError = t("createModal.errors.questionRequired");
+        if (!dueDate) newErrors.dueDateError = t("form.errors.dueDateRequired");
+        if (!dueTime) newErrors.dueTimeError = t("form.errors.dueTimeRequired");
 
         setErrors(newErrors);
 
@@ -158,20 +159,20 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
 
     return (
         <Modal
-            title={t("title")}
-            subtitle={t("subtitle")}
+            title={t("createModal.title")}
+            subtitle={t("createModal.subtitle")}
             isOpen={isOpen}
             onClose={onClose}
             size="2xl"
         >
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                 <p className="text-sm font-medium text-fg">
-                    {t("writingLabel")}
+                    {t("createModal.questionLabel")}
                 </p>
 
                 <div className="rounded-xl border border-border bg-bg p-4">
                     <div className="mb-3 flex items-center justify-between">
-                        <p className="text-sm font-semibold text-fg">{t("filterPanel.title")}</p>
+                        <p className="text-sm font-semibold text-fg">{t("createModal.filterPanel.title")}</p>
 
                         {selectedTypes.length > 0 && (
                             <button
@@ -179,7 +180,7 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
                                 onClick={() => updateSelectedTypes([])}
                                 className="cursor-pointer text-sm font-medium text-accent hover:underline"
                             >
-                                {t("filterPanel.clear")}
+                                {t("createModal.filterPanel.clear")}
                             </button>
                         )}
                     </div>
@@ -219,7 +220,7 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
                 </div>
 
                 {isError ? (
-                    <p className="text-sm text-red-500">{t("loadError")}</p>
+                    <p className="text-sm text-red-500">{t("createModal.loadError")}</p>
                 ) : (
                     <Table<WritingQuestion>
                         rowKey="id"
@@ -254,20 +255,20 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
 
                 {selectedQuestion && (
                     <p className="truncate text-sm text-muted">
-                        {t("selected")}: <span className="font-medium text-fg">{selectedQuestion.title}</span>
+                        {t("createModal.selected")}: <span className="font-medium text-fg">{selectedQuestion.title}</span>
                     </p>
                 )}
 
                 <div className="grid grid-cols-2 gap-3">
                     <DateInput
-                        label={t("dueDateLabel")}
+                        label={t("form.dueDateLabel")}
                         value={dueDate}
                         onChange={setDueDate}
                         error={errors.dueDateError}
                     />
 
                     <TimeInput
-                        label={t("dueTimeLabel")}
+                        label={t("form.dueTimeLabel")}
                         value={dueTime}
                         onChange={setDueTime}
                         error={errors.dueTimeError}
@@ -276,22 +277,22 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
 
                 <div className="flex flex-col divide-y divide-border rounded-xl border border-border">
                     <SwitchInput
-                        label={t("allowAiLabel")}
-                        description={t("allowAiDescription")}
+                        label={t("form.allowAiLabel")}
+                        description={t("form.allowAiDescription")}
                         checked={allowAi}
                         onChange={setAllowAi}
                     />
                     <SwitchInput
-                        label={t("allowLateSubmissionLabel")}
-                        description={t("allowLateSubmissionDescription")}
+                        label={t("form.allowLateSubmissionLabel")}
+                        description={t("form.allowLateSubmissionDescription")}
                         checked={allowLateSubmission}
                         onChange={setAllowLateSubmission}
                     />
                 </div>
 
                 <TextInput
-                    label={t("descriptionLabel")}
-                    placeholder={t("descriptionPlaceholder")}
+                    label={t("form.descriptionLabel")}
+                    placeholder={t("form.descriptionPlaceholder")}
                     value={description}
                     onChange={setDescription}
                     type="textarea"
@@ -301,7 +302,7 @@ export default function CreateWritingAssignmentModal({ isOpen, onClose, courseId
 
                 <div className="flex justify-end">
                     <Button
-                        label={t("submit")}
+                        label={tCommon("create")}
                         type="submit"
                         loading={isPending}
                     />

@@ -4,7 +4,9 @@
             "create": "Tạo mới",
             "update": "Cập nhật",
             "delete": "Xoá",
-            "cancel": "Huỷ"
+            "cancel": "Huỷ",
+            "add": "Thêm",
+            "remove": "Xoá"
         }
     },
     "nav": {
@@ -176,55 +178,77 @@
             "title": "Cập nhật khoá học",
             "subtitle": "Điều chỉnh thông tin khoá học bên dưới.",
             "updateSuccess": "Cập nhật khoá học thành công"
-        }
-    },
-    "courseDetail": {
-        "notFound": {
-            "title": "Không tìm thấy nội dung",
-            "subtitle": "Khoá học hoặc bài tập này không tồn tại hoặc đã bị xoá.",
-            "backToCourses": "Quay lại danh sách khoá học"
         },
-        "breadcrumbs": {
-            "courses": "Khoá học",
-            "detail": "Chi tiết khoá học",
-            "essay": "Bài viết",
-            "attempt": "Bài làm"
-        },
-        "tabs": { 
-            "weeks": "Tuần học", 
-            "members": "Thành viên" 
-        },
-        "courseHeader": {
-            "status": {
-                "UPCOMING": "Sắp bắt đầu",
-                "ACTIVE": "Đang hoạt động",
-                "ENDED": "Kết thúc"
+        "detail": {
+            "breadcrumbs": {
+                "courses": "Khoá học",
+                "detail": "Chi tiết khoá học",
+                "essay": "Bài viết",
+                "attempt": "Bài làm"
             },
-            "deletePopconfirm": {
-                "title": "Xoá khoá học",
-                "subtitle": "Bạn có chắc chắn muốn xoá khoá học này?",
-                "okText": "Xoá",
-                "cancelText": "Hủy"
+            "notFound": {
+                "title": "Không tìm thấy nội dung",
+                "subtitle": "Khoá học hoặc bài tập này không tồn tại hoặc đã bị xoá.",
+                "backToCourses": "Quay lại danh sách khoá học"
             },
-            "deleteSuccess": "Xoá khoá học thành công",
+            "tabs": {
+                "weeks": "Tuần học",
+                "members": "Thành viên"
+            }
+        },
+        "header": {
             "statusLabel": "Trạng thái",
             "startDateLabel": "Khai giảng",
             "capacityLabel": "Sĩ số",
             "capacityValue": "{min}–{max} học viên",
-            "progressLabel": "Tiến độ khóa học",
-            "progressValue": "{completed} / {total} buổi"
+            "progressLabel": "Tiến độ khoá học",
+            "progressValue": "{completed} / {total} buổi",
+            "deletePopconfirm": {
+                "title": "Xoá khoá học",
+                "subtitle": "Bạn có chắc chắn muốn xoá khoá học này?"
+            },
+            "deleteSuccess": "Xoá khoá học thành công"
         },
         "weekSection": {
             "createButton": "Tạo tuần học",
-            "empty": "Chưa có tuần học nào"
-        },
-        "weekSectionCard" : {
-            "sessionCount": "Buổi {count}",
-            "deletePopconfirm": {
-                "title": "Xoá tuần học",
-                "subtitle": "Bạn có chắc chắn muốn xoá tuần học này?",
-                "okText": "Xoá",
-                "cancelText": "Hủy"
+            "empty": "Chưa có tuần học nào",
+            "form": {
+                "weekNameLabel": "Tên tuần",
+                "defaultWeekName": "Tuần {number}",
+                "sessionCountLabel": "Số buổi học",
+                "sessionTimes": "Thời gian từng buổi",
+                "session": {
+                    "sessionLabel": "Buổi {number}",
+                    "dateLabel": "Ngày học",
+                    "startTimeLabel": "Giờ bắt đầu",
+                    "endTimeLabel": "Giờ kết thúc"
+                },
+                "errors": {
+                    "weekNameRequired": "Vui lòng nhập tên tuần",
+                    "dateRequired": "Vui lòng chọn ngày học",
+                    "startTimeRequired": "Vui lòng chọn giờ bắt đầu",
+                    "endTimeRequired": "Vui lòng chọn giờ kết thúc"
+                }
+            },
+            "createModal": {
+                "title": "Tạo tuần học",
+                "subtitle": "Chọn số buổi học trong tuần, sau đó điền hoặc lấy đề xuất ngày giờ từ tuần trước.",
+                "copyFromPreviousLabel": "Lấy lịch từ tuần trước",
+                "previousWeekChip": "{name} (tuần trước)",
+                "createSuccess": "Tạo tuần học thành công"
+            },
+            "updateModal": {
+                "title": "Cập nhật tuần học",
+                "subtitle": "Điều chỉnh tên tuần, thêm/giảm số buổi hoặc cập nhật ngày giờ từng buổi.",
+                "updateSuccess": "Cập nhật tuần học thành công"
+            },
+            "card": {
+                "sessionCount": "Buổi {count}",
+                "deletePopconfirm": {
+                    "title": "Xoá tuần học",
+                    "subtitle": "Bạn có chắc chắn muốn xoá tuần học này?"
+                },
+                "deleteSuccess": "Xoá tuần học thành công"
             },
             "assignments": {
                 "title": "Bài tập Writing",
@@ -237,163 +261,75 @@
                 "dueLabel": "Hạn nộp",
                 "deletePopconfirm": {
                     "title": "Xoá bài tập này?",
-                    "subtitle": "Bài tập sẽ bị xoá khỏi tuần học.",
-                    "okText": "Xoá",
-                    "cancelText": "Huỷ"
+                    "subtitle": "Bài tập sẽ bị xoá khỏi tuần học."
                 },
                 "deleteSuccess": "Xoá bài tập thành công"
-            },
-            "deleteSuccess": "Xoá tuần học thành công"
+            }
         },
-        "courseMember": {
+        "writingAssignment": {
+            "form": {
+                "dueDateLabel": "Hạn nộp",
+                "dueTimeLabel": "Giờ nộp",
+                "descriptionLabel": "Mô tả (Tuỳ chọn)",
+                "descriptionPlaceholder": "Ghi chú thêm cho học viên về phần bài tập này...",
+                "allowAiLabel": "Cho phép dùng AI",
+                "allowAiDescription": "Học viên được dùng \"Sửa bằng AI\" trong lúc làm bài.",
+                "allowLateSubmissionLabel": "Cho phép nộp trễ",
+                "allowLateSubmissionDescription": "Học viên vẫn bắt đầu và nộp bài được sau hạn chót.",
+                "errors": {
+                    "dueDateRequired": "Vui lòng chọn hạn nộp.",
+                    "dueTimeRequired": "Vui lòng chọn giờ nộp."
+                }
+            },
+            "createModal": {
+                "title": "Thêm bài tập Writing",
+                "subtitle": "Chọn một đề writing từ Kho đề, sau đó điền thông tin bài tập.",
+                "questionLabel": "Đề writing",
+                "filterPanel": {
+                    "title": "Dạng bài",
+                    "clear": "Bỏ chọn"
+                },
+                "selected": "Đã chọn",
+                "loadError": "Không tải được danh sách đề bài.",
+                "errors": {
+                    "questionRequired": "Vui lòng chọn một đề writing."
+                },
+                "createSuccess": "Tạo bài tập thành công"
+            },
+            "updateModal": {
+                "title": "Cập nhật bài tập Writing",
+                "subtitle": "Điều chỉnh thông tin bài tập Writing.",
+                "updateSuccess": "Cập nhật bài tập thành công"
+            }
+        },
+        "member": {
+            "role": {
+                "TEACHER": "Giáo viên",
+                "ASSISTANT": "Trợ giảng",
+                "STUDENT": "Học viên"
+            },
             "staffTitle": "Giảng dạy",
             "studentTitle": "Học viên",
             "studentEmpty": "Chưa có học viên nào",
-            "role": { 
-                "TEACHER": "Giáo viên", 
-                "ASSISTANT": "Trợ giảng", 
-                "STUDENT": "Học viên" 
-            },
             "addButton": "Thêm thành viên",
             "changeRoleSuccess": "Đã đổi vai trò",
             "removeSuccess": "Đã xoá thành viên khỏi khoá học",
             "removePopconfirm": {
                 "title": "Xoá thành viên này?",
-                "subtitle": "Thành viên sẽ không còn truy cập được khoá học.",
-                "okText": "Xoá",
-                "cancelText": "Huỷ"
+                "subtitle": "Thành viên sẽ không còn truy cập được khoá học."
+            },
+            "addModal": {
+                "title": "Thêm thành viên",
+                "subtitle": "Tìm tài khoản theo email hoặc tên. Nếu chưa có, bạn có thể tạo tài khoản mới ngay tại đây.",
+                "searchLabel": "Email hoặc tên",
+                "searchPlaceholder": "vd: an@gmail.com hoặc Nguyễn Văn An",
+                "searching": "Đang tìm...",
+                "noResults": "Không tìm thấy tài khoản nào",
+                "searchError": "Không thể tải danh sách, vui lòng thử lại",
+                "alreadyMember": "Đã trong khoá",
+                "roleLabel": "Vai trò trong khoá",
+                "addSuccess": "Đã thêm thành viên vào khoá học"
             }
-        },
-        "updateCourseModal" : {
-            "title": "Cập nhật khoá học",
-            "subtitle": "Điều chỉnh thông tin khoá học bên dưới.",
-            "updateSuccess": "Cập nhật khoá học thành công",
-            "nameLabel": "Tên khoá học",
-            "namePlaceholder": "VD: IELTS Foundation - Khoá học A1",
-            "sessionLabel": "Tổng số buổi học",
-            "sessionPlaceholder": "VD: 24",
-            "rangeLabel": "Số lượng học viên (khoảng)",
-            "minPlaceholder": "Từ",
-            "maxPlaceholder": "Đến",
-            "rangeSuffix": "học viên",
-            "dateLabel": "Ngày khai giảng",
-            "save": "Cập nhật",
-            "errors": {
-                "nameRequired": "Vui lòng nhập tên khoá học",
-                "sessionRequired": "Nhập số buổi học lớn hơn 0",
-                "minStudentsRequired": "Nhập số tối thiểu từ 0 trở lên",
-                "maxStudentsRequired": "Nhập số tối đa lớn hơn 0",
-                "startDateRequired": "Vui lòng chọn ngày khai giảng",
-                "maxStudentsBelowEnrolled": "Sĩ số tối đa không được nhỏ hơn số học viên đã đăng ký ({count})",
-                "rangeInvalid": "Số tối thiểu không được lớn hơn số tối đa"
-            }
-        },
-        "createWeekSectionModal": {
-            "title": "Tạo tuần học",
-            "subtitle": "Chọn số buổi học trong tuần, sau đó điền hoặc lấy đề xuất ngày giờ từ tuần trước.",
-            "weekNameLabel": "Tên tuần",
-            "defaultWeekName": "Tuần {number}",
-            "sessionCountLabel": "Số buổi học",
-            "copyFromPreviousLabel": "Lấy lịch từ tuần trước",
-            "previousWeekChip": "{name} (tuần trước)",
-            "sessionTimes": "Thời gian từng buổi",
-            "weekCard": {
-                "sessionLabel": "Buổi {number}",
-                "dateLabel": "Ngày học",
-                "startTimeLabel": "Giờ bắt đầu",
-                "endTimeLabel": "Giờ kết thúc"
-            },
-            "submit":"Tạo mới",
-            "errors": {
-                "weekNameRequired": "Vui lòng nhập tên tuần",
-                "dateRequired": "Vui lòng chọn ngày học",
-                "startTimeRequired": "Vui lòng chọn giờ bắt đầu",
-                "endTimeRequired": "Vui lòng chọn giờ kết thúc"
-            },
-            "createSuccess": "Tạo tuần học thành công"
-        },       
-        "updateWeekSectionModal": {
-            "title": "Cập nhật tuần học",
-            "subtitle": "Điều chỉnh tên tuần, thêm/giảm số buổi hoặc cập nhật ngày giờ từng buổi.",
-            "weekNameLabel": "Tên tuần",
-            "defaultWeekName": "Tuần {number}",
-            "sessionCountLabel": "Số buổi học",
-            "sessionTimes": "Thời gian từng buổi",
-            "weekCard": {
-                "sessionLabel": "Buổi {number}",
-                "dateLabel": "Ngày học",
-                "startTimeLabel": "Giờ bắt đầu",
-                "endTimeLabel": "Giờ kết thúc"
-            },
-            "submit":"Cập nhật",
-            "errors": {
-                "weekNameRequired": "Vui lòng nhập tên tuần",
-                "dateRequired": "Vui lòng chọn ngày học",
-                "startTimeRequired": "Vui lòng chọn giờ bắt đầu",
-                "endTimeRequired": "Vui lòng chọn giờ kết thúc"
-            },
-            "updateSuccess": "Cập nhật tuần học thành công"
-        },
-        "createWritingAssignmentModal": {
-            "title": "Thêm bài tập Writing",
-            "subtitle": "Chọn một đề writing từ Kho đề, sau đó điền thông tin bài tập.",
-            "writingLabel": "Đề writing",
-            "dueDateLabel": "Hạn nộp",
-            "dueTimeLabel": "Giờ nộp",
-            "descriptionLabel": "Mô tả (Tuỳ chọn)",
-            "descriptionPlaceholder": "Ghi chú thêm cho học viên về phần bài tập này...",
-            "allowAiLabel": "Cho phép dùng AI",
-            "allowAiDescription": "Học viên được dùng \"Sửa bằng AI\" trong lúc làm bài.",
-            "allowLateSubmissionLabel": "Cho phép nộp trễ",
-            "allowLateSubmissionDescription": "Học viên vẫn bắt đầu và nộp bài được sau hạn chót.",
-            "filterPanel": {
-                "title": "Dạng bài",
-                "clear": "Bỏ chọn"
-            },
-            "selected": "Đã chọn",
-            "loadError": "Không tải được danh sách đề bài.",
-            "submit": "Tạo mới",
-            "errors": {
-                "selectedQuestionRequired": "Vui lòng chọn một đề writing.",
-                "dueDateRequired": "Vui lòng chọn hạn nộp.",
-                "dueTimeRequired": "Vui lòng chọn giờ nộp."
-            },
-            "createSuccess": "Tạo bài tập thành công"
-        },
-        "updateWritingAssignmentModal": {
-            "title": "Cập nhật bài tập Writing",
-            "subtitle": "Điều chỉnh thông tin bài tập Writing.",
-            "dueDateLabel": "Hạn nộp",
-            "dueTimeLabel": "Giờ nộp",
-            "descriptionLabel": "Mô tả (Tuỳ chọn)",
-            "descriptionPlaceholder": "Ghi chú thêm cho học viên về phần bài tập này...",
-            "allowAiLabel": "Cho phép dùng AI",
-            "allowAiDescription": "Học viên được dùng \"Sửa bằng AI\" trong lúc làm bài.",
-            "allowLateSubmissionLabel": "Cho phép nộp trễ",
-            "allowLateSubmissionDescription": "Học viên vẫn bắt đầu và nộp bài được sau hạn chót.",
-            "submit": "Cập nhật",
-            "errors": {
-                "dueDateRequired": "Vui lòng chọn hạn nộp.",
-                "dueTimeRequired": "Vui lòng chọn giờ nộp."
-            },
-            "updateSuccess": "Cập nhật bài tập thành công"
-        },
-        "addCourseMemberModal": {
-            "title": "Thêm thành viên",
-            "subtitle": "Tìm tài khoản theo email hoặc tên. Nếu chưa có, bạn có thể tạo tài khoản mới ngay tại đây.",
-            "searchLabel": "Email hoặc tên",
-            "searchPlaceholder": "vd: an@gmail.com hoặc Nguyễn Văn An",
-            "searching": "Đang tìm...",
-            "noResults": "Không tìm thấy tài khoản nào",
-            "searchError": "Không thể tải danh sách, vui lòng thử lại",
-            "alreadyMember": "Đã trong khoá",
-            "roleLabel": "Vai trò trong khoá",
-            "roles": {
-                "STUDENT": "Học viên",
-                "ASSISTANT": "Trợ giảng"
-            },
-            "submit": "Thêm",
-            "addSuccess": "Đã thêm thành viên vào khoá học"
         }
     },
     "students": {

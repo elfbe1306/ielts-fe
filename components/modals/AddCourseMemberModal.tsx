@@ -25,7 +25,8 @@ type AddCourseMemberModalProps = {
 }
 
 export default function AddCourseMemberModal({ courseId, canAssignRole, isOpen, onClose } : AddCourseMemberModalProps) {
-    const t = useTranslations("courseDetail.addCourseMemberModal");
+    const t = useTranslations("course.member");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -42,8 +43,8 @@ export default function AddCourseMemberModal({ courseId, canAssignRole, isOpen, 
     const students = debouncedQuery ? data?.content ?? [] : [];
 
     const roleOptions: SelectOption<AssignableCourseRole>[] = [
-        { value: "STUDENT", label: t("roles.STUDENT") },
-        { value: "ASSISTANT", label: t("roles.ASSISTANT") },
+        { value: "STUDENT", label: t("role.STUDENT") },
+        { value: "ASSISTANT", label: t("role.ASSISTANT") },
     ];
 
     const handleQueryChange = (value: string) => {
@@ -64,7 +65,7 @@ export default function AddCourseMemberModal({ courseId, canAssignRole, isOpen, 
                 queryClient.invalidateQueries({ queryKey: courseKeys.lists() }),
                 queryClient.invalidateQueries({ queryKey: studentKeys.lists() }),
             ]);
-            message.success(t("addSuccess"));
+            message.success(t("addModal.addSuccess"));
             onClose();
         },
         onError: (error) => {
@@ -85,15 +86,15 @@ export default function AddCourseMemberModal({ courseId, canAssignRole, isOpen, 
 
     return (
         <Modal
-            title={t("title")}
-            subtitle={t("subtitle")}
+            title={t("addModal.title")}
+            subtitle={t("addModal.subtitle")}
             isOpen={isOpen}
             onClose={onClose}
         >
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                 <TextInput
-                    label={t("searchLabel")}
-                    placeholder={t("searchPlaceholder")}
+                    label={t("addModal.searchLabel")}
+                    placeholder={t("addModal.searchPlaceholder")}
                     value={query}
                     onChange={handleQueryChange}
                 />
@@ -101,11 +102,11 @@ export default function AddCourseMemberModal({ courseId, canAssignRole, isOpen, 
                 {debouncedQuery && (
                     <div className="flex flex-col gap-2">
                         {isError ? (
-                            <p className="text-sm text-error">{t("searchError")}</p>
+                            <p className="text-sm text-error">{t("addModal.searchError")}</p>
                         ) : isFetching && students.length === 0 ? (
-                            <p className="text-sm text-muted">{t("searching")}</p>
+                            <p className="text-sm text-muted">{t("addModal.searching")}</p>
                         ) : students.length === 0 ? (
-                            <p className="text-sm text-muted">{t("noResults")}</p>
+                            <p className="text-sm text-muted">{t("addModal.noResults")}</p>
                         ) : (
                             <ul className={`flex flex-col gap-2 transition-opacity ${isFetching ? "opacity-60" : ""}`}>
                                 {students.map((student) => {
@@ -137,7 +138,7 @@ export default function AddCourseMemberModal({ courseId, canAssignRole, isOpen, 
 
                                                 {isMember && (
                                                     <span className="flex-none text-sm text-muted">
-                                                        {t("alreadyMember")}
+                                                        {t("addModal.alreadyMember")}
                                                     </span>
                                                 )}
                                             </button>
@@ -150,7 +151,7 @@ export default function AddCourseMemberModal({ courseId, canAssignRole, isOpen, 
                 )}
 
                 <SelectInput<AssignableCourseRole>
-                    label={t("roleLabel")}
+                    label={t("addModal.roleLabel")}
                     options={roleOptions}
                     value={canAssignRole ? role : "STUDENT"}
                     onChange={setRole}
@@ -159,7 +160,7 @@ export default function AddCourseMemberModal({ courseId, canAssignRole, isOpen, 
 
                 <div className="flex justify-end">
                     <Button
-                        label={t("submit")}
+                        label={tCommon("add")}
                         type="submit"
                         disabled={!selectedStudent}
                         loading={isPending}

@@ -15,7 +15,7 @@ import { notFound, useParams } from "next/navigation";
 
 export default function CourseDetailPage() {
     const { courseId } = useParams<{ courseId: string }>();
-    const t = useTranslations("courseDetail");
+    const t = useTranslations("course.detail");
 
     const { data: membership, isLoading, error } = useQuery(myMembershipQueries.detail(courseId));
 

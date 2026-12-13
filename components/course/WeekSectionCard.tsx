@@ -22,7 +22,8 @@ type WeekSectionCardProps = {
 }
 
 export default function WeekSectionCard({ courseId, weekSection } : WeekSectionCardProps) {
-    const t = useTranslations("courseDetail.weekSectionCard");
+    const t = useTranslations("course.weekSection");
+    const tCommon = useTranslations("common.actions");
     const locale = useLocale();
     const message = useAppMessage();
     const queryClient = useQueryClient();
@@ -41,7 +42,7 @@ export default function WeekSectionCard({ courseId, weekSection } : WeekSectionC
                 queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId) }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.lists() }),
             ]);
-            message.success(t("deleteSuccess"));
+            message.success(t("card.deleteSuccess"));
         },
         onError: (error) => {
             message.error(error.message);
@@ -56,7 +57,7 @@ export default function WeekSectionCard({ courseId, weekSection } : WeekSectionC
                 <div className="flex items-baseline gap-2">
                     <p className="text-lg font-bold text-fg">{weekSection.weekName}</p>
                     <p className="text-sm text-muted">
-                        {t("sessionCount", { count: weekSection.sessions.length })}
+                        {t("card.sessionCount", { count: weekSection.sessions.length })}
                     </p>
                 </div>
 
@@ -71,11 +72,11 @@ export default function WeekSectionCard({ courseId, weekSection } : WeekSectionC
                     />
 
                     <Popconfirm
-                        title={t("deletePopconfirm.title")}
-                        description={t("deletePopconfirm.subtitle")}
+                        title={t("card.deletePopconfirm.title")}
+                        description={t("card.deletePopconfirm.subtitle")}
                         placement="bottomRight"
-                        okText={t("deletePopconfirm.okText")}
-                        cancelText={t("deletePopconfirm.cancelText")}
+                        okText={tCommon("delete")}
+                        cancelText={tCommon("cancel")}
                         okButtonProps={{ style: { cursor: "pointer" } }}
                         cancelButtonProps={{ style: { cursor: "pointer" } }}
                         onConfirm={() => mutateAsync().catch(() => {})}                                

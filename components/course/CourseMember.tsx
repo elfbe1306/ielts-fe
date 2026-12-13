@@ -26,7 +26,8 @@ type CourseMemberProps = {
 
 export default function CourseMember({ canManage }: CourseMemberProps) {
     const { courseId } = useParams<{ courseId: string; }>();
-    const t = useTranslations("courseDetail.courseMember");
+    const t = useTranslations("course.member");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -94,8 +95,8 @@ export default function CourseMember({ canManage }: CourseMemberProps) {
             title={t("removePopconfirm.title")}
             description={t("removePopconfirm.subtitle")}
             placement="bottomRight"
-            okText={t("removePopconfirm.okText")}
-            cancelText={t("removePopconfirm.cancelText")}
+            okText={tCommon("remove")}
+            cancelText={tCommon("cancel")}
             okButtonProps={{ style: { cursor: "pointer" } }}
             cancelButtonProps={{ style: { cursor: "pointer" } }}
             onConfirm={() => deleteMember(member.id)}

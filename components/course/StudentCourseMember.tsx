@@ -7,7 +7,7 @@ import MemberGroup from "./MemberGroup";
 
 export default function StudentCourseMember() {
     const { courseId } = useParams<{ courseId: string; }>();
-    const t = useTranslations("courseDetail.courseMember");
+    const t = useTranslations("course.member");
 
     const { data: members = [], isLoading, error } = useQuery(courseMemberQueries.list(courseId));
 

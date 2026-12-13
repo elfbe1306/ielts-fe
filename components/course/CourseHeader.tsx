@@ -18,7 +18,8 @@ import { isNotFoundError } from "@/lib/api/error";
 
 export default function CourseHeader() {
     const { courseId } = useParams<{ courseId: string; }>();
-    const t = useTranslations("courseDetail.courseHeader");
+    const t = useTranslations("course");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
     const router = useRouter(); 
@@ -30,7 +31,7 @@ export default function CourseHeader() {
     const { mutateAsync } = useMutation({
         mutationFn: () => courseApi.delete(courseId),
         onSuccess: () => {
-            message.success(t("deleteSuccess"));
+            message.success(t("header.deleteSuccess"));
             router.replace(ROUTES.courses);
             queryClient.removeQueries({ queryKey: courseKeys.detail(courseId) });
             queryClient.invalidateQueries({ queryKey: courseKeys.lists() });
@@ -76,11 +77,11 @@ export default function CourseHeader() {
                     />
 
                     <Popconfirm
-                        title={t("deletePopconfirm.title")}
-                        description={t("deletePopconfirm.subtitle")}
+                        title={t("header.deletePopconfirm.title")}
+                        description={t("header.deletePopconfirm.subtitle")}
                         placement="bottomRight"
-                        okText={t("deletePopconfirm.okText")}
-                        cancelText={t("deletePopconfirm.cancelText")}
+                        okText={tCommon("delete")}
+                        cancelText={tCommon("cancel")}
                         okButtonProps={{ style: { cursor: "pointer" } }}
                         cancelButtonProps={{ style: { cursor: "pointer" } }}
                         onConfirm={() => mutateAsync().catch(() => {})}                                
@@ -97,28 +98,28 @@ export default function CourseHeader() {
 
             <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4 border-t border-border pt-5">
                 <div className="min-w-30">
-                    <p className="text-sm text-muted">{t("startDateLabel")}</p>
+                    <p className="text-sm text-muted">{t("header.startDateLabel")}</p>
                     <p className="mt-0.5 text-sm font-semibold">{formatDateDDMMYYYY(course.startDate)}</p>
                 </div>
                 <div className="min-w-30">
-                    <p className="text-sm text-muted">{t("statusLabel")}</p>
+                    <p className="text-sm text-muted">{t("header.statusLabel")}</p>
                     <p className={`mt-0.5 text-sm font-semibold ${STATUS_TEXT_STYLE[course.status]}`}>{t(`status.${course.status}`)}</p>
                 </div>
                 <div className="min-w-30">
-                    <p className="text-muted text-sm">{t("capacityLabel")}</p>
+                    <p className="text-muted text-sm">{t("header.capacityLabel")}</p>
                     <div className="flex items-center gap-1 text-sm font-semibold">
                         <p>{course.enrolledCount}</p>
                         <p> / </p>
-                        <p>{t("capacityValue", { min: course.minStudents, max: course.maxStudents })}</p>
+                        <p>{t("header.capacityValue", { min: course.minStudents, max: course.maxStudents })}</p>
                     </div>
                 </div>
             </div>
 
             <div className="mt-5 flex flex-col gap-1.5 border-t border-border pt-5">
                 <div className="flex items-baseline justify-between gap-3">
-                    <p className="text-sm text-muted">{t("progressLabel")}</p>
+                    <p className="text-sm text-muted">{t("header.progressLabel")}</p>
                     <p className="whitespace-nowrap text-sm font-bold">
-                        {t("progressValue", { completed: course.completedSessions, total: course.totalSessions })}
+                        {t("header.progressValue", { completed: course.completedSessions, total: course.totalSessions })}
                     </p>
                 </div>
                 <Progress percent={progressPercent} showInfo={false} />

@@ -1,6 +1,6 @@
 import { formatDayMonth, formatTime } from "@/lib/utils";
 import { Image, Listy, Popconfirm, Tag, Tooltip, Typography } from "antd";
-import { useTranslations } from "use-intl";
+import { useTranslations } from "next-intl";
 import Button from "../Button";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -25,7 +25,8 @@ type AssignmentListProps = {
 }
 
 export default function AssignmentList({ courseId, writingAssignments } : AssignmentListProps) {
-    const t = useTranslations("courseDetail.weekSectionCard.assignments");
+    const t = useTranslations("course.weekSection.assignments");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -148,8 +149,8 @@ export default function AssignmentList({ courseId, writingAssignments } : Assign
                                     title={t("deletePopconfirm.title")}
                                     description={t("deletePopconfirm.subtitle")}
                                     placement="bottomRight"
-                                    okText={t("deletePopconfirm.okText")}
-                                    cancelText={t("deletePopconfirm.cancelText")}
+                                    okText={tCommon("delete")}
+                                    cancelText={tCommon("cancel")}
                                     okButtonProps={{ style: { cursor: "pointer" } }}
                                     cancelButtonProps={{ style: { cursor: "pointer" } }}
                                     onConfirm={() => mutateAsync(assignment.id).catch(() => {})}                                

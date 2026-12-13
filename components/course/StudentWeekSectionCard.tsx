@@ -9,7 +9,7 @@ type StudentWeekSectionCardProps = {
 }
 
 export default function StudentWeekSectionCard({ courseId, weekSection } : StudentWeekSectionCardProps) {
-    const t = useTranslations("courseDetail.weekSectionCard");
+    const t = useTranslations("course.weekSection");
     const locale = useLocale();
 
     const weekdayFormatter = new Intl.DateTimeFormat(locale, { weekday: "short" });
@@ -22,7 +22,7 @@ export default function StudentWeekSectionCard({ courseId, weekSection } : Stude
             <div className="flex items-baseline gap-2">
                 <p className="text-lg font-bold text-fg">{weekSection.weekName}</p>
                 <p className="text-sm text-muted">
-                    {t("sessionCount", { count: weekSection.sessions.length })}
+                    {t("card.sessionCount", { count: weekSection.sessions.length })}
                 </p>
             </div>
 

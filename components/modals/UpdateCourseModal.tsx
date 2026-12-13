@@ -28,7 +28,8 @@ type Errors = {
 }
 
 export default function UpdateCourseModal({ course, isOpen, onClose } : UpdateCourseModalProps) {
-    const t = useTranslations("courseDetail.updateCourseModal");
+    const t = useTranslations("course");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -57,7 +58,7 @@ export default function UpdateCourseModal({ course, isOpen, onClose } : UpdateCo
                 queryClient.invalidateQueries({ queryKey: courseKeys.detail(course.id), exact: true }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.lists() })
             ]);
-            message.success(t("updateSuccess"));
+            message.success(t("updateModal.updateSuccess"));
             onClose();
         },
         onError: (error) => {
@@ -72,26 +73,26 @@ export default function UpdateCourseModal({ course, isOpen, onClose } : UpdateCo
 
         const newErrors: Errors = {};
 
-        if (!name.trim()) newErrors.name = t("errors.nameRequired");
-        if (session === "" || session <= 0) newErrors.session = t("errors.sessionRequired");
-        if (minStudents === "" || minStudents < 0) newErrors.minStudents = t("errors.minStudentsRequired");
-        if (maxStudents === "" || maxStudents <= 0) newErrors.maxStudents = t("errors.maxStudentsRequired");
+        if (!name.trim()) newErrors.name = t("form.errors.nameRequired");
+        if (session === "" || session <= 0) newErrors.session = t("form.errors.sessionRequired");
+        if (minStudents === "" || minStudents < 0) newErrors.minStudents = t("form.errors.minStudentsRequired");
+        if (maxStudents === "" || maxStudents <= 0) newErrors.maxStudents = t("form.errors.maxStudentsRequired");
 
         if (
             maxStudents !== "" &&
             !newErrors.maxStudents &&
             maxStudents < course.enrolledCount
         ) {
-            newErrors.range = t("errors.maxStudentsBelowEnrolled", { count: course.enrolledCount });
+            newErrors.range = t("form.errors.maxStudentsBelowEnrolled", { count: course.enrolledCount });
         } else if (
             minStudents !== "" && maxStudents !== "" &&
             !newErrors.minStudents && !newErrors.maxStudents &&
             minStudents > maxStudents
         ) {
-            newErrors.range = t("errors.rangeInvalid");
+            newErrors.range = t("form.errors.rangeInvalid");
         }
         
-        if (!startDate) newErrors.startDate = t("errors.startDateRequired");
+        if (!startDate) newErrors.startDate = t("form.errors.startDateRequired");
 
         setErrors(newErrors);
 
@@ -112,21 +113,21 @@ export default function UpdateCourseModal({ course, isOpen, onClose } : UpdateCo
         <Modal
             isOpen={isOpen}
             onClose={onClose}
-            title={t("title")}
-            subtitle={t("subtitle")}
+            title={t("updateModal.title")}
+            subtitle={t("updateModal.subtitle")}
         >
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                 <TextInput
-                    label={t("nameLabel")}
-                    placeholder={t("namePlaceholder")}
+                    label={t("form.nameLabel")}
+                    placeholder={t("form.namePlaceholder")}
                     value={name}
                     onChange={setName}
                     error={errors.name}
                 />
 
                 <TextInput
-                    label={t("sessionLabel")}
-                    placeholder={t("sessionPlaceholder")}
+                    label={t("form.sessionLabel")}
+                    placeholder={t("form.sessionPlaceholder")}
                     type="number"
                     value={session}
                     onChange={setSession}
@@ -134,11 +135,11 @@ export default function UpdateCourseModal({ course, isOpen, onClose } : UpdateCo
                 />
 
                 <div className="flex flex-col gap-1.5">
-                    <p className="text-sm font-medium text-fg">{t("rangeLabel")}</p>
+                    <p className="text-sm font-medium text-fg">{t("form.rangeLabel")}</p>
 
                     <div className="flex items-center gap-2.5">
                         <TextInput
-                            placeholder={t("minPlaceholder")}
+                            placeholder={t("form.minPlaceholder")}
                             type="number"
                             value={minStudents}
                             onChange={setMinStudents}
@@ -148,21 +149,21 @@ export default function UpdateCourseModal({ course, isOpen, onClose } : UpdateCo
                         <p className="text-muted">-</p>
 
                         <TextInput
-                            placeholder={t("maxPlaceholder")}
+                            placeholder={t("form.maxPlaceholder")}
                             type="number"
                             value={maxStudents}
                             onChange={setMaxStudents}
                             error={errors.maxStudents}
                         />
 
-                        <p className="text-muted text-sm whitespace-nowrap">{t("rangeSuffix")}</p>
+                        <p className="text-muted text-sm whitespace-nowrap">{t("form.rangeSuffix")}</p>
                     </div>
 
                     {errors.range && <p className="text-sm text-error">{errors.range}</p>}
                 </div>
 
                 <DateInput
-                    label={t("dateLabel")}
+                    label={t("form.dateLabel")}
                     value={startDate}
                     onChange={setStartDate}
                     error={errors.startDate}
@@ -170,7 +171,7 @@ export default function UpdateCourseModal({ course, isOpen, onClose } : UpdateCo
 
                 <div className="flex justify-end">
                     <Button
-                        label={t("save")}
+                        label={tCommon("update")}
                         type="submit"
                         loading={isPending}
                         disabled={!isDirty}

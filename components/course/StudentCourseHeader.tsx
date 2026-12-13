@@ -9,7 +9,7 @@ import { notFound, useParams } from "next/navigation";
 
 export default function StudentCourseHeader() {
     const { courseId } = useParams<{ courseId: string; }>();
-    const t = useTranslations("courseDetail.courseHeader");
+    const t = useTranslations("course");
 
     const { data: course, isLoading, error } = useQuery(enrolledCourseQueries.detail(courseId));
 
@@ -39,20 +39,20 @@ export default function StudentCourseHeader() {
 
             <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4 border-t border-border pt-5">
                 <div className="min-w-30">
-                    <p className="text-sm text-muted">{t("startDateLabel")}</p>
+                    <p className="text-sm text-muted">{t("header.startDateLabel")}</p>
                     <p className="mt-0.5 text-sm font-semibold">{formatDateDDMMYYYY(course.startDate)}</p>
                 </div>
                 <div className="min-w-30">
-                    <p className="text-sm text-muted">{t("statusLabel")}</p>
+                    <p className="text-sm text-muted">{t("header.statusLabel")}</p>
                     <p className={`mt-0.5 text-sm font-semibold ${STATUS_TEXT_STYLE[course.status]}`}>{t(`status.${course.status}`)}</p>
                 </div>
             </div>
 
             <div className="mt-5 flex min-w-0 flex-col gap-1.5 border-t border-border pt-5">
                 <div className="flex items-baseline justify-between gap-3">
-                    <p className="text-sm text-muted">{t("progressLabel")}</p>
+                    <p className="text-sm text-muted">{t("header.progressLabel")}</p>
                     <p className="whitespace-nowrap text-sm font-bold">
-                        {t("progressValue", { completed: course.completedSessions, total: course.totalSessions })}
+                        {t("header.progressValue", { completed: course.completedSessions, total: course.totalSessions })}
                     </p>
                 </div>
                 <Progress percent={progressPercent} showInfo={false} />

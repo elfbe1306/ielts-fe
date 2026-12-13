@@ -35,13 +35,14 @@ type Errors = {
 }
 
 export default function CreateWeekSectionModal({ courseId, weekSections, isOpen, onClose } : CreateWeekSectionModalProps) {
-    const t = useTranslations("courseDetail.createWeekSectionModal");
+    const t = useTranslations("course.weekSection");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
     const previousWeek = weekSections.at(-1);
 
-    const [weekName, setWeekName] = useState<string>(() => t("defaultWeekName", { number: weekSections.length + 1 }));
+    const [weekName, setWeekName] = useState<string>(() => t("form.defaultWeekName", { number: weekSections.length + 1 }));
     const [sessionCount, setSessionCount] = useState<number | "">(MIN_SESSIONS);
     const [sessions, setSessions] = useState<ClassSession[]>(() => [emptySession()]);
 
@@ -99,7 +100,7 @@ export default function CreateWeekSectionModal({ courseId, weekSections, isOpen,
                 queryClient.invalidateQueries({ queryKey: courseKeys.detail(courseId) }),
                 queryClient.invalidateQueries({ queryKey: courseKeys.lists() }),
             ]);
-            message.success(t("createSuccess"));
+            message.success(t("createModal.createSuccess"));
             onClose();
         },
         onError: (error) => {
@@ -113,7 +114,7 @@ export default function CreateWeekSectionModal({ courseId, weekSections, isOpen,
         const newErrors: Errors = {};
 
         if (!weekName.trim()) {
-            newErrors.weekName = t("errors.weekNameRequired");
+            newErrors.weekName = t("form.errors.weekNameRequired");
         }
 
         const sessionErrors: Record<string, SessionErrors> = {};
@@ -121,9 +122,9 @@ export default function CreateWeekSectionModal({ courseId, weekSections, isOpen,
         for (const session of sessions) {
             const err: SessionErrors = {};
 
-            if (!session.date) err.date = t("errors.dateRequired");
-            if (!session.startTime) err.startTime = t("errors.startTimeRequired");
-            if (!session.endTime) err.endTime = t("errors.endTimeRequired");
+            if (!session.date) err.date = t("form.errors.dateRequired");
+            if (!session.startTime) err.startTime = t("form.errors.startTimeRequired");
+            if (!session.endTime) err.endTime = t("form.errors.endTimeRequired");
 
             if (Object.keys(err).length > 0) {
                 sessionErrors[session.id] = err;
@@ -148,8 +149,8 @@ export default function CreateWeekSectionModal({ courseId, weekSections, isOpen,
 
     return (
         <Modal
-            title={t("title")}
-            subtitle={t("subtitle")}
+            title={t("createModal.title")}
+            subtitle={t("createModal.subtitle")}
             isOpen={isOpen}
             onClose={onClose}
             size="2xl"
@@ -158,7 +159,7 @@ export default function CreateWeekSectionModal({ courseId, weekSections, isOpen,
                 <div className="grid grid-cols-3 gap-3">
                     <div className="col-span-2 min-w-0">
                         <TextInput
-                            label={t("weekNameLabel")}
+                            label={t("form.weekNameLabel")}
                             value={weekName}
                             onChange={setWeekName}
                             error={errors.weekName}
@@ -168,7 +169,7 @@ export default function CreateWeekSectionModal({ courseId, weekSections, isOpen,
                     <div className="col-span-1 min-w-0">
                         <TextInput
                             type="number"
-                            label={t("sessionCountLabel")}
+                            label={t("form.sessionCountLabel")}
                             value={sessionCount}
                             onChange={handleSessionCountChange}
                         />
@@ -177,7 +178,7 @@ export default function CreateWeekSectionModal({ courseId, weekSections, isOpen,
 
                 {previousWeek && (
                     <div className="flex flex-col gap-2">
-                        <p className="text-sm font-medium text-fg">{t("copyFromPreviousLabel")}</p>
+                        <p className="text-sm font-medium text-fg">{t("createModal.copyFromPreviousLabel")}</p>
 
                         <div className="flex flex-wrap gap-2">
                             <button
@@ -185,13 +186,13 @@ export default function CreateWeekSectionModal({ courseId, weekSections, isOpen,
                                 onClick={handleCopyFromPreviousWeek}
                                 className="rounded-full border border-border bg-bg px-4 py-1.5 text-sm text-fg transition-colors cursor-pointer hover:border-accent hover:text-accent"
                             >
-                                {t("previousWeekChip", { name: previousWeek.weekName })}
+                                {t("createModal.previousWeekChip", { name: previousWeek.weekName })}
                             </button>
                         </div>
                     </div>
                 )}
 
-                <p className="text-sm font-medium text-fg">{t("sessionTimes")}</p>
+                <p className="text-sm font-medium text-fg">{t("form.sessionTimes")}</p>
 
                 <div className="flex flex-col gap-2">
                     {sessions.map((session, i) => (
@@ -209,7 +210,7 @@ export default function CreateWeekSectionModal({ courseId, weekSections, isOpen,
 
                 <div className="flex justify-end">
                     <Button
-                        label={t("submit")}
+                        label={tCommon("create")}
                         type="submit"
                         loading={isPending}
                     />

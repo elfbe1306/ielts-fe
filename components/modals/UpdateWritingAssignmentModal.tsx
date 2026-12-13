@@ -31,7 +31,8 @@ type Errors = {
 }
 
 export default function UpdateWritingAssignmentModal({ courseId, assignment, isOpen, onClose } : UpdateWritingAssignmentModalProps) {
-    const t = useTranslations("courseDetail.updateWritingAssignmentModal");
+    const t = useTranslations("course.writingAssignment");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -68,7 +69,7 @@ export default function UpdateWritingAssignmentModal({ courseId, assignment, isO
         mutationFn: (data: UpdateWritingAssignmentRequest) => writingAssignmentApi.update(courseId, assignment.id, data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: weekSectionKeys.list(courseId) });
-            message.success(t("updateSuccess"));
+            message.success(t("updateModal.updateSuccess"));
             setErrors({});
             onClose();
         },
@@ -84,8 +85,8 @@ export default function UpdateWritingAssignmentModal({ courseId, assignment, isO
 
         const newErrors: Errors = {};
 
-        if (!dueDate) newErrors.dueDateError = t("errors.dueDateRequired");
-        if (!dueTime) newErrors.dueTimeError = t("errors.dueTimeRequired");
+        if (!dueDate) newErrors.dueDateError = t("form.errors.dueDateRequired");
+        if (!dueTime) newErrors.dueTimeError = t("form.errors.dueTimeRequired");
 
         setErrors(newErrors);
         if (Object.keys(newErrors).length > 0) return;
@@ -103,8 +104,8 @@ export default function UpdateWritingAssignmentModal({ courseId, assignment, isO
 
     return (
         <Modal
-            title={t("title")}
-            subtitle={t("subtitle")}
+            title={t("updateModal.title")}
+            subtitle={t("updateModal.subtitle")}
             isOpen={isOpen}
             onClose={handleClose}
             size="2xl"
@@ -148,14 +149,14 @@ export default function UpdateWritingAssignmentModal({ courseId, assignment, isO
 
                 <div className="grid grid-cols-2 gap-3">
                     <DateInput
-                        label={t("dueDateLabel")}
+                        label={t("form.dueDateLabel")}
                         value={dueDate}
                         onChange={setDueDate}
                         error={errors.dueDateError}
                     />
 
                     <TimeInput
-                        label={t("dueTimeLabel")}
+                        label={t("form.dueTimeLabel")}
                         value={dueTime}
                         onChange={setDueTime}
                         error={errors.dueTimeError}
@@ -164,22 +165,22 @@ export default function UpdateWritingAssignmentModal({ courseId, assignment, isO
 
                 <div className="flex flex-col divide-y divide-border rounded-xl border border-border">
                     <SwitchInput
-                        label={t("allowAiLabel")}
-                        description={t("allowAiDescription")}
+                        label={t("form.allowAiLabel")}
+                        description={t("form.allowAiDescription")}
                         checked={allowAi}
                         onChange={setAllowAi}
                     />
                     <SwitchInput
-                        label={t("allowLateSubmissionLabel")}
-                        description={t("allowLateSubmissionDescription")}
+                        label={t("form.allowLateSubmissionLabel")}
+                        description={t("form.allowLateSubmissionDescription")}
                         checked={allowLateSubmission}
                         onChange={setAllowLateSubmission}
                     />
                 </div>
 
                 <TextInput
-                    label={t("descriptionLabel")}
-                    placeholder={t("descriptionPlaceholder")}
+                    label={t("form.descriptionLabel")}
+                    placeholder={t("form.descriptionPlaceholder")}
                     value={description}
                     onChange={setDescription}
                     type="textarea"
@@ -189,7 +190,7 @@ export default function UpdateWritingAssignmentModal({ courseId, assignment, isO
 
                 <div className="flex justify-end">
                     <Button
-                        label={t("submit")}
+                        label={tCommon("update")}
                         type="submit"
                         loading={isPending}
                         disabled={!isDirty}
