@@ -9,10 +9,19 @@ export default function AssignmentNote({ note }: AssignmentNoteProps) {
 
     const trimmedNote = note?.trim();
 
+    if (!trimmedNote) {
+        return (
+            <p className="text-sm">
+                <span className="font-medium text-fg">{t("noteLabel")}: </span>
+                <span className="text-muted">{t("noNote")}</span>
+            </p>
+        );
+    }
+
     return (
-        <p className="whitespace-pre-line wrap-break-word text-sm">
-            <span className="text-fg">{t("noteLabel")}: </span>
-            <span className="text-muted">{trimmedNote || t("noNote")}</span>
-        </p>
+        <div className="flex flex-col gap-1.5 text-sm">
+            <p className="font-medium text-fg">{t("noteLabel")}: </p>
+            <p className="whitespace-pre-line wrap-break-word text-muted">{trimmedNote}</p>
+        </div>
     );
 }

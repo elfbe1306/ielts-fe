@@ -1,5 +1,7 @@
 import { Placeholder, Selection as BlurSelection } from "@tiptap/extensions";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
+import { Extension } from "@tiptap/core";
+import { Plugin } from "@tiptap/pm/state";
 import StarterKit from "@tiptap/starter-kit";
 import { Switch } from "antd";
 import { useTranslations } from "next-intl";
@@ -22,6 +24,17 @@ const EDITOR_CLASS = [
     "[&_p.is-editor-empty:first-child::before]:float-left",
     "[&_p.is-editor-empty:first-child::before]:h-0",
 ].join(" ");
+
+const ReadOnlyContent = Extension.create({
+    name: "readOnlyContent",
+    addProseMirrorPlugins() {
+        return [
+            new Plugin({
+                filterTransaction: (tr) => !tr.docChanged,
+            }),
+        ];
+    },
+});
 
 function countWords(text: string): number {
     const trimmed = text.trim();
@@ -86,9 +99,9 @@ export default function WritingEditor({
             Placeholder.configure({ placeholder: t("placeholder") }),
             BlurSelection.configure({ className: "bg-highlight/40" }),
             CorrectionMark,
+            ...(readOnly ? [ReadOnlyContent] : []),
         ],
         content: initialContent ? JSON.parse(initialContent) : undefined,
-        editable: !readOnly,
         onCreate: ({ editor }) => {
             setWordCount(countWords(editor.getText()));
         },
@@ -101,7 +114,7 @@ export default function WritingEditor({
         enablePasteRules: false,
         editorProps: {
             attributes: {
-                class: EDITOR_CLASS,
+                class: readOnly ? `${EDITOR_CLASS} caret-transparent` : EDITOR_CLASS,
                 spellcheck: "false",
             },
         },
@@ -114,7 +127,7 @@ export default function WritingEditor({
     }, [editor, onEditorChange]);
 
     return (
-        <div className="flex min-h-160 flex-1 flex-col rounded-xl border border-border">
+        <div className="flex h-full min-h-0 flex-col rounded-xl border border-border">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-5 py-2">
                 {canCorrect && (
                     <div className="flex items-center gap-1.5">
@@ -178,7 +191,7 @@ export default function WritingEditor({
                 </BubbleMenu>
             )}
 
-            <EditorContent editor={editor} className="flex flex-1 flex-col" />
+            <EditorContent editor={editor} className="flex min-h-0 flex-1 flex-col overflow-y-auto" />
 
             <div className="flex items-center justify-end gap-3 border-t border-border px-5 py-2 text-sm">
                 <p className="whitespace-nowrap text-muted">{t("wordCount", { count: wordCount })}</p>

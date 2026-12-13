@@ -128,7 +128,7 @@ export default function PracticeWritingDraftView({ question, attempt } : Practic
     }
 
     return (
-        <Splitter className="rounded-2xl border border-border bg-bg" onResize={setSizes}>
+        <Splitter className="h-[calc(100dvh-10rem)] min-h-144 rounded-2xl border border-border bg-bg" onResize={setSizes}>
             <Splitter.Panel size={sizes[0]} min="20%" max="50%">
                 <div className="p-6">
                     <WritingQuestionPanel question={question} />
@@ -136,7 +136,7 @@ export default function PracticeWritingDraftView({ question, attempt } : Practic
             </Splitter.Panel>
 
             <Splitter.Panel size={sizes[1]} min="30%">
-                <div className="p-6">
+                <div className="h-full p-6">
                     <WritingEditor
                         isCorrectionPanelOpen={showCorrectionPanel}
                         onToggleCorrectionPanel={isMockTest ? undefined : handleToggleCorrectionPanel}
