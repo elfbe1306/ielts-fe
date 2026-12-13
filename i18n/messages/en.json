@@ -75,49 +75,49 @@
             "writing": "Writing",
             "speaking": "Speaking"
         },
-        "start": "Start practising"
-    },
-    "writing": {
-        "breadcrumbs": {
-            "practices": "Practice",
-            "writing": "Writing",
-            "essay": "Essay",
-            "attempt": "Attempt"
+        "start": "Start practising",
+        "writing": {
+            "breadcrumbs": {
+                "practices": "Practice",
+                "writing": "Writing",
+                "essay": "Essay",
+                "attempt": "Attempt"
+            },
+            "title": "Writing",
+            "subtitle": "Pick a prompt to write. AI grades it on 4 criteria as soon as you submit.",
+            "filterPanel": {
+                "title": "Question type",
+                "clear": "Clear"
+            },
+            "start": "Start",
+            "loadError": "Could not load the prompts.",
+            "emptyTitle": "No matching prompts",
+            "emptySubtitle": "Try removing some question types from the filter."
         },
-        "title": "Writing",
-        "subtitle": "Pick a prompt to write. AI grades it on 4 criteria as soon as you submit.",
-        "filterPanel": {
-            "title": "Dạng bài",
-            "clear": "Bỏ chọn"
+        "reading": {
+            "breadcrumbs": {
+                "practices": "Practice",
+                "reading": "Reading"
+            },
+            "title": "Reading",
+            "subtitle": "Read each passage and answer the questions. Auto-graded against the answer key."
         },
-        "start": "Start",
-        "loadError": "Could not load the prompts.",
-        "emptyTitle": "No matching prompts",
-        "emptySubtitle": "Try removing some question types from the filter."
-    },
-    "reading": {
-        "breadcrumbs": {
-            "practices": "Practice",
-            "reading": "Reading"
+        "listening": {
+            "breadcrumbs": {
+                "practices": "Practice",
+                "listening": "Listening"
+            },
+            "title": "Listening",
+            "subtitle": "Listen to the audio and answer questions part by part. Graded as soon as you submit."
         },
-        "title": "Reading",
-        "subtitle": "Read each passage and answer the questions. Auto-graded against the answer key."
-    },
-    "listening": {
-        "breadcrumbs": {
-            "practices": "Practice",
-            "listening": "Listening"
-        },
-        "title": "Listening",
-        "subtitle": "Listen to the audio and answer questions part by part. Graded as soon as you submit."
-    },
-    "speaking": {
-        "breadcrumbs": {
-            "practices": "Practice",
-            "speaking": "Speaking"
-        },
-        "title": "Speaking",
-        "subtitle": "Record your answers part by part and listen back to how you sound."
+        "speaking": {
+            "breadcrumbs": {
+                "practices": "Practice",
+                "speaking": "Speaking"
+            },
+            "title": "Speaking",
+            "subtitle": "Record your answers part by part and listen back to how you sound."
+        }
     },
     "course": {
         "status": {

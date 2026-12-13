@@ -15,7 +15,7 @@ const DEFAULT_PAGE_SIZE = 12;
 const ALL_QUESTION_TYPES: WritingQuestionType[] = TASK_TYPES.flatMap((task) => [...QUESTION_TYPES_BY_TASK[task]]);
 
 export default function WritingPracticesPage() {
-    const t = useTranslations("writing");
+    const t = useTranslations("practices.writing");
 
     const [selectedTypes, setSelectedTypes] = useState<WritingQuestionType[]>([]);
     const [page, setPage] = useState<number>(0);

@@ -3,7 +3,7 @@ import { ROUTES } from "@/lib/route";
 import { useTranslations } from "next-intl";
 
 export default function SpeakingPracticeLayout({ children } : { children: React.ReactNode }) {
-    const t = useTranslations("speaking.breadcrumbs");
+    const t = useTranslations("practices.speaking.breadcrumbs");
 
     return (
         <>

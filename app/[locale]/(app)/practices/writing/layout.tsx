@@ -7,7 +7,7 @@ import { useParams } from "next/navigation";
 
 export default function WritingPracticeLayout({ children } : { children: React.ReactNode }) {
     const { questionId, attemptId } = useParams<{ questionId?: string; attemptId?: string }>();
-    const t = useTranslations("writing.breadcrumbs");
+    const t = useTranslations("practices.writing.breadcrumbs");
 
     const breadcrumbItems: BreadcrumbItem[] = [
         {

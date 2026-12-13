@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 
 export default function SpeakingPracticesPage() {
-    const t = useTranslations("speaking");
+    const t = useTranslations("practices.speaking");
 
     return (
         <>

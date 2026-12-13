@@ -75,49 +75,49 @@
             "writing": "Writing",
             "speaking": "Speaking"
         },
-        "start": "Vào luyện"
-    },
-    "writing": {
-        "breadcrumbs": {
-            "practices": "Luyện tập",
-            "writing": "Writing",
-            "essay": "Bài viết",
-            "attempt": "Bài làm"
+        "start": "Vào luyện",
+        "writing": {
+            "breadcrumbs": {
+                "practices": "Luyện tập",
+                "writing": "Writing",
+                "essay": "Bài viết",
+                "attempt": "Bài làm"
+            },
+            "title": "Writing",
+            "subtitle": "Chọn một đề để viết. AI chấm theo 4 tiêu chí ngay khi bạn nộp.",
+            "filterPanel": {
+                "title": "Dạng bài",
+                "clear": "Bỏ chọn"
+            },
+            "start": "Làm bài",
+            "loadError": "Không tải được danh sách đề.",
+            "emptyTitle": "Không có đề phù hợp",
+            "emptySubtitle": "Thử bỏ bớt dạng bài trong bộ lọc."
         },
-        "title": "Writing",
-        "subtitle": "Chọn một đề để viết. AI chấm theo 4 tiêu chí ngay khi bạn nộp.",
-        "filterPanel": {
-            "title": "Dạng bài",
-            "clear": "Bỏ chọn"
+        "reading": {
+            "breadcrumbs": {
+                "practices": "Luyện tập",
+                "reading": "Reading"
+            },
+            "title": "Reading",
+            "subtitle": "Đọc từng Passage và trả lời câu hỏi. Chấm tự động theo đáp án."
         },
-        "start": "Làm bài",
-        "loadError": "Không tải được danh sách đề.",
-        "emptyTitle": "Không có đề phù hợp",
-        "emptySubtitle": "Thử bỏ bớt dạng bài trong bộ lọc."
-    },
-    "reading": {
-        "breadcrumbs": {
-            "practices": "Luyện tập",
-            "reading": "Reading"
+        "listening": {
+            "breadcrumbs": {
+                "practices": "Luyện tập",
+                "listening": "Listening"
+            },
+            "title": "Listening",
+            "subtitle": "Nghe audio và trả lời câu hỏi theo từng Part. Chấm tự động ngay khi nộp."
         },
-        "title": "Reading",
-        "subtitle": "Đọc từng Passage và trả lời câu hỏi. Chấm tự động theo đáp án."
-    },
-    "listening": {
-        "breadcrumbs": {
-            "practices": "Luyện tập",
-            "listening": "Listening"
-        },
-        "title": "Listening",
-        "subtitle": "Nghe audio và trả lời câu hỏi theo từng Part. Chấm tự động ngay khi nộp."
-    },
-    "speaking": {
-        "breadcrumbs": {
-            "practices": "Luyện tập",
-            "speaking": "Speaking"
-        },
-        "title": "Speaking",
-        "subtitle": "Ghi âm câu trả lời theo từng Part và nghe lại bài nói của mình."
+        "speaking": {
+            "breadcrumbs": {
+                "practices": "Luyện tập",
+                "speaking": "Speaking"
+            },
+            "title": "Speaking",
+            "subtitle": "Ghi âm câu trả lời theo từng Part và nghe lại bài nói của mình."
+        }
     },
     "course": {
         "status": {
