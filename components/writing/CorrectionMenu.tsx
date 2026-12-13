@@ -13,7 +13,8 @@ type CorrectionMenuProps = {
 };
 
 export default function CorrectionMenu({ editor } : CorrectionMenuProps) {
-    const t = useTranslations("writingWorkspace.correctionMenu");
+    const t = useTranslations("writing");
+    const tCommon = useTranslations("common.actions");
 
     const [type, setType] = useState<CorrectionType>("REPLACE");
     const [criterion, setCriterion] = useState<Criterion>("GRA");
@@ -67,18 +68,18 @@ export default function CorrectionMenu({ editor } : CorrectionMenuProps) {
                 block
                 value={type}
                 onChange={handleTypeChange}
-                options={TYPES.map((value) => ({ value, label: t(`types.${value}`) }))}
+                options={TYPES.map((value) => ({ value, label: t(`common.correctionType.${value}`) }))}
             />
 
             <p className="line-clamp-2 wrap-break-word text-sm text-muted">
-                {t("selected")}: <span className="text-fg">“{selection.text}”</span>
+                {t("correctionMenu.selected")}: <span className="text-fg">“{selection.text}”</span>
             </p>
 
             {type === "REPLACE" && (
                 <TextInput
                     size="sm"
-                    label={t("replaceWith")}
-                    placeholder={t("replacePlaceholder")}
+                    label={t("correctionMenu.replaceWith")}
+                    placeholder={t("correctionMenu.replacePlaceholder")}
                     value={text}
                     onChange={setText}
                 />
@@ -87,15 +88,15 @@ export default function CorrectionMenu({ editor } : CorrectionMenuProps) {
             {type === "INSERT" && (
                 <TextInput
                     size="sm"
-                    label={t("insertAfter")}
-                    placeholder={t("insertPlaceholder")}
+                    label={t("correctionMenu.insertAfter")}
+                    placeholder={t("correctionMenu.insertPlaceholder")}
                     value={text}
                     onChange={setText}
                 />
             )}
 
             <div className="flex flex-col gap-1">
-                <p className="text-sm font-medium text-fg">{t("criterion")}</p>
+                <p className="text-sm font-medium text-fg">{t("correctionMenu.criterion")}</p>
                 <div className="grid grid-cols-4 gap-1">
                     {CRITERIA.map((value) => {
                         const isActive = criterion === value;
@@ -121,15 +122,15 @@ export default function CorrectionMenu({ editor } : CorrectionMenuProps) {
                 size="sm"
                 type="textarea"
                 rows={3}
-                label={isComment ? t("comment") : t("description")}
-                placeholder={isComment ? t("commentPlaceholder") : t("descriptionPlaceholder")}
+                label={isComment ? t("correctionMenu.comment") : t("correctionMenu.description")}
+                placeholder={isComment ? t("correctionMenu.commentPlaceholder") : t("correctionMenu.descriptionPlaceholder")}
                 value={description}
                 onChange={setDescription}
             />
 
             <div className="flex justify-end">
                 <Button
-                    label={t("add")}
+                    label={tCommon("add")}
                     type="button"
                     size="sm"
                     disabled={!canSubmit}

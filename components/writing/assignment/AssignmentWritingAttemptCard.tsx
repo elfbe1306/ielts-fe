@@ -15,7 +15,7 @@ type AssignmentWritingAttemptCardProps = {
 };
 
 export default function AssignmentWritingAttemptCard({ courseId, assignment } : AssignmentWritingAttemptCardProps) {
-    const t = useTranslations("writingWorkspace.attemptCard");
+    const t = useTranslations("writing.assignment.attemptCard");
     const queryClient = useQueryClient();
     const message = useAppMessage();
     const router = useRouter();

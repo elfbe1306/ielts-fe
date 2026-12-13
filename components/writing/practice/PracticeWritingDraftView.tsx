@@ -27,7 +27,7 @@ type PracticeWritingDraftViewProps = {
 };
 
 export default function PracticeWritingDraftView({ question, attempt } : PracticeWritingDraftViewProps) {
-    const t = useTranslations("writingWorkspace.submitAttempt");
+    const t = useTranslations("writing.submitAttempt");
     const queryClient = useQueryClient();
     const message = useAppMessage();
 

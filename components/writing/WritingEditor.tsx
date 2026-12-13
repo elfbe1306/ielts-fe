@@ -61,7 +61,7 @@ export default function WritingEditor({
     onSubmit,
     isSubmitting = false,
 } : WritingEditorProps) {
-    const t = useTranslations("writingWorkspace.writingEditor");
+    const t = useTranslations("writing.editor");
 
     const [wordCount, setWordCount] = useState<number>(0);
 

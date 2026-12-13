@@ -1,5 +1,6 @@
 "use client";
 
+import AssignmentNote from "@/components/assignment/AssignmentNote";
 import AssignmentWritingAttemptCard from "@/components/writing/assignment/AssignmentWritingAttemptCard";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
 import { writingAssignmentQueries } from "@/lib/queries/writingAssignmentQueries";
@@ -34,6 +35,10 @@ export default function WritingAssignmentPage() {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
             <div className="min-w-0 flex-1 rounded-2xl border border-border bg-bg p-6">
                 <WritingQuestionPanel question={assignment.writingQuestion} />
+
+                <div className="mt-5 border-t border-border pt-4">
+                    <AssignmentNote note={assignment.description} />
+                </div>
             </div>
 
             <AssignmentWritingAttemptCard 

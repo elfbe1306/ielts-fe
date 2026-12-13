@@ -6,7 +6,8 @@
             "delete": "Delete",
             "cancel": "Cancel",
             "add": "Add",
-            "remove": "Remove"
+            "remove": "Remove",
+            "save": "Save"
         }
     },
     "nav": {
@@ -117,6 +118,166 @@
             },
             "title": "Speaking",
             "subtitle": "Record your answers part by part and listen back to how you sound."
+        }
+    },
+    "writing": {
+        "common": {
+            "attemptMode": {
+                "PRACTICE": "Practice",
+                "MOCK_TEST": "Mock test"
+            },
+            "attemptStatus": {
+                "DRAFT": "In progress",
+                "SUBMITTED": "Submitted",
+                "GRADING": "Grading",
+                "GRADED": "Graded"
+            },
+            "criteria": {
+                "taskResponse": "Task Response",
+                "coherenceCohesion": "Coherence & Cohesion",
+                "lexicalResource": "Lexical Resource",
+                "grammaticalRange": "Grammatical Range"
+            },
+            "correctionType": {
+                "REPLACE": "Replace",
+                "DELETE": "Delete",
+                "INSERT": "Insert",
+                "COMMENT": "Comment"
+            }
+        },
+        "questionPanel": {
+            "titleLabel": "Question"
+        },
+        "editor": {
+            "wordCount": "{count} words",
+            "correctionPanel": "Correction panel",
+            "correctionMode": "Correction mode",
+            "on": "On",
+            "off": "Off",
+            "placeholder": "Start writing your essay here...",
+            "saveStatus": {
+                "saving": "Saving…",
+                "saved": "Saved",
+                "error": "Couldn't save"
+            },
+            "fix": "Fix with AI",
+            "submit": "Submit"
+        },
+        "aiCorrection": {
+            "pendingCorrections": "There are {count} corrections left. Apply or delete them all before using AI fix again",
+            "applied": "Added {count} corrections",
+            "skipped": "{count} corrections could not be located in the essay and were skipped",
+            "noCorrections": "No mistakes found",
+            "emptyEssay": "Write your essay before using AI fix"
+        },
+        "submitAttempt": {
+            "emptyEssay": "Write your essay before submitting",
+            "pendingCorrections": "There are {count} corrections left. Apply or delete them all before submitting"
+        },
+        "correctionPanel": {
+            "title": "Corrections",
+            "all": "All",
+            "empty": "No corrections yet",
+            "apply": "Apply",
+            "applyAll": "Apply all",
+            "deleteAll": "Delete all",
+            "deletePopconfirm": {
+                "title": "Delete this correction?",
+                "subtitle": "The text stays the same, only the correction is removed."
+            },
+            "applyAllPopconfirm": {
+                "title": "Apply all?",
+                "subtitle": "Fix {count} visible corrections in the essay."
+            },
+            "deleteAllPopconfirm": {
+                "title": "Delete all?",
+                "subtitle": "Remove {count} visible corrections. The text stays the same."
+            }
+        },
+        "correctionMenu": {
+            "selected": "Selected",
+            "replaceWith": "Replace with",
+            "replacePlaceholder": "Corrected text",
+            "insertAfter": "Insert after selection",
+            "insertPlaceholder": "Text to add",
+            "criterion": "Criterion",
+            "description": "Explanation",
+            "descriptionPlaceholder": "Optional",
+            "comment": "Comment",
+            "commentPlaceholder": "Write a comment for this part"
+        },
+        "result": {
+            "overallScore": "Overall Band",
+            "overallFeedback": "Overall Feedback"
+        },
+        "practice": {
+            "attemptPanel": {
+                "titleLabel": "Your attempts",
+                "start": "Start writing",
+                "continueAttempt": "Continue writing",
+                "emptyTitle": "No attempts yet",
+                "emptySubtitle": "Click \"Start writing\" to begin your first attempt",
+                "updated": "Updated {date}",
+                "submitted": "Submitted {date}"
+            },
+            "createAttemptModal": {
+                "title": "Choose a mode",
+                "subtitle": "How would you like to write this time?",
+                "practice": {
+                    "title": "Practice",
+                    "description": "Write at your own pace with AI pointing out mistakes as you go.",
+                    "features": {
+                        "ai": "AI corrections",
+                        "correctionPanel": "Correction panel",
+                        "noTimeLimit": "No time limit"
+                    }
+                },
+                "mockTest": {
+                    "title": "Mock test",
+                    "description": "Real exam conditions, graded after you submit.",
+                    "features": {
+                        "noAi": "No AI corrections",
+                        "grading": "Graded on 4 criteria",
+                        "timer": "Timed like the real exam"
+                    }
+                }
+            },
+            "gradingProgress": {
+                "steps": {
+                    "submit": { "title": "Submit", "description": "Save your final essay" },
+                    "grade": { "title": "AI grading", "description": "Score 4 criteria and find mistakes" },
+                    "save": { "title": "Save results", "description": "Mark mistakes in your essay" },
+                    "complete": { "title": "Done", "description": "Ready to view your results" }
+                },
+                "running": {
+                    "title": "Grading your essay",
+                    "subtitle": "AI is reading your essay and scoring it on the 4 IELTS criteria. Hang on a moment."
+                },
+                "complete": {
+                    "title": "Your essay has been graded",
+                    "subtitle": "See your score for each criterion and the mistakes marked in your essay."
+                },
+                "failed": {
+                    "title": "Grading didn't finish",
+                    "subtitle": "Something went wrong while calling the AI. Your essay is unchanged.",
+                    "retry": "Try again"
+                },
+                "hint": "This usually takes 30–60 seconds. If you close this page, open the attempt again to continue."
+            }
+        },
+        "assignment": {
+            "attemptCard": {
+                "title": "My attempt",
+                "dueLabel": "Due",
+                "start": "Start writing",
+                "continue": "Continue"
+            }
+        }
+    },
+    "assignment": {
+        "note": {
+            "noteLabel": "Note",
+            "noNote": "None"
         }
     },
     "course": {
@@ -421,181 +582,6 @@
                 "subtitle": "Edit the writing prompt details.",
                 "updateSuccess": "Prompt updated"
             }
-        }
-    },
-    "writingWorkspace": {
-        "writingQuestionPanel": {
-            "titleLabel": "Question"
-        },
-        "writingAttemptPanel": {
-            "titleLabel": "Your attempts",
-            "start": "Start writing",
-            "continueAttempt": "Continue writing",
-            "emptyTitle": "No attempts yet",
-            "emptySubtitle": "Click \"Start writing\" to begin your first attempt",
-            "mode": {
-                "PRACTICE": "Practice",
-                "MOCK_TEST": "Mock test"
-            },
-            "status": {
-                "DRAFT": "In progress",
-                "SUBMITTED": "Submitted",
-                "GRADING": "Grading",
-                "GRADED": "Graded"
-            },
-            "updated": "Updated {date}",
-            "submitted": "Submitted {date}",
-            "grade": {
-                "taskResponse": "Task Response",
-                "coherenceCohesion": "Coherence & Cohesion",
-                "lexicalResource": "Lexical Resource",
-                "grammaticalRange": "Grammatical Range"
-            },
-            "continue": "Continue",
-            "createAttemptModal": {
-                "title": "Choose a mode",
-                "subtitle": "How would you like to write this time?",
-                "practice": {
-                    "title": "Practice",
-                    "description": "Write at your own pace with AI pointing out mistakes as you go.",
-                    "features": {
-                        "ai": "AI corrections",
-                        "correctionPanel": "Correction panel",
-                        "noTimeLimit": "No time limit"
-                    }
-                },
-                "mockTest": {
-                    "title": "Mock test",
-                    "description": "Real exam conditions, graded after you submit.",
-                    "features": {
-                        "noAi": "No AI corrections",
-                        "grading": "Graded on 4 criteria",
-                        "timer": "Timed like the real exam"
-                    }
-                }
-            }
-        },
-        "assignmentNote": {
-            "noteLabel": "Note",
-            "noNote": "None"
-        },
-        "writingEditor": {
-            "wordCount": "{count} words",
-            "correctionPanel": "Correction panel",
-            "correctionMode": "Correction mode",
-            "on": "On",
-            "off": "Off",
-            "placeholder": "Start writing your essay here...",
-            "saveStatus": {
-                "saving": "Saving…",
-                "saved": "Saved",
-                "error": "Couldn't save"
-            },
-            "fix": "Fix with AI", 
-            "submit": "Submit"
-        },
-        "aiCorrection": {
-            "pendingCorrections": "There are {count} corrections left. Apply or delete them all before using AI fix again",
-            "applied": "Added {count} corrections",
-            "skipped": "{count} corrections could not be located in the essay and were skipped",
-            "noCorrections": "No mistakes found",
-            "emptyEssay": "Write your essay before using AI fix"
-        },
-        "submitAttempt": {
-            "emptyEssay": "Write your essay before submitting",
-            "pendingCorrections": "There are {count} corrections left. Apply or delete them all before submitting"
-        },
-        "gradingProgress": {
-            "mode": {
-                "PRACTICE": "Practice",
-                "MOCK_TEST": "Mock test"
-            },
-            "steps": {
-                "submit": { "title": "Submit", "description": "Save your final essay" },
-                "grade": { "title": "AI grading", "description": "Score 4 criteria and find mistakes" },
-                "save": { "title": "Save results", "description": "Mark mistakes in your essay" },
-                "complete": { "title": "Done", "description": "Ready to view your results" }
-            },        
-            "running": {
-                "title": "Grading your essay",
-                "subtitle": "AI is reading your essay and scoring it on the 4 IELTS criteria. Hang on a moment."            
-            },
-            "complete": {
-                "title": "Your essay has been graded",
-                "subtitle": "See your score for each criterion and the mistakes marked in your essay."
-            },
-            "failed": {
-                "title": "Grading didn't finish",
-                "subtitle": "Something went wrong while calling the AI. Your essay is unchanged.",
-                "retry": "Try again"
-            },
-            "hint": "This usually takes 30–60 seconds. If you close this page, open the attempt again to continue."                
-        },
-        "attemptResult": {
-            "criteria": {
-                "taskResponse": "Task Response",
-                "coherenceCohesion": "Coherence & Cohesion",
-                "lexicalResource": "Lexical Resource",
-                "grammaticalRange": "Grammatical Range"
-            },
-            "overallScore": "Overall Band",
-            "overallFeedback": "Overall Feedback"
-        },
-        "correctionPanel": {
-            "title": "Corrections",
-            "all": "All",
-            "empty": "No corrections yet",
-            "types": {
-                "REPLACE": "Replace",
-                "DELETE": "Delete",
-                "INSERT": "Insert",
-                "COMMENT": "Comment"
-            },
-            "deletePopconfirm": {
-                "title": "Delete this correction?",
-                "subtitle": "The text stays the same, only the correction is removed.",
-                "okText": "Delete",
-                "cancelText": "Cancel"
-            },
-            "apply": "Apply",
-            "applyAll": "Apply all",
-            "deleteAll": "Delete all",
-            "applyAllPopconfirm": {
-                "title": "Apply all?",
-                "subtitle": "Fix {count} visible corrections in the essay.",
-                "okText": "Apply"
-            },
-            "deleteAllPopconfirm": {
-                "title": "Delete all?",
-                "subtitle": "Remove {count} visible corrections. The text stays the same."
-            }
-        },
-        "correctionMenu": {
-            "types": {
-                "REPLACE": "Replace",
-                "DELETE": "Delete",
-                "INSERT": "Insert",
-                "COMMENT": "Comment"
-            },
-            "selected": "Selected",
-            "replaceWith": "Replace with",
-            "replacePlaceholder": "Corrected text",
-            "insertAfter": "Insert after selection",
-            "insertPlaceholder": "Text to add", 
-            "criterion": "Criterion",       
-            "description": "Explanation",
-            "descriptionPlaceholder": "Optional",
-            "comment": "Comment",
-            "commentPlaceholder": "Write a comment for this part",        
-            "add": "Add",
-            "save": "Save", 
-            "cancel": "Cancel"             
-        },
-        "attemptCard": {
-            "title": "My attempt",
-            "dueLabel": "Due",
-            "start": "Start writing",
-            "continue": "Continue"
         }
     }
 }

@@ -5,7 +5,7 @@ type AssignmentNoteProps = {
 };
 
 export default function AssignmentNote({ note }: AssignmentNoteProps) {
-    const t = useTranslations("writingWorkspace.assignmentNote");
+    const t = useTranslations("assignment.note");
 
     const trimmedNote = note?.trim();
 

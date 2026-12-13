@@ -24,7 +24,8 @@ type CorrectionPanelProps = {
 };
 
 export default function CorrectionPanel ({ editor, canEdit = false, readOnly = false } : CorrectionPanelProps) {
-    const t = useTranslations("writingWorkspace.correctionPanel");
+    const t = useTranslations("writing");
+    const tCommon = useTranslations("common.actions");
 
     const [filter, setFilter] = useState<CriterionFilter>("ALL");
     const [editingId, setEditingId] = useState<string | null>(null);
@@ -126,7 +127,7 @@ export default function CorrectionPanel ({ editor, canEdit = false, readOnly = f
 
     return (
         <div className="flex min-h-0 flex-1 flex-col gap-3">
-            <p className="font-semibold text-fg">{t("title")}</p>
+            <p className="font-semibold text-fg">{t("correctionPanel.title")}</p>
 
             <div className="flex flex-wrap gap-1.5">
                 {FILTERS.map((item) => {
@@ -143,7 +144,7 @@ export default function CorrectionPanel ({ editor, canEdit = false, readOnly = f
                             }`}
                         >
                             <span className={`size-2 rounded-full ${style.dot}`} />
-                            {item === "ALL" ? t("all") : item}
+                            {item === "ALL" ? t("correctionPanel.all") : item}
                             <span className="text-sm tabular-nums">{countOf(item)}</span>
                         </button>
                     );
@@ -152,7 +153,7 @@ export default function CorrectionPanel ({ editor, canEdit = false, readOnly = f
 
             <div className="min-h-0 flex-1 overflow-y-auto pr-1">
                 {visible.length === 0 ? (
-                    <p className="py-6 text-center text-sm text-muted">{t("empty")}</p>
+                    <p className="py-6 text-center text-sm text-muted">{t("correctionPanel.empty")}</p>
                 ) : (
                     <div className="flex flex-col gap-2">
                         {visible.map((item) => {
@@ -180,7 +181,7 @@ export default function CorrectionPanel ({ editor, canEdit = false, readOnly = f
                                             <span className={`shrink-0 rounded-md px-2 py-0.5 text-sm font-semibold ${style.active}`}>
                                                 {item.attrs.criterion}
                                             </span>
-                                            <span className="truncate text-sm text-muted">{t(`types.${item.attrs.type}`)}</span>
+                                            <span className="truncate text-sm text-muted">{t(`common.correctionType.${item.attrs.type}`)}</span>
                                         </div>
 
                                         {!isEditing && !readOnly && (
@@ -196,11 +197,11 @@ export default function CorrectionPanel ({ editor, canEdit = false, readOnly = f
                                                 )}
 
                                                 <Popconfirm
-                                                    title={t("deletePopconfirm.title")}
-                                                    description={t("deletePopconfirm.subtitle")}
+                                                    title={t("correctionPanel.deletePopconfirm.title")}
+                                                    description={t("correctionPanel.deletePopconfirm.subtitle")}
                                                     placement="bottomRight"
-                                                    okText={t("deletePopconfirm.okText")}
-                                                    cancelText={t("deletePopconfirm.cancelText")}
+                                                    okText={tCommon("delete")}
+                                                    cancelText={tCommon("cancel")}
                                                     okButtonProps={{ style: { cursor: "pointer" } }}
                                                     cancelButtonProps={{ style: { cursor: "pointer" } }}
                                                     onConfirm={() => handleRemove(item.attrs.id)}
@@ -235,7 +236,7 @@ export default function CorrectionPanel ({ editor, canEdit = false, readOnly = f
                                             {!readOnly && (
                                                 <div className="mt-1 flex justify-end">
                                                     <Button
-                                                        label={t("apply")}
+                                                        label={t("correctionPanel.apply")}
                                                         type="button"
                                                         variant="tertiary"
                                                         size="sm"
@@ -255,32 +256,32 @@ export default function CorrectionPanel ({ editor, canEdit = false, readOnly = f
             {!readOnly && visible.length > 0 && (
                 <div className="flex items-center justify-end gap-1.5 border-t border-border pt-3">
                     <Popconfirm
-                        title={t("applyAllPopconfirm.title")}
-                        description={t("applyAllPopconfirm.subtitle", { count: visible.length })}
+                        title={t("correctionPanel.applyAllPopconfirm.title")}
+                        description={t("correctionPanel.applyAllPopconfirm.subtitle", { count: visible.length })}
                         placement="topRight"
-                        okText={t("applyAllPopconfirm.okText")}
-                        cancelText={t("deletePopconfirm.cancelText")}
+                        okText={t("correctionPanel.apply")}
+                        cancelText={tCommon("cancel")}
                         okButtonProps={{ style: { cursor: "pointer" } }}
                         cancelButtonProps={{ style: { cursor: "pointer" } }}
                         onConfirm={handleApplyAll}
                     >
                         <span>
-                            <Button label={t("applyAll")} type="button" variant="tertiary" size="sm" />
+                            <Button label={t("correctionPanel.applyAll")} type="button" variant="tertiary" size="sm" />
                         </span>
                     </Popconfirm>
 
                     <Popconfirm
-                        title={t("deleteAllPopconfirm.title")}
-                        description={t("deleteAllPopconfirm.subtitle", { count: visible.length })}
+                        title={t("correctionPanel.deleteAllPopconfirm.title")}
+                        description={t("correctionPanel.deleteAllPopconfirm.subtitle", { count: visible.length })}
                         placement="topRight"
-                        okText={t("deletePopconfirm.okText")}
-                        cancelText={t("deletePopconfirm.cancelText")}
+                        okText={tCommon("delete")}
+                        cancelText={tCommon("cancel")}
                         okButtonProps={{ style: { cursor: "pointer" } }}
                         cancelButtonProps={{ style: { cursor: "pointer" } }}
                         onConfirm={handleRemoveAll}
                     >
                         <span>
-                            <Button label={t("deleteAll")} type="button" variant="tertiary" size="sm" />
+                            <Button label={t("correctionPanel.deleteAll")} type="button" variant="tertiary" size="sm" />
                         </span>
                     </Popconfirm>
                 </div>

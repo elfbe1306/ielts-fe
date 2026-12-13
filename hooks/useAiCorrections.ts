@@ -14,7 +14,7 @@ type UseAiCorrectionsOptions = {
 };
 
 export function useAiCorrections({ editor, writingQuestionId, onApplied }: UseAiCorrectionsOptions) {
-    const t = useTranslations("writingWorkspace.aiCorrection");
+    const t = useTranslations("writing.aiCorrection");
     const message = useAppMessage();
 
     const { mutate, isPending } = useMutation({

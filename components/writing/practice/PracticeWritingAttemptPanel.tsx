@@ -16,7 +16,7 @@ type PracticeWritingAttemptPanelProps = {
 }
 
 export default function PracticeWritingAttemptPanel({ questionId, attempts } : PracticeWritingAttemptPanelProps) {
-    const t = useTranslations("writingWorkspace.writingAttemptPanel");
+    const t = useTranslations("writing");
     const router = useRouter();
 
     const [isCreateAttemptOpen, setIsCreateAttemptOpen] = useState<boolean>(false);
@@ -34,10 +34,10 @@ export default function PracticeWritingAttemptPanel({ questionId, attempts } : P
     return (
         <div className="min-w-0 flex-1 rounded-2xl border border-border bg-bg">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-5">
-                <p className="font-bold text-fg">{t("titleLabel")}</p>
+                <p className="font-bold text-fg">{t("practice.attemptPanel.titleLabel")}</p>
 
                 <Button
-                    label={draft ? t("continueAttempt") : t("start")}
+                    label={draft ? t("practice.attemptPanel.continueAttempt") : t("practice.attemptPanel.start")}
                     type="button"
                     icon={<FileEditIcon className="text-white" width={16} height={16} />}
                     onClick={handleStartClick}
@@ -46,8 +46,8 @@ export default function PracticeWritingAttemptPanel({ questionId, attempts } : P
 
             {attempts.length === 0 && (
                 <div className="flex flex-col items-center gap-1 px-6 py-12 text-center">
-                    <p className="font-semibold text-fg">{t("emptyTitle")}</p>
-                    <p className="text-sm text-muted">{t("emptySubtitle")}</p>
+                    <p className="font-semibold text-fg">{t("practice.attemptPanel.emptyTitle")}</p>
+                    <p className="text-sm text-muted">{t("practice.attemptPanel.emptySubtitle")}</p>
                 </div>
             )}
 
@@ -72,15 +72,15 @@ export default function PracticeWritingAttemptPanel({ questionId, attempts } : P
                                     className="justify-self-start"
                                     style={{ marginInlineEnd: 0, fontSize: 13 }}
                                 >
-                                    {t(`mode.${attempt.mode ?? "PRACTICE"}`)}
+                                    {t(`common.attemptMode.${attempt.mode ?? "PRACTICE"}`)}
                                 </Tag>
 
                                 <div className="flex min-w-0 flex-col">
-                                    <p className="text-fg">{t(`status.${attempt.status}`)}</p>
+                                    <p className="text-fg">{t(`common.attemptStatus.${attempt.status}`)}</p>
                                     <p className="text-sm text-muted">
                                         {isDraft
-                                            ? t("updated", { date: formatInstant(attempt.updatedAt) })
-                                            : t("submitted", { date: formatInstant(attempt.submittedAt ?? attempt.updatedAt) })}
+                                            ? t("practice.attemptPanel.updated", { date: formatInstant(attempt.updatedAt) })
+                                            : t("practice.attemptPanel.submitted", { date: formatInstant(attempt.submittedAt ?? attempt.updatedAt) })}
                                     </p>
                                 </div>
 
@@ -91,19 +91,19 @@ export default function PracticeWritingAttemptPanel({ questionId, attempts } : P
                                             title={
                                                 <div className="flex min-w-52 flex-col gap-1 py-0.5">
                                                     <div className="flex justify-between gap-4">
-                                                        <span>{t("grade.taskResponse")}</span>
+                                                        <span>{t("common.criteria.taskResponse")}</span>
                                                         <span className="font-semibold tabular-nums">{grade.taskResponse.score.toFixed(1)}</span>
                                                     </div>
                                                     <div className="flex justify-between gap-4">
-                                                        <span>{t("grade.coherenceCohesion")}</span>
+                                                        <span>{t("common.criteria.coherenceCohesion")}</span>
                                                         <span className="font-semibold tabular-nums">{grade.coherenceCohesion.score.toFixed(1)}</span>
                                                     </div>
                                                     <div className="flex justify-between gap-4">
-                                                        <span>{t("grade.lexicalResource")}</span>
+                                                        <span>{t("common.criteria.lexicalResource")}</span>
                                                         <span className="font-semibold tabular-nums">{grade.lexicalResource.score.toFixed(1)}</span>
                                                     </div>
                                                     <div className="flex justify-between gap-4">
-                                                        <span>{t("grade.grammaticalRange")}</span>
+                                                        <span>{t("common.criteria.grammaticalRange")}</span>
                                                         <span className="font-semibold tabular-nums">{grade.grammaticalRange.score.toFixed(1)}</span>
                                                     </div>
                                                 </div>

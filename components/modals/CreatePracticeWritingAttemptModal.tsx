@@ -38,7 +38,7 @@ function ModeFeature({ included, label } : ModeFeatureProps) {
 }
 
 export default function CreatePracticeWritingAttemptModal({ questionId, isOpen, onClose } : CreatePracticeWritingAttemptModalProps) {
-    const t = useTranslations("writingWorkspace.writingAttemptPanel.createAttemptModal");
+    const t = useTranslations("writing.practice.createAttemptModal");
     const queryClient = useQueryClient();
     const router = useRouter();
     const message = useAppMessage();

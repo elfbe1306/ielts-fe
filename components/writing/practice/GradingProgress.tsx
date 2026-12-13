@@ -34,7 +34,7 @@ function getStepState(index: number, currentStep: number, isFailed: boolean): St
 }
 
 export default function GradingProgress({ mode, currentStep, isFailed = false, onRetry } : GradingProgressProps) {
-    const t = useTranslations("writingWorkspace.gradingProgress");
+    const t = useTranslations("writing");
 
     const isComplete = currentStep === LAST_STEP && !isFailed;
 
@@ -52,8 +52,8 @@ export default function GradingProgress({ mode, currentStep, isFailed = false, o
             loading: stepState === "current",
             content: (
                 <div className="flex flex-col gap-1">
-                    <p className="">{t(`steps.${key}.title`)}</p>
-                    <p className="text-sm text-muted">{t(`steps.${key}.description`)}</p>
+                    <p className="">{t(`practice.gradingProgress.steps.${key}.title`)}</p>
+                    <p className="text-sm text-muted">{t(`practice.gradingProgress.steps.${key}.description`)}</p>
                 </div>
             )
         };
@@ -66,10 +66,10 @@ export default function GradingProgress({ mode, currentStep, isFailed = false, o
                     color={mode === "MOCK_TEST" ? "gold" : "blue"}
                     style={{ marginInlineEnd: 0, fontSize: 13 }}
                 >
-                    {t(`mode.${mode ?? "PRACTICE"}`)}
+                    {t(`common.attemptMode.${mode ?? "PRACTICE"}`)}
                 </Tag>
-                <p className="text-2xl font-bold text-fg">{t(`${state}.title`)}</p>
-                <p className="max-w-lg text-muted">{t(`${state}.subtitle`)}</p>
+                <p className="text-2xl font-bold text-fg">{t(`practice.gradingProgress.${state}.title`)}</p>
+                <p className="max-w-lg text-muted">{t(`practice.gradingProgress.${state}.subtitle`)}</p>
             </div>
 
             <Timeline orientation="horizontal" items={items} />
@@ -77,7 +77,7 @@ export default function GradingProgress({ mode, currentStep, isFailed = false, o
             {isFailed && onRetry && (
                 <div className="flex justify-center">
                     <Button
-                        label={t("failed.retry")}
+                        label={t("practice.gradingProgress.failed.retry")}
                         type="button"
                         onClick={onRetry}
                     />
@@ -85,7 +85,7 @@ export default function GradingProgress({ mode, currentStep, isFailed = false, o
             )}
 
             <p className="rounded-xl bg-surface px-5 py-3.5 text-center text-sm text-muted">
-                {t("hint")}
+                {t("practice.gradingProgress.hint")}
             </p>
         </div>
     );

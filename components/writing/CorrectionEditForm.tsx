@@ -13,7 +13,8 @@ type CorrectionEditFormProps = {
 };
 
 export default function CorrectionEditForm({ attrs, original, onSave, onCancel }: CorrectionEditFormProps) {
-    const t = useTranslations("writingWorkspace.correctionMenu");
+    const t = useTranslations("writing.correctionMenu");
+    const tCommon = useTranslations("common.actions");
 
     const [criterion, setCriterion] = useState<Criterion>(attrs.criterion);
     const [text, setText] = useState<string>(attrs.text);
@@ -94,8 +95,8 @@ export default function CorrectionEditForm({ attrs, original, onSave, onCancel }
             />
 
             <div className="flex justify-end gap-2">
-                <Button label={t("cancel")} type="button" variant="secondary" size="sm" onClick={onCancel} />
-                <Button label={t("save")} type="button" size="sm" disabled={!canSave} onClick={handleSave} />
+                <Button label={tCommon("cancel")} type="button" variant="secondary" size="sm" onClick={onCancel} />
+                <Button label={tCommon("save")} type="button" size="sm" disabled={!canSave} onClick={handleSave} />
             </div>
         </div>
     );

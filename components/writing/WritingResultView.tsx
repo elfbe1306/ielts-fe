@@ -67,7 +67,7 @@ function OverallCard({ scoreLabel, feedbackLabel, score, feedback } : OverallCar
 }
 
 export default function WritingResultView({ question, attempt } : WritingResultViewProps) {
-    const t = useTranslations("writingWorkspace.attemptResult");
+    const t = useTranslations("writing");
 
     const [showCorrectionPanel, setShowCorrectionPanel] = useState<boolean>(false);
     const [sizes, setSizes] = useState<PanelSize[]>(SIZES_TWO_PANELS);
@@ -101,33 +101,33 @@ export default function WritingResultView({ question, attempt } : WritingResultV
             {grade && (
                 <div className="flex flex-col gap-3">
                     <OverallCard
-                        scoreLabel={t("overallScore")}
-                        feedbackLabel={t("overallFeedback")}
+                        scoreLabel={t("result.overallScore")}
+                        feedbackLabel={t("result.overallFeedback")}
                         score={grade.overall}
                         feedback={grade.generalFeedback}
                     />
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                         <CriterionCard
-                            label={t("criteria.taskResponse")}
+                            label={t("common.criteria.taskResponse")}
                             grade={grade.taskResponse}
                             borderClass="border-t-tr"
                             textClass="text-tr"
                         />
                         <CriterionCard
-                            label={t("criteria.coherenceCohesion")}
+                            label={t("common.criteria.coherenceCohesion")}
                             grade={grade.coherenceCohesion}
                             borderClass="border-t-cc"
                             textClass="text-cc"
                         />
                         <CriterionCard
-                            label={t("criteria.lexicalResource")}
+                            label={t("common.criteria.lexicalResource")}
                             grade={grade.lexicalResource}
                             borderClass="border-t-lr"
                             textClass="text-lr"
                         />
                         <CriterionCard
-                            label={t("criteria.grammaticalRange")}
+                            label={t("common.criteria.grammaticalRange")}
                             grade={grade.grammaticalRange}
                             borderClass="border-t-gra"
                             textClass="text-gra"

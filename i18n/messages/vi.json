@@ -6,7 +6,8 @@
             "delete": "Xoá",
             "cancel": "Huỷ",
             "add": "Thêm",
-            "remove": "Xoá"
+            "remove": "Xoá",
+            "save": "Lưu"
         }
     },
     "nav": {
@@ -117,6 +118,166 @@
             },
             "title": "Speaking",
             "subtitle": "Ghi âm câu trả lời theo từng Part và nghe lại bài nói của mình."
+        }
+    },
+    "writing": {
+        "common": {
+            "attemptMode": {
+                "PRACTICE": "Luyện tập",
+                "MOCK_TEST": "Thi thử"
+            },
+            "attemptStatus": {
+                "DRAFT": "Đang làm",
+                "SUBMITTED": "Đã nộp",
+                "GRADING": "Đang chấm",
+                "GRADED": "Đã chấm"
+            },
+            "criteria": {
+                "taskResponse": "Hoàn thành yêu cầu đề",
+                "coherenceCohesion": "Mạch lạc và liên kết",
+                "lexicalResource": "Từ vựng",
+                "grammaticalRange": "Ngữ pháp"
+            },
+            "correctionType": {
+                "REPLACE": "Thay thế",
+                "DELETE": "Xoá",
+                "INSERT": "Chèn",
+                "COMMENT": "Nhận xét"
+            }
+        },
+        "questionPanel": {
+            "titleLabel": "Đề bài"
+        },
+        "editor": {
+            "wordCount": "{count} từ",
+            "correctionPanel": "Bảng sửa lỗi",
+            "correctionMode": "Chế độ sửa bài",
+            "on": "Bật",
+            "off": "Tắt",
+            "placeholder": "Bắt đầu viết bài của bạn tại đây...",
+            "saveStatus": {
+                "saving": "Đang lưu…",
+                "saved": "Đã lưu",
+                "error": "Lưu thất bại"
+            },
+            "fix": "Sửa bằng AI",
+            "submit": "Nộp bài"
+        },
+        "aiCorrection": {
+            "pendingCorrections": "Còn {count} lỗi chưa xử lý. Hãy áp dụng hoặc xoá hết trước khi sửa tiếp bằng AI",
+            "applied": "Đã thêm {count} lỗi",
+            "skipped": "{count} lỗi không tìm thấy vị trí trong bài nên đã bỏ qua",
+            "noCorrections": "Không tìm thấy lỗi nào",
+            "emptyEssay": "Hãy viết bài trước khi sửa bằng AI"
+        },
+        "submitAttempt": {
+            "emptyEssay": "Hãy viết bài trước khi nộp",
+            "pendingCorrections": "Còn {count} lỗi chưa xử lý. Hãy áp dụng hoặc xoá hết trước khi nộp bài"
+        },
+        "correctionPanel": {
+            "title": "Bảng sửa lỗi",
+            "all": "Tất cả",
+            "empty": "Chưa có lỗi nào",
+            "apply": "Áp dụng",
+            "applyAll": "Áp dụng tất cả",
+            "deleteAll": "Xoá tất cả",
+            "deletePopconfirm": {
+                "title": "Xoá lỗi này?",
+                "subtitle": "Đoạn chữ vẫn giữ nguyên, chỉ bỏ đánh dấu lỗi."
+            },
+            "applyAllPopconfirm": {
+                "title": "Áp dụng tất cả?",
+                "subtitle": "Sửa {count} lỗi đang hiển thị vào bài viết."
+            },
+            "deleteAllPopconfirm": {
+                "title": "Xoá tất cả?",
+                "subtitle": "Bỏ đánh dấu {count} lỗi đang hiển thị. Chữ trong bài vẫn giữ nguyên."
+            }
+        },
+        "correctionMenu": {
+            "selected": "Đoạn chọn",
+            "replaceWith": "Thay bằng",
+            "replacePlaceholder": "Chữ sửa lại",
+            "insertAfter": "Chèn sau đoạn chọn",
+            "insertPlaceholder": "Chữ cần thêm",
+            "criterion": "Tiêu chí",
+            "description": "Giải thích",
+            "descriptionPlaceholder": "Không bắt buộc",
+            "comment": "Nhận xét",
+            "commentPlaceholder": "Viết nhận xét cho đoạn này"
+        },
+        "result": {
+            "overallScore": "Overall",
+            "overallFeedback": "Nhận xét chung"
+        },
+        "practice": {
+            "attemptPanel": {
+                "titleLabel": "Các lần làm bài",
+                "start": "Làm bài",
+                "continueAttempt": "Tiếp tục làm bài",
+                "emptyTitle": "Chưa có lần làm nào",
+                "emptySubtitle": "Bấm \"Làm bài\" để bắt đầu lần đầu tiên",
+                "updated": "Cập nhật {date}",
+                "submitted": "Nộp {date}"
+            },
+            "createAttemptModal": {
+                "title": "Chọn chế độ làm bài",
+                "subtitle": "Bạn muốn làm bài theo chế độ nào?",
+                "practice": {
+                    "title": "Luyện tập",
+                    "description": "Viết thoải mái, được AI chỉ lỗi trong lúc viết.",
+                    "features": {
+                        "ai": "Sửa bằng AI",
+                        "correctionPanel": "Bảng sửa lỗi",
+                        "noTimeLimit": "Không giới hạn thời gian"
+                    }
+                },
+                "mockTest": {
+                    "title": "Thi thử",
+                    "description": "Giống phòng thi thật, chấm điểm sau khi nộp.",
+                    "features": {
+                        "noAi": "Không có sửa bằng AI",
+                        "grading": "Chấm điểm 4 tiêu chí",
+                        "timer": "Đếm giờ như thi thật"
+                    }
+                }
+            },
+            "gradingProgress": {
+                "steps": {
+                    "submit": { "title": "Nộp bài", "description": "Lưu bài làm cuối cùng" },
+                    "grade": { "title": "AI chấm điểm", "description": "Chấm 4 tiêu chí và tìm lỗi" },
+                    "save": { "title": "Lưu kết quả", "description": "Đánh dấu lỗi vào bài" },
+                    "complete": { "title": "Hoàn tất", "description": "Sẵn sàng xem kết quả" }
+                },
+                "running": {
+                    "title": "Đang chấm bài của bạn",
+                    "subtitle": "AI đang đọc bài và chấm theo 4 tiêu chí IELTS. Bạn chờ một chút nhé."
+                },
+                "complete": {
+                    "title": "Bài của bạn đã được chấm",
+                    "subtitle": "Xem điểm từng tiêu chí và các lỗi được đánh dấu trong bài."
+                },
+                "failed": {
+                    "title": "Chấm bài chưa thành công",
+                    "subtitle": "Đã có lỗi khi gọi AI. Bài làm vẫn được giữ nguyên.",
+                    "retry": "Thử lại"
+                },
+                "hint": "Thường mất 30–60 giây. Nếu lỡ đóng trang, mở lại bài làm để chạy tiếp."
+            }
+        },
+        "assignment": {
+            "attemptCard": {
+                "title": "Bài làm của tôi",
+                "dueLabel": "Hạn nộp",
+                "start": "Bắt đầu làm bài",
+                "continue": "Làm tiếp"
+            }
+        }
+    },
+    "assignment": {
+        "note": {
+            "noteLabel": "Ghi chú",
+            "noNote": "Không"
         }
     },
     "course": {
@@ -421,181 +582,6 @@
                 "subtitle": "Chỉnh sửa thông tin đề writing.",
                 "updateSuccess": "Cập nhật đề thành công"
             }
-        }
-    },
-    "writingWorkspace": {
-        "writingQuestionPanel": {
-            "titleLabel": "Đề bài"
-        },
-        "writingAttemptPanel": {
-            "titleLabel": "Các lần làm bài",
-            "start": "Làm bài",
-            "continueAttempt": "Tiếp tục làm bài",
-            "emptyTitle": "Chưa có lần làm nào",
-            "emptySubtitle": "Bấm \"Làm bài\" để bắt đầu lần đầu tiên",
-            "mode": {
-                "PRACTICE": "Luyện tập",
-                "MOCK_TEST": "Thi thử"
-            },
-            "status": {
-                "DRAFT": "Đang làm",
-                "SUBMITTED": "Đã nộp",
-                "GRADING": "Đang chấm",
-                "GRADED": "Đã chấm"
-            },
-            "updated": "Cập nhật {date}",
-            "submitted": "Nộp {date}",
-            "grade": {
-                "taskResponse": "Hoàn thành yêu cầu đề",
-                "coherenceCohesion": "Mạch lạc và liên kết",
-                "lexicalResource": "Từ vựng",
-                "grammaticalRange": "Ngữ pháp"
-            },
-            "continue": "Tiếp tục",
-            "createAttemptModal": {
-                "title": "Chọn chế độ làm bài",
-                "subtitle": "Bạn muốn làm bài theo chế độ nào?",
-                "practice": {
-                    "title": "Luyện tập",
-                    "description": "Viết thoải mái, được AI chỉ lỗi trong lúc viết.",
-                    "features": {
-                        "ai": "Sửa bằng AI",
-                        "correctionPanel": "Bảng sửa lỗi",
-                        "noTimeLimit": "Không giới hạn thời gian"
-                    }
-                },
-                "mockTest": {
-                    "title": "Thi thử",
-                    "description": "Giống phòng thi thật, chấm điểm sau khi nộp.",
-                    "features": {
-                        "noAi": "Không có sửa bằng AI",
-                        "grading": "Chấm điểm 4 tiêu chí",
-                        "timer": "Đếm giờ như thi thật"
-                    }
-                }            
-            }
-        },
-        "assignmentNote": {
-            "noteLabel": "Ghi chú",
-            "noNote": "Không"
-        },
-        "writingEditor": {
-            "wordCount": "{count} từ",
-            "correctionPanel": "Bảng sửa lỗi",
-            "correctionMode": "Chế độ sửa bài",
-            "on": "Bật",
-            "off": "Tắt",
-            "placeholder": "Bắt đầu viết bài của bạn tại đây...",
-            "saveStatus": {
-                "saving": "Đang lưu…",
-                "saved": "Đã lưu",
-                "error": "Lưu thất bại"
-            },
-            "fix": "Sửa bằng AI", 
-            "submit": "Nộp bài"
-        },
-        "aiCorrection": {
-            "pendingCorrections": "Còn {count} lỗi chưa xử lý. Hãy áp dụng hoặc xoá hết trước khi sửa tiếp bằng AI",
-            "applied": "Đã thêm {count} lỗi",
-            "skipped": "{count} lỗi không tìm thấy vị trí trong bài nên đã bỏ qua",
-            "noCorrections": "Không tìm thấy lỗi nào",
-            "emptyEssay": "Hãy viết bài trước khi sửa bằng AI"
-        },
-        "submitAttempt": {
-            "emptyEssay": "Hãy viết bài trước khi nộp",
-            "pendingCorrections": "Còn {count} lỗi chưa xử lý. Hãy áp dụng hoặc xoá hết trước khi nộp bài"
-        },
-        "gradingProgress": {
-            "mode": {
-                "PRACTICE": "Luyện tập",
-                "MOCK_TEST": "Thi thử"
-            },
-            "steps": {
-                "submit": { "title": "Nộp bài", "description": "Lưu bài làm cuối cùng" },
-                "grade": { "title": "AI chấm điểm", "description": "Chấm 4 tiêu chí và tìm lỗi" },
-                "save": { "title": "Lưu kết quả", "description": "Đánh dấu lỗi vào bài" },
-                "complete": { "title": "Hoàn tất", "description": "Sẵn sàng xem kết quả" }
-            },        
-            "running": {
-                "title": "Đang chấm bài của bạn",
-                "subtitle": "AI đang đọc bài và chấm theo 4 tiêu chí IELTS. Bạn chờ một chút nhé."
-            },
-            "complete": {
-                "title": "Bài của bạn đã được chấm",
-                "subtitle": "Xem điểm từng tiêu chí và các lỗi được đánh dấu trong bài."
-            },
-            "failed": {
-                "title": "Chấm bài chưa thành công",
-                "subtitle": "Đã có lỗi khi gọi AI. Bài làm vẫn được giữ nguyên.",
-                "retry": "Thử lại"
-            },
-            "hint": "Thường mất 30–60 giây. Nếu lỡ đóng trang, mở lại bài làm để chạy tiếp."       
-        },
-        "attemptResult": {
-            "criteria": {
-                "taskResponse": "Hoàn thành yêu cầu đề",
-                "coherenceCohesion": "Mạch lạc và liên kết",
-                "lexicalResource": "Từ vựng",
-                "grammaticalRange": "Ngữ pháp"
-            },
-            "overallScore": "Overall",
-            "overallFeedback": "Nhận xét chung"
-        },
-        "correctionPanel": {
-            "title": "Bảng sửa lỗi",
-            "all": "Tất cả",
-            "empty": "Chưa có lỗi nào",
-            "types": {
-                "REPLACE": "Thay thế",
-                "DELETE": "Xoá",
-                "INSERT": "Chèn",
-                "COMMENT": "Nhận xét"
-            },
-            "deletePopconfirm": {
-                "title": "Xoá lỗi này?",
-                "subtitle": "Đoạn chữ vẫn giữ nguyên, chỉ bỏ đánh dấu lỗi.",
-                "okText": "Xoá",
-                "cancelText": "Huỷ"
-            },
-            "apply": "Áp dụng",
-            "applyAll": "Áp dụng tất cả",
-            "deleteAll": "Xoá tất cả",
-            "applyAllPopconfirm": {
-                "title": "Áp dụng tất cả?",
-                "subtitle": "Sửa {count} lỗi đang hiển thị vào bài viết.",
-                "okText": "Áp dụng"
-            },
-            "deleteAllPopconfirm": {
-                "title": "Xoá tất cả?",
-                "subtitle": "Bỏ đánh dấu {count} lỗi đang hiển thị. Chữ trong bài vẫn giữ nguyên."
-            }
-        },
-        "correctionMenu": {
-            "types": {
-                "REPLACE": "Thay thế",
-                "DELETE": "Xoá",
-                "INSERT": "Chèn",
-                "COMMENT": "Nhận xét"
-            },
-            "selected": "Đoạn chọn",
-            "replaceWith": "Thay bằng",
-            "replacePlaceholder": "Chữ sửa lại",
-            "insertAfter": "Chèn sau đoạn chọn",
-            "insertPlaceholder": "Chữ cần thêm",
-            "criterion": "Tiêu chí",
-            "description": "Giải thích",
-            "descriptionPlaceholder": "Không bắt buộc",
-            "comment": "Nhận xét",
-            "commentPlaceholder": "Viết nhận xét cho đoạn này",
-            "add": "Thêm",
-            "save": "Lưu", 
-            "cancel": "Huỷ"   
-        },
-        "attemptCard": {
-            "title": "Bài làm của tôi",
-            "dueLabel": "Hạn nộp",
-            "start": "Bắt đầu làm bài",
-            "continue": "Làm tiếp"
         }
     }
 }
