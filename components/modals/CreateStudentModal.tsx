@@ -23,7 +23,8 @@ type Errors = {
 };
 
 export default function CreateStudentModal({ isOpen, onClose } : CreateStudentModalProps) {
-    const t = useTranslations("students.createStudentModal");
+    const t = useTranslations("students");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -37,7 +38,7 @@ export default function CreateStudentModal({ isOpen, onClose } : CreateStudentMo
         mutationFn: (data: CreateStudentRequest) => studentApi.createStudentAccount(data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: studentKeys.lists() });
-            message.success(t("createSuccess"));
+            message.success(t("createModal.createSuccess"));
             onClose();
         },
         onError: (error) => {
@@ -51,11 +52,11 @@ export default function CreateStudentModal({ isOpen, onClose } : CreateStudentMo
         const newErrors: Errors = {};
 
         if (!fullName.trim()) {
-            newErrors.fullName = t("errors.fullNameRequired");
+            newErrors.fullName = t("form.errors.fullNameRequired");
         }
 
         if (!email.trim()) {
-            newErrors.email = t("errors.emailRequired");
+            newErrors.email = t("form.errors.emailRequired");
         }
 
         setErrors(newErrors);
@@ -69,15 +70,15 @@ export default function CreateStudentModal({ isOpen, onClose } : CreateStudentMo
 
     return (
         <Modal
-            title={t("title")}
-            subtitle={t("subtitle")}
+            title={t("createModal.title")}
+            subtitle={t("createModal.subtitle")}
             isOpen={isOpen}
             onClose={onClose}
         >
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                 <TextInput
-                    label={t("fullNameLabel")}
-                    placeholder={t("fullNamePlaceholder")}
+                    label={t("form.fullNameLabel")}
+                    placeholder={t("form.fullNamePlaceholder")}
                     value={fullName}
                     onChange={setFullName}
                     error={errors.fullName}
@@ -85,16 +86,16 @@ export default function CreateStudentModal({ isOpen, onClose } : CreateStudentMo
 
                 <TextInput
                     type={"email"}
-                    label={t("emailLabel")}
-                    placeholder={t("emailPlaceholder")}
+                    label={t("form.emailLabel")}
+                    placeholder={t("form.emailPlaceholder")}
                     value={email}
                     onChange={setEmail}
                     error={errors.email}
                 />
 
                 <TextInput
-                    label={t("phoneLabel")}
-                    placeholder={t("phonePlaceholder")}
+                    label={t("form.phoneLabel")}
+                    placeholder={t("form.phonePlaceholder")}
                     value={phoneNumber}
                     onChange={setPhoneNumber}
                     error={errors.phoneNumber}
@@ -102,7 +103,7 @@ export default function CreateStudentModal({ isOpen, onClose } : CreateStudentMo
 
                 <div className="flex justify-end">
                     <Button
-                        label={t("submit")}
+                        label={tCommon("create")}
                         type="submit"
                         loading={isPending}
                     />

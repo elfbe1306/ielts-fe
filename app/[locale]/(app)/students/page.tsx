@@ -22,7 +22,8 @@ import { useState } from "react";
 const DEFAULT_PAGE_SIZE = 10;
 
 export default function StudentsPage() {
-    const t = useTranslations("students");    
+    const t = useTranslations("students");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
     const queryClient = useQueryClient();
 
@@ -140,8 +141,8 @@ export default function StudentsPage() {
                         title={t("deletePopconfirm.title")}
                         description={t("deletePopconfirm.subtitle")}
                         placement="bottomRight"
-                        okText={t("deletePopconfirm.okText")}
-                        cancelText={t("deletePopconfirm.cancelText")}
+                        okText={tCommon("delete")}
+                        cancelText={tCommon("cancel")}
                         okButtonProps={{ style: { cursor: "pointer" } }}
                         cancelButtonProps={{ style: { cursor: "pointer" } }}
                         onConfirm={() => mutateAsync(record.id).catch(() => {})}                                

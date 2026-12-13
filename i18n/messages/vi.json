@@ -1,4 +1,12 @@
 {
+    "common": {
+        "actions": {
+            "create": "Tạo mới",
+            "update": "Cập nhật",
+            "delete": "Xoá",
+            "cancel": "Huỷ"
+        }
+    },
     "nav": {
         "public": {
             "intro": "Giới thiệu",
@@ -393,50 +401,38 @@
             "fullName": "Họ tên",
             "email": "Email",
             "phoneNumber": "Số điện thoại",
-            "courses": "Khóa học",
+            "courses": "Khoá học",
             "createdAt": "Ngày tạo",
             "action": "Thao tác"
         },
-        "noCourses": "Chưa có khóa học",
+        "noCourses": "Chưa có khoá học",
         "loadError": "Không tải được danh sách học viên",
         "deletePopconfirm": {
-            "title": "Xóa học viên",
-            "subtitle": "Bạn có chắc chắn muốn xóa học viên này?",
-            "okText": "Xóa",
-            "cancelText": "Hủy"
+            "title": "Xoá học viên",
+            "subtitle": "Bạn có chắc chắn muốn xoá học viên này?"
         },
         "deleteSuccess": "Xoá tài khoản thành công",
-        "createStudentModal": {
+        "form": {
+            "fullNameLabel": "Họ và tên",
+            "fullNamePlaceholder": "Ví dụ: Nguyễn Văn A",
+            "emailLabel": "Email",
+            "emailPlaceholder": "hocvien@gmail.com",
+            "phoneLabel": "Số điện thoại (Tuỳ chọn)",
+            "phonePlaceholder": "09xxxxxxxx",
+            "errors": {
+                "fullNameRequired": "Vui lòng nhập tên",
+                "emailRequired": "Vui lòng nhập email"
+            }
+        },
+        "createModal": {
             "title": "Thêm học viên mới",
             "subtitle": "Điền thông tin để tạo tài khoản học viên mới.",
-            "fullNameLabel": "Họ và tên",
-            "fullNamePlaceholder": "Ví dụ: Nguyễn Văn A",
-            "emailLabel": "Email",
-            "emailPlaceholder": "hocvien@gmail.com",
-            "phoneLabel": "Số điện thoại (Tuỳ chọn)",
-            "phonePlaceholder": "09xxxxxxxx",
-            "errors": {
-                "fullNameRequired": "Vui lòng nhập tên",
-                "emailRequired": "Vui lòng nhập email"
-            },
-            "createSuccess": "Tạo tài khoản thành công",
-            "submit": "Tạo mới"
+            "createSuccess": "Tạo tài khoản thành công"
         },
-        "updateStudentModal": {
+        "updateModal": {
             "title": "Cập nhật học viên",
             "subtitle": "Chỉnh sửa thông tin học viên.",
-            "fullNameLabel": "Họ và tên",
-            "fullNamePlaceholder": "Ví dụ: Nguyễn Văn A",
-            "emailLabel": "Email",
-            "emailPlaceholder": "hocvien@gmail.com",
-            "phoneLabel": "Số điện thoại (Tuỳ chọn)",
-            "phonePlaceholder": "09xxxxxxxx",
-            "errors": {
-                "fullNameRequired": "Vui lòng nhập tên",
-                "emailRequired": "Vui lòng nhập email"
-            },
-            "updateSuccess": "Cập nhật tài khoản thành công",
-            "submit": "Cập nhật"
+            "updateSuccess": "Cập nhật tài khoản thành công"
         }
     },
     "writingQuestionBank": {
