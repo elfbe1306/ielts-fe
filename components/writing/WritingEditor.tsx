@@ -30,8 +30,8 @@ function countWords(text: string): number {
 
 type WritingEditorProps = {
     readOnly?: boolean;
-    isCorrectionPanelOpen: boolean;
-    onToggleCorrectionPanel: () => void;
+    isCorrectionPanelOpen?: boolean;
+    onToggleCorrectionPanel?: () => void;
     canCorrect?: boolean;
     isCorrectionMode?: boolean;
     onToggleCorrectionMode?: () => void;
@@ -47,7 +47,7 @@ type WritingEditorProps = {
 
 export default function WritingEditor({
     readOnly = false,
-    isCorrectionPanelOpen,
+    isCorrectionPanelOpen = false,
     onToggleCorrectionPanel,
     canCorrect = false,
     isCorrectionMode = false,
@@ -128,27 +128,31 @@ export default function WritingEditor({
                     </div>
                 )}
 
-                <div className="flex items-center gap-1.5">
-                    <p className="whitespace-nowrap text-muted">{t("correctionPanel")}</p>
-                    <Switch
-                        checked={isCorrectionPanelOpen}
-                        onChange={onToggleCorrectionPanel}
-                        checkedChildren={t("on")}
-                        unCheckedChildren={t("off")}
-                    />
-                </div>
+                {onToggleCorrectionPanel && (
+                    <div className="flex items-center gap-1.5">
+                        <p className="whitespace-nowrap text-muted">{t("correctionPanel")}</p>
+                        <Switch
+                            checked={isCorrectionPanelOpen}
+                            onChange={onToggleCorrectionPanel}
+                            checkedChildren={t("on")}
+                            unCheckedChildren={t("off")}
+                        />
+                    </div>
+                )}
 
                 {!readOnly && (
                     <div className="ml-auto flex items-center gap-2">
-                        <Button
-                            label={t("fix")}
-                            type="button"
-                            variant="tertiary"
-                            size="sm"
-                            icon={<PencilAiIcon width={16} height={16} />}
-                            loading={isFixing}
-                            onClick={onFix}
-                        />
+                        {onFix && (
+                            <Button
+                                label={t("fix")}
+                                type="button"
+                                variant="tertiary"
+                                size="sm"
+                                icon={<PencilAiIcon width={16} height={16} />}
+                                loading={isFixing}
+                                onClick={onFix}
+                            />
+                        )}
 
                         <Button
                             label={t("submit")}

@@ -31,6 +31,8 @@ export default function PracticeWritingDraftView({ question, attempt } : Practic
     const queryClient = useQueryClient();
     const message = useAppMessage();
 
+    const isMockTest = attempt.mode === "MOCK_TEST";
+
     const [editor, setEditor] = useState<Editor | null>(null);
     const [showCorrectionPanel, setShowCorrectionPanel] = useState<boolean>(false);
     const [sizes, setSizes] = useState<PanelSize[]>(SIZES_TWO_PANELS);
@@ -40,7 +42,7 @@ export default function PracticeWritingDraftView({ question, attempt } : Practic
     const debouncedContent = useDebounce(content, 1500);
 
     const openCorrectionPanel = () => {
-        if (showCorrectionPanel) return;
+        if (isMockTest || showCorrectionPanel) return;
         setShowCorrectionPanel(true);
         setSizes(SIZES_THREE_PANELS);
     };
@@ -137,12 +139,12 @@ export default function PracticeWritingDraftView({ question, attempt } : Practic
                 <div className="p-6">
                     <WritingEditor
                         isCorrectionPanelOpen={showCorrectionPanel}
-                        onToggleCorrectionPanel={handleToggleCorrectionPanel}
+                        onToggleCorrectionPanel={isMockTest ? undefined : handleToggleCorrectionPanel}
                         onEditorChange={setEditor}
                         initialContent={attempt.originalContent}
                         onContentChange={setContent}
                         saveStatus={saveStatus}
-                        onFix={generateCorrections}
+                        onFix={isMockTest ? undefined : generateCorrections}
                         isFixing={isGenerating}
                         onSubmit={submitAttempt}
                         isSubmitting={isSubmitting}
@@ -150,7 +152,7 @@ export default function PracticeWritingDraftView({ question, attempt } : Practic
                 </div>
             </Splitter.Panel>
 
-            {showCorrectionPanel && (
+            {!isMockTest && showCorrectionPanel && (
                 <Splitter.Panel size={sizes[2]} min="20%" max="40%">
                     <div className="relative h-full">
                         <div className="absolute inset-0 flex flex-col p-6">
