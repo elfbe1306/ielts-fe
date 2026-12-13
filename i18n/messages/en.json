@@ -60,10 +60,10 @@
         "title": "Practice",
         "subtitle": "Practise each IELTS skill on your own.",
         "skills": {
-            "listening": { "title": "Listening", "subtitle": "Listen and answer, auto-graded" },
-            "reading": { "title": "Reading", "subtitle": "Comprehension, auto-graded against answers" },
-            "writing": { "title": "Writing", "subtitle": "Task 1 and Task 2 · AI grades on 4 criteria" },
-            "speaking": { "title": "Speaking", "subtitle": "Record answers for Parts 1–3" }
+            "listening": "Listening",
+            "reading": "Reading",
+            "writing": "Writing",
+            "speaking": "Speaking"
         },
         "start": "Start practising"
     },

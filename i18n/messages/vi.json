@@ -60,10 +60,10 @@
         "title": "Luyện tập",
         "subtitle": "Tự luyện từng kỹ năng IELTS.",
         "skills": {
-            "listening": { "title": "Listening", "subtitle": "Nghe và trả lời, chấm tự động" },
-            "reading": { "title": "Reading", "subtitle": "Đọc hiểu, chấm tự động theo đáp án" },
-            "writing": { "title": "Writing", "subtitle": "Task 1 và Task 2, AI chấm theo 4 tiêu chí" },
-            "speaking": { "title": "Speaking", "subtitle": "Ghi âm câu trả lời theo Part 1 - 3" }
+            "listening": "Listening",
+            "reading": "Reading",
+            "writing": "Writing",
+            "speaking": "Speaking"
         },
         "start": "Vào luyện"
     },
