@@ -117,32 +117,29 @@
         "title": "Speaking",
         "subtitle": "Record your answers part by part and listen back to how you sound."
     },
-    "courses": {
-        "title": "Courses",
-        "subtitle": {
-            "teacher": "Courses you are in charge of.",
-            "student": "Courses you are taking part in."
-        },
-        "emptyTitle": "No courses yet",
-        "emptySubtitle": {
-            "teacher": "Create your first course to start managing students and sessions.",
-            "student": "You haven't been added to any course yet. Please contact your teacher to be added."
-        },
-        "filters": {
-            "ALL": "All",
+    "course": {
+        "status": {
             "UPCOMING": "Upcoming",
             "ACTIVE": "Active",
             "ENDED": "Ended"
         },
-        "noMatchTitle": "No courses found",
-        "noMatchSubTitle": "No courses match the selected status.",
-        "createButton": "Create course",
-        "courseCard": {
-            "status": {
-                "UPCOMING": "Upcoming",
-                "ACTIVE": "Active",
-                "ENDED": "Ended"
+        "list": {
+            "title": "Courses",
+            "subtitle": {
+                "teacher": "Courses you are in charge of.",
+                "student": "Courses you are taking part in."
             },
+            "filterAll": "All",
+            "createButton": "Create course",
+            "emptyTitle": "No courses yet",
+            "emptySubtitle": {
+                "teacher": "Create your first course to start managing students and sessions.",
+                "student": "You haven't been added to any course yet. Please contact your teacher to be added."
+            },
+            "noMatchTitle": "No courses found",
+            "noMatchSubtitle": "No courses match the selected status."
+        },
+        "card": {
             "statusLabel": "Status:",
             "startDateLabel": "Starts:",
             "capacityLabel": "Capacity:",
@@ -150,10 +147,7 @@
             "progressLabel": "Course progress",
             "progressValue": "{completed} / {total} sessions"
         },
-        "createCourseModal": {
-            "title": "Create a new course",
-            "subtitle": "Fill in the course details below.",
-            "createSuccess": "Course created",
+        "form": {
             "nameLabel": "Course name",
             "namePlaceholder": "e.g. IELTS Foundation - Class A1",
             "sessionLabel": "Total sessions",
@@ -163,15 +157,25 @@
             "maxPlaceholder": "To",
             "rangeSuffix": "students",
             "dateLabel": "Start date",
-            "submit": "Create",
             "errors": {
                 "nameRequired": "Please enter the course name",
                 "sessionRequired": "Enter a number of sessions greater than 0",
                 "minStudentsRequired": "Enter a minimum of 0 or more",
                 "maxStudentsRequired": "Enter a maximum greater than 0",
+                "maxStudentsBelowEnrolled": "The maximum can't be lower than the number of enrolled students ({count})",
                 "startDateRequired": "Please choose a start date",
                 "rangeInvalid": "The minimum can't be greater than the maximum"
             }
+        },
+        "createModal": {
+            "title": "Create a new course",
+            "subtitle": "Fill in the course details below.",
+            "createSuccess": "Course created"
+        },
+        "updateModal": {
+            "title": "Update course",
+            "subtitle": "Adjust the course details below.",
+            "updateSuccess": "Course updated"
         }
     },
     "courseDetail": {

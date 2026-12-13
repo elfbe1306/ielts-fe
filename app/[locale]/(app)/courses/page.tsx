@@ -16,7 +16,7 @@ const FILTERS: CourseFilter[] = ["ALL", "UPCOMING", "ACTIVE", "ENDED"];
 const PAGE_SIZE = 9;
 
 export default function CoursesPage() {
-    const t = useTranslations("courses");
+    const t = useTranslations("course");
     const { user } = useAuth();
 
     const [isCreateModalOpen, setIsCreateModalOpen] = useState<boolean>(false);
@@ -53,17 +53,17 @@ export default function CoursesPage() {
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="font-serif font-bold text-2xl mb-1">
-                        {t("title")}
+                        {t("list.title")}
                     </h1>
                     <p className="text-muted text-sm">
-                        {t(isTeacher ? "subtitle.teacher" : "subtitle.student")}
+                        {t(isTeacher ? "list.subtitle.teacher" : "list.subtitle.student")}
                     </p>
                 </div>
 
                 {isTeacher && (
                     <Button
                         variant="primary"
-                        label={t("createButton")}
+                        label={t("list.createButton")}
                         icon={<PlusIcon className="text-white" width={20} height={20}/>}
                         onClick={() => setIsCreateModalOpen(true)}
                     />
@@ -85,7 +85,7 @@ export default function CoursesPage() {
                                     : "border-border bg-bg text-muted hover:border-muted hover:text-fg"
                             }`}
                         >
-                            {t(`filters.${key}`)}
+                            {key === "ALL" ? t("list.filterAll") : t(`status.${key}`)}
                         </button>
                     )
                 })}
@@ -109,12 +109,12 @@ export default function CoursesPage() {
                 {!isLoading && !error && courseCount === 0 && (
                     <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-border px-6 py-16 text-center">
                         <p className="font-serif text-base font-bold">
-                            {filter !== "ALL" ? t("noMatchTitle") : t("emptyTitle")}
+                            {filter !== "ALL" ? t("list.noMatchTitle") : t("list.emptyTitle")}
                         </p>
                         <p className="max-w-xs text-sm text-muted">
                             {filter !== "ALL"
-                                ? t("noMatchSubTitle")
-                                : t(isTeacher ? "emptySubtitle.teacher" : "emptySubtitle.student")}
+                                ? t("list.noMatchSubtitle")
+                                : t(isTeacher ? "list.emptySubtitle.teacher" : "list.emptySubtitle.student")}
                         </p>
                     </div>
                 )}

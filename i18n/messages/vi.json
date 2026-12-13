@@ -117,32 +117,29 @@
         "title": "Speaking",
         "subtitle": "Ghi âm câu trả lời theo từng Part và nghe lại bài nói của mình."
     },
-    "courses": {
-        "title": "Khoá học",
-        "subtitle": {
-            "teacher": "Danh sách khoá học bạn đang phụ trách.",
-            "student": "Danh sách khoá học bạn đang tham gia."
-        },
-        "emptyTitle": "Chưa có khoá học nào",
-        "emptySubtitle": {
-            "teacher": "Tạo khoá học đầu tiên để bắt đầu quản lý học viên và buổi học.",
-            "student": "Bạn chưa được thêm vào bất kỳ khoá học nào. Vui lòng liên hệ giáo viên để được thêm vào khoá học."
-        },
-        "filters": {
-            "ALL": "Tất cả",
+    "course": {
+        "status": {
             "UPCOMING": "Sắp bắt đầu",
             "ACTIVE": "Đang hoạt động",
             "ENDED": "Kết thúc"
         },
-        "noMatchTitle": "Không có khoá học nào",
-        "noMatchSubTitle": "Không có khoá học nào phù hợp với trạng thái bạn đã chọn.",
-        "createButton": "Tạo khoá học mới",
-        "courseCard": {
-            "status": {
-                "UPCOMING": "Sắp bắt đầu",
-                "ACTIVE": "Đang hoạt động",
-                "ENDED": "Kết thúc"
+        "list": {
+            "title": "Khoá học",
+            "subtitle": {
+                "teacher": "Danh sách khoá học bạn đang phụ trách.",
+                "student": "Danh sách khoá học bạn đang tham gia."
             },
+            "filterAll": "Tất cả",
+            "createButton": "Tạo khoá học mới",
+            "emptyTitle": "Chưa có khoá học nào",
+            "emptySubtitle": {
+                "teacher": "Tạo khoá học đầu tiên để bắt đầu quản lý học viên và buổi học.",
+                "student": "Bạn chưa được thêm vào bất kỳ khoá học nào. Vui lòng liên hệ giáo viên để được thêm vào khoá học."
+            },
+            "noMatchTitle": "Không có khoá học nào",
+            "noMatchSubtitle": "Không có khoá học nào phù hợp với trạng thái bạn đã chọn."
+        },
+        "card": {
             "statusLabel": "Trạng thái:",
             "startDateLabel": "Khai giảng:",
             "capacityLabel": "Sĩ số:",
@@ -150,10 +147,7 @@
             "progressLabel": "Tiến độ khoá học",
             "progressValue": "{completed} / {total} buổi"
         },
-        "createCourseModal": {
-            "title": "Tạo khoá học mới",
-            "subtitle": "Điền thông tin khoá học bên dưới.",
-            "createSuccess": "Tạo khoá học thành công",
+        "form": {
             "nameLabel": "Tên khoá học",
             "namePlaceholder": "VD: IELTS Foundation - Lớp A1",
             "sessionLabel": "Tổng số buổi học",
@@ -163,15 +157,25 @@
             "maxPlaceholder": "Đến",
             "rangeSuffix": "học viên",
             "dateLabel": "Ngày khai giảng",
-            "submit": "Tạo mới",
             "errors": {
                 "nameRequired": "Vui lòng nhập tên khoá học",
                 "sessionRequired": "Nhập số buổi học lớn hơn 0",
                 "minStudentsRequired": "Nhập số tối thiểu từ 0 trở lên",
                 "maxStudentsRequired": "Nhập số tối đa lớn hơn 0",
+                "maxStudentsBelowEnrolled": "Sĩ số tối đa không được nhỏ hơn số học viên đã đăng ký ({count})",
                 "startDateRequired": "Vui lòng chọn ngày khai giảng",
                 "rangeInvalid": "Số tối thiểu không được lớn hơn số tối đa"
             }
+        },
+        "createModal": {
+            "title": "Tạo khoá học mới",
+            "subtitle": "Điền thông tin khoá học bên dưới.",
+            "createSuccess": "Tạo khoá học thành công"
+        },
+        "updateModal": {
+            "title": "Cập nhật khoá học",
+            "subtitle": "Điều chỉnh thông tin khoá học bên dưới.",
+            "updateSuccess": "Cập nhật khoá học thành công"
         }
     },
     "courseDetail": {

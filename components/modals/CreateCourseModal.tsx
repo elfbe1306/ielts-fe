@@ -27,7 +27,8 @@ type Errors = {
 }
 
 export default function CreateCourseModal({ isOpen, onClose }: CreateCourseModalProps) {
-    const t = useTranslations("courses.createCourseModal");
+    const t = useTranslations("course");
+    const tCommon = useTranslations("common.actions");
     const message = useAppMessage();
 
     const [name, setName] = useState<string>("");
@@ -44,7 +45,7 @@ export default function CreateCourseModal({ isOpen, onClose }: CreateCourseModal
         mutationFn: (data: CreateCourseRequest) => courseApi.create(data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: courseKeys.lists() });
-            message.success(t("createSuccess"));
+            message.success(t("createModal.createSuccess"));
             onClose();
         },
         onError: (error) => {
@@ -57,18 +58,18 @@ export default function CreateCourseModal({ isOpen, onClose }: CreateCourseModal
 
         const newErrors: Errors = {};
 
-        if (!name.trim()) newErrors.name = t("errors.nameRequired");
-        if (session === "" || session <= 0) newErrors.session = t("errors.sessionRequired");
-        if (minStudents === "" || minStudents < 0) newErrors.minStudents = t("errors.minStudentsRequired");
-        if (maxStudents === "" || maxStudents <= 0) newErrors.maxStudents = t("errors.maxStudentsRequired");
+        if (!name.trim()) newErrors.name = t("form.errors.nameRequired");
+        if (session === "" || session <= 0) newErrors.session = t("form.errors.sessionRequired");
+        if (minStudents === "" || minStudents < 0) newErrors.minStudents = t("form.errors.minStudentsRequired");
+        if (maxStudents === "" || maxStudents <= 0) newErrors.maxStudents = t("form.errors.maxStudentsRequired");
         if (
             minStudents !== "" && maxStudents !== "" &&
             !newErrors.minStudents && !newErrors.maxStudents &&
             minStudents > maxStudents
         ) {
-            newErrors.range = t("errors.rangeInvalid");
+            newErrors.range = t("form.errors.rangeInvalid");
         }
-        if (!startDate) newErrors.startDate = t("errors.startDateRequired");
+        if (!startDate) newErrors.startDate = t("form.errors.startDateRequired");
 
         setErrors(newErrors);
         if (Object.keys(newErrors).length > 0) return;
@@ -86,21 +87,21 @@ export default function CreateCourseModal({ isOpen, onClose }: CreateCourseModal
         <Modal
             isOpen={isOpen}
             onClose={onClose}
-            title={t("title")}
-            subtitle={t("subtitle")}
+            title={t("createModal.title")}
+            subtitle={t("createModal.subtitle")}
         >
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                 <TextInput
-                    label={t("nameLabel")}
-                    placeholder={t("namePlaceholder")}
+                    label={t("form.nameLabel")}
+                    placeholder={t("form.namePlaceholder")}
                     value={name}
                     onChange={setName}
                     error={errors.name}
                 />
 
                 <TextInput
-                    label={t("sessionLabel")}
-                    placeholder={t("sessionPlaceholder")}
+                    label={t("form.sessionLabel")}
+                    placeholder={t("form.sessionPlaceholder")}
                     type="number"
                     value={session}
                     onChange={setSession}
@@ -108,10 +109,10 @@ export default function CreateCourseModal({ isOpen, onClose }: CreateCourseModal
                 />
 
                 <div className="flex flex-col gap-1.5">
-                    <p className="text-sm font-medium text-fg">{t("rangeLabel")}</p>
+                    <p className="text-sm font-medium text-fg">{t("form.rangeLabel")}</p>
                     <div className="flex items-center gap-2.5">
                         <TextInput
-                            placeholder={t("minPlaceholder")}
+                            placeholder={t("form.minPlaceholder")}
                             type="number"
                             value={minStudents}
                             onChange={setMinStudents}
@@ -121,20 +122,20 @@ export default function CreateCourseModal({ isOpen, onClose }: CreateCourseModal
                         <p className="text-muted">-</p>
 
                         <TextInput
-                            placeholder={t("maxPlaceholder")}
+                            placeholder={t("form.maxPlaceholder")}
                             type="number"
                             value={maxStudents}
                             onChange={setMaxStudents}
                             error={errors.maxStudents}
                         />
 
-                        <p className="text-muted text-sm whitespace-nowrap">{t("rangeSuffix")}</p>
+                        <p className="text-muted text-sm whitespace-nowrap">{t("form.rangeSuffix")}</p>
                     </div>
                     {errors.range && <p className="text-sm text-error">{errors.range}</p>}
                 </div>
 
                 <DateInput
-                    label={t("dateLabel")}
+                    label={t("form.dateLabel")}
                     value={startDate}
                     onChange={setStartDate}
                     error={errors.startDate}
@@ -142,7 +143,7 @@ export default function CreateCourseModal({ isOpen, onClose }: CreateCourseModal
 
                 <div className="flex justify-end">
                     <Button
-                        label={t("submit")}
+                        label={tCommon("create")}
                         type="submit"
                         loading={isPending}
                     />

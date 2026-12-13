@@ -13,7 +13,7 @@ type CourseCardProps = {
 }
 
 export default function CourseCard({ course } : CourseCardProps) {
-    const t = useTranslations("courses.courseCard");
+    const t = useTranslations("course");
 
     const progressPercent = Math.min(Math.round((course.completedSessions / course.totalSessions) * 100), 100);
 
@@ -29,7 +29,7 @@ export default function CourseCard({ course } : CourseCardProps) {
                     <CalendarIcon width={14} height={14} className="text-muted"/>
                     <>
                         <p className="text-muted text-sm">
-                            {t("startDateLabel")}
+                            {t("card.startDateLabel")}
                         </p>
                         <p className="text-sm">{formatDateDDMMYYYY(course.startDate)}</p>
                     </>
@@ -38,7 +38,7 @@ export default function CourseCard({ course } : CourseCardProps) {
                 <div className="flex items-center gap-2">
                     <BookIcon width={14} height={14} className="text-muted"/>
                     <>
-                        <p className="text-muted text-sm">{t("statusLabel")}</p>
+                        <p className="text-muted text-sm">{t("card.statusLabel")}</p>
                         <p className={`text-sm font-medium ${STATUS_TEXT_STYLE[course.status]}`}>{t(`status.${course.status}`)}</p>
                     </>
                 </div>
@@ -47,11 +47,11 @@ export default function CourseCard({ course } : CourseCardProps) {
                     <div className="flex items-center gap-2">
                         <UserIcon width={14} height={14} className="text-muted"/>
                         <>
-                            <p className="text-muted text-sm">{t("capacityLabel")}</p>
+                            <p className="text-muted text-sm">{t("card.capacityLabel")}</p>
                             <div className="flex items-center gap-1 text-sm">
                                 <p>{course.enrolledCount}</p>
                                 <p> / </p>
-                                <p>{t("capacityValue", { min: course.minStudents, max: course.maxStudents })}</p>
+                                <p>{t("card.capacityValue", { min: course.minStudents, max: course.maxStudents })}</p>
                             </div>
                         </>
                     </div>
@@ -59,9 +59,9 @@ export default function CourseCard({ course } : CourseCardProps) {
 
                 <div className="flex flex-col gap-1.5 border-t border-border pt-3">
                     <div className="flex items-baseline justify-between gap-3">
-                        <p className="text-sm text-muted">{t("progressLabel")}</p>
+                        <p className="text-sm text-muted">{t("card.progressLabel")}</p>
                         <p className="whitespace-nowrap text-sm font-bold">
-                            {t("progressValue", { completed: course.completedSessions, total: course.totalSessions })}
+                            {t("card.progressValue", { completed: course.completedSessions, total: course.totalSessions })}
                         </p>
                     </div>
                     <Progress percent={progressPercent} showInfo={false} />
