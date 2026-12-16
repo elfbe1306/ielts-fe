@@ -7,6 +7,8 @@ export const assignmentWritingAttemptKeys = {
         [...assignmentWritingAttemptKeys.all, "me", courseId, assignmentId] as const,
     detail: (courseId: string, assignmentId: string, attemptId: string) =>
         [...assignmentWritingAttemptKeys.all, "detail", courseId, assignmentId, attemptId] as const,
+    members: (courseId: string, assignmentId: string) =>
+        [...assignmentWritingAttemptKeys.all, "members", courseId, assignmentId] as const,
 }
 
 export const assignmentWritingAttemptQueries = {
@@ -20,5 +22,11 @@ export const assignmentWritingAttemptQueries = {
         queryOptions({
             queryKey: assignmentWritingAttemptKeys.detail(courseId, assignmentId, attemptId),
             queryFn: () => assignmentWritingAttemptApi.get(courseId, assignmentId, attemptId),
+        }),
+
+    members: (courseId: string, assignmentId: string) =>
+        queryOptions({
+            queryKey: assignmentWritingAttemptKeys.members(courseId, assignmentId),
+            queryFn: () => assignmentWritingAttemptApi.members(courseId, assignmentId),
         }),
 }

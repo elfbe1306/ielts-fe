@@ -73,7 +73,20 @@ export default function Providers({ children }: ProviderProps) {
                                     rowSelectedHoverBg: "var(--color-accent-bg)"
                                 },
                                 Select: {
-                                    colorPrimary: "var(--color-accent)"
+                                    colorPrimary: "var(--color-accent)",
+                                    colorText: "var(--color-fg)",
+                                
+                                    // viền ô select khi hover / khi đang mở
+                                    hoverBorderColor: "var(--color-accent)",
+                                    activeBorderColor: "var(--color-accent)",
+                                    activeOutlineColor: "var(--color-accent-bg)",
+                                
+                                    // dòng đang được chọn trong danh sách
+                                    optionSelectedBg: "var(--color-accent-bg)",
+                                    optionSelectedColor: "var(--color-accent)",
+                                
+                                    // dòng đang rê chuột qua
+                                    optionActiveBg: "var(--color-surface)",
                                 },
                                 Tooltip: {
                                     colorBgSpotlight: "var(--color-accent-bg)",

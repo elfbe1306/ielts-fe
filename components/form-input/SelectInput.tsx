@@ -1,8 +1,10 @@
 import { Select } from "antd";
+import { ReactNode } from "react";
 
 export type SelectOption<T extends string = string> = {
     value: T;
-    label: string;
+    label: ReactNode;
+    disabled?: boolean;
 };
 
 type SelectInputProps<T extends string> = {
@@ -25,7 +27,6 @@ export default function SelectInput<T extends string = string>(props: SelectInpu
             )}
 
             <Select<T>
-                size="large"
                 className="w-full"
                 value={value === "" ? undefined : value}
                 onChange={onChange}

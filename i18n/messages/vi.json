@@ -271,6 +271,10 @@
                 "dueLabel": "Hạn nộp",
                 "start": "Bắt đầu làm bài",
                 "continue": "Làm tiếp"
+            },
+            "attemptMemberSelect": {
+                "notStarted": "Chưa làm",
+                "you": "Bạn"
             }
         }
     },

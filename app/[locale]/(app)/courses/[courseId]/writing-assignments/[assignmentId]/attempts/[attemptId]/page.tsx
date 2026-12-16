@@ -2,6 +2,7 @@
 
 import AssignmentWritingDraftView from "@/components/writing/assignment/AssignmentWritingDraftView";
 import AssignmentWritingGradingView from "@/components/writing/assignment/AssignmentWritingGradingView";
+import AttemptMemberSelect from "@/components/writing/assignment/AttemptMemberSelect";
 import WritingResultView from "@/components/writing/WritingResultView";
 import { assignmentWritingAttemptQueries } from "@/lib/queries/assignmentWritingAttemptQueries";
 import { writingAssignmentQueries } from "@/lib/queries/writingAssignmentQueries";
@@ -36,7 +37,15 @@ export default function AssignmentWritingAttemptPage() {
     if (!assignment || !attempt) return null;
 
     if (attempt.status === "DRAFT") {
-        return <AssignmentWritingDraftView courseId={courseId} assignment={assignment} attempt={attempt} />;
+        return (
+            <div className="flex flex-col gap-4">
+                <div className="flex justify-end">
+                    <AttemptMemberSelect courseId={courseId} assignmentId={assignment.id} attemptId={attemptId} />
+                </div>
+
+                <AssignmentWritingDraftView courseId={courseId} assignment={assignment} attempt={attempt} />
+            </div>
+        );
     }
 
     if (attempt.status === "SUBMITTED") {
