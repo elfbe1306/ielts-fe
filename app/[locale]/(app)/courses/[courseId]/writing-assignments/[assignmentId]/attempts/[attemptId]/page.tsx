@@ -3,8 +3,9 @@
 import AssignmentWritingDraftView from "@/components/writing/assignment/AssignmentWritingDraftView";
 import AssignmentWritingGradingView from "@/components/writing/assignment/AssignmentWritingGradingView";
 import AttemptMemberSelect from "@/components/writing/assignment/AttemptMemberSelect";
-import WritingResultView from "@/components/writing/WritingResultView";
+import WritingResultView from "@/components/writing/practice/PracticeWritingResultView";
 import { assignmentWritingAttemptQueries } from "@/lib/queries/assignmentWritingAttemptQueries";
+import { myMembershipQueries } from "@/lib/queries/courseMemberQueries";
 import { writingAssignmentQueries } from "@/lib/queries/writingAssignmentQueries";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
@@ -14,13 +15,15 @@ export default function AssignmentWritingAttemptPage() {
 
     const assignmentQuery = useQuery(writingAssignmentQueries.detail(courseId, assignmentId));
     const attemptQuery = useQuery(assignmentWritingAttemptQueries.detail(courseId, assignmentId, attemptId));
+    const myMembershipQuery = useQuery(myMembershipQueries.detail(courseId));
 
     const assignment = assignmentQuery.data;
     const attempt = attemptQuery.data;
+    const myMembership = myMembershipQuery.data;
 
-    const isLoading = assignmentQuery.isLoading || attemptQuery.isLoading;
+    const isLoading = assignmentQuery.isLoading || attemptQuery.isLoading || myMembershipQuery.isLoading;
 
-    const error = assignmentQuery.error ?? attemptQuery.error;
+    const error = assignmentQuery.error ?? attemptQuery.error ?? myMembershipQuery.error;
 
     if (isLoading) {
         return <div className="h-96 animate-pulse rounded-2xl border border-border bg-surface" />;
@@ -34,7 +37,9 @@ export default function AssignmentWritingAttemptPage() {
         );
     }
 
-    if (!assignment || !attempt) return null;
+    if (!assignment || !attempt || !myMembership) return null;
+
+    const isStaff = myMembership.role === "TEACHER" || myMembership.role === "ASSISTANT";
 
     if (attempt.status === "DRAFT") {
         return (
@@ -43,7 +48,11 @@ export default function AssignmentWritingAttemptPage() {
                     <AttemptMemberSelect courseId={courseId} assignmentId={assignment.id} attemptId={attemptId} />
                 </div>
 
-                <AssignmentWritingDraftView courseId={courseId} assignment={assignment} attempt={attempt} />
+                <AssignmentWritingDraftView
+                    assignment={assignment}
+                    attempt={attempt}
+                    canCorrect={isStaff}
+                />
             </div>
         );
     }

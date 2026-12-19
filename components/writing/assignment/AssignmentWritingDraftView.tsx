@@ -4,11 +4,11 @@ import { Splitter } from "antd";
 import { useState } from "react";
 import { useEditorState, type Editor } from "@tiptap/react";
 import WritingQuestionPanel from "../WritingQuestionPanel";
-import WritingEditor from "../WritingEditor";
 import CorrectionPanel from "../CorrectionPanel";
 import { getActiveCorrectionId } from "../CorrectionMark";
 import { useAiCorrections } from "@/hooks/useAiCorrections";
 import AssignmentNote from "@/components/assignment/AssignmentNote";
+import AssignmentWritingEditor from "./AssignmentWritingEditor";
 
 type PanelSize = number | string;
 
@@ -16,17 +16,18 @@ const SIZES_TWO_PANELS: PanelSize[] = ["40%", "60%"];
 const SIZES_THREE_PANELS: PanelSize[] = ["25%", "50%", "25%"];
 
 type AssignmentWritingDraftViewProps = {
-    courseId: string;
     assignment: WritingAssignment;
     attempt: WritingAttempt;
+    canCorrect: boolean;
 };
 
-export default function AssignmentWritingDraftView({ courseId, assignment, attempt } : AssignmentWritingDraftViewProps) {
+export default function AssignmentWritingDraftView({ assignment, attempt, canCorrect } : AssignmentWritingDraftViewProps) {
     const canUseAi = assignment.allowAi;
 
     const [editor, setEditor] = useState<Editor | null>(null);
     const [showCorrectionPanel, setShowCorrectionPanel] = useState<boolean>(false);
     const [sizes, setSizes] = useState<PanelSize[]>(SIZES_TWO_PANELS);
+    const [isCorrectionMode, setIsCorrectionMode] = useState<boolean>(false);
 
     const openCorrectionPanel = () => {
         if (!canUseAi || showCorrectionPanel) return;
@@ -41,6 +42,10 @@ export default function AssignmentWritingDraftView({ courseId, assignment, attem
         } else {
             openCorrectionPanel();
         }
+    };
+
+    const handleToggleCorrectionMode = () => {
+        setIsCorrectionMode(!isCorrectionMode);
     };
 
     const activeCorrectionId = useEditorState({
@@ -77,9 +82,12 @@ export default function AssignmentWritingDraftView({ courseId, assignment, attem
 
             <Splitter.Panel size={sizes[1]} min="30%">
                 <div className="h-full p-6">
-                    <WritingEditor
+                    <AssignmentWritingEditor
                         isCorrectionPanelOpen={showCorrectionPanel}
                         onToggleCorrectionPanel={canUseAi ? handleToggleCorrectionPanel : undefined}
+                        canCorrect={canCorrect}
+                        isCorrectionMode={isCorrectionMode}
+                        onToggleCorrectionMode={handleToggleCorrectionMode}
                         onEditorChange={setEditor}
                         initialContent={attempt.originalContent}
                         onFix={canUseAi ? generateCorrections : undefined}

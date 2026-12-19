@@ -6,13 +6,13 @@ import StarterKit from "@tiptap/starter-kit";
 import { Switch } from "antd";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { CorrectionMark } from "./CorrectionMark";
+import { CorrectionMark } from "../CorrectionMark";
 import { BubbleMenu } from "@tiptap/react/menus";
-import CorrectionMenu from "./CorrectionMenu";
+import CorrectionMenu from "../CorrectionMenu";
 import { SaveStatus } from "@/types/writing-attempt-type";
-import PencilAiIcon from "../icons/PencilAiIcon";
-import Button from "../Button";
-import FileEditIcon from "../icons/FileEditIcon";
+import PencilAiIcon from "../../icons/PencilAiIcon";
+import Button from "../../Button";
+import FileEditIcon from "../../icons/FileEditIcon";
 
 const EDITOR_CLASS = [
     "flex-1 p-5 leading-relaxed text-fg outline-none",
@@ -41,7 +41,7 @@ function countWords(text: string): number {
     return trimmed ? trimmed.split(/\s+/).length : 0;
 }
 
-type WritingEditorProps = {
+type AssignmentWritingEditorProps = {
     readOnly?: boolean;
     isCorrectionPanelOpen?: boolean;
     onToggleCorrectionPanel?: () => void;
@@ -58,7 +58,7 @@ type WritingEditorProps = {
     isSubmitting?: boolean;
 }
 
-export default function WritingEditor({
+export default function AssignmentWritingEditor({
     readOnly = false,
     isCorrectionPanelOpen = false,
     onToggleCorrectionPanel,
@@ -73,7 +73,7 @@ export default function WritingEditor({
     isFixing = false,
     onSubmit,
     isSubmitting = false,
-} : WritingEditorProps) {
+} : AssignmentWritingEditorProps) {
     const t = useTranslations("writing.editor");
 
     const [wordCount, setWordCount] = useState<number>(0);

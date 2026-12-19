@@ -2,7 +2,7 @@
 
 import PracticeWritingGradingView from "@/components/writing/practice/PracticeWritingGradingView";
 import PracticeWritingDraftView from "@/components/writing/practice/PracticeWritingDraftView";
-import WritingResultView from "@/components/writing/WritingResultView";
+import PracticeWritingResultView from "@/components/writing/practice/PracticeWritingResultView";
 import { practiceWritingAttemptQueries } from "@/lib/queries/practiceWritingAttemptQueries";
 import { writingQuestionQueries } from "@/lib/queries/writingQuestionQueries";
 import { useQuery } from "@tanstack/react-query";
@@ -43,5 +43,5 @@ export default function PracticeWritingAttemptPage() {
         return <PracticeWritingGradingView attempt={attempt} />;
     }
 
-    return <WritingResultView question={question} attempt={attempt} />;
+    return <PracticeWritingResultView question={question} attempt={attempt} />;
 }

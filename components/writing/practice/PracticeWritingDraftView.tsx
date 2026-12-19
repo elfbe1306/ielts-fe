@@ -5,7 +5,7 @@ import { useEditorState, type Editor } from "@tiptap/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import WritingQuestionPanel from "@/components/writing/WritingQuestionPanel";
-import WritingEditor from "@/components/writing/WritingEditor";
+import PracticeWritingEditor from "@/components/writing/practice/PracticeWritingEditor";
 import CorrectionPanel from "@/components/writing/CorrectionPanel";
 import { collectCorrections, CORRECTION_MARK_NAME, getActiveCorrectionId } from "@/components/writing/CorrectionMark";
 import { useAppMessage } from "@/contexts/message-context";
@@ -137,7 +137,7 @@ export default function PracticeWritingDraftView({ question, attempt } : Practic
 
             <Splitter.Panel size={sizes[1]} min="30%">
                 <div className="h-full p-6">
-                    <WritingEditor
+                    <PracticeWritingEditor
                         isCorrectionPanelOpen={showCorrectionPanel}
                         onToggleCorrectionPanel={isMockTest ? undefined : handleToggleCorrectionPanel}
                         onEditorChange={setEditor}

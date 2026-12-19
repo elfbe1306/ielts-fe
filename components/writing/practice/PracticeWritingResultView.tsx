@@ -2,19 +2,19 @@ import { CriterionGrade, WritingAttempt } from "@/types/writing-attempt-type";
 import { WritingQuestion } from "@/types/writing-question-type";
 import { Splitter } from "antd";
 import { useTranslations } from "next-intl";
-import WritingQuestionPanel from "./WritingQuestionPanel";
+import WritingQuestionPanel from "../WritingQuestionPanel";
 import { useState } from "react";
 import { useEditorState, type Editor } from "@tiptap/react";
-import CorrectionPanel from "./CorrectionPanel";
-import WritingEditor from "./WritingEditor";
-import { getActiveCorrectionId } from "./CorrectionMark";
+import CorrectionPanel from "../CorrectionPanel";
+import PracticeWritingEditor from "./PracticeWritingEditor";
+import { getActiveCorrectionId } from "../CorrectionMark";
 
 type PanelSize = number | string;
 
 const SIZES_TWO_PANELS: PanelSize[] = ["40%", "60%"];
 const SIZES_THREE_PANELS: PanelSize[] = ["25%", "50%", "25%"];
 
-type WritingResultViewProps = {
+type PracticeWritingResultViewProps = {
     question: WritingQuestion;
     attempt: WritingAttempt;
 };
@@ -66,7 +66,7 @@ function OverallCard({ scoreLabel, feedbackLabel, score, feedback } : OverallCar
     );
 }
 
-export default function WritingResultView({ question, attempt } : WritingResultViewProps) {
+export default function PracticeWritingResultView({ question, attempt } : PracticeWritingResultViewProps) {
     const t = useTranslations("writing");
 
     const [showCorrectionPanel, setShowCorrectionPanel] = useState<boolean>(false);
@@ -145,7 +145,7 @@ export default function WritingResultView({ question, attempt } : WritingResultV
 
                 <Splitter.Panel size={sizes[1]} min="30%">
                     <div className="h-full p-6">
-                        <WritingEditor
+                        <PracticeWritingEditor
                             readOnly
                             isCorrectionPanelOpen={showCorrectionPanel}
                             onToggleCorrectionPanel={handleToggleCorrectionPanel}
