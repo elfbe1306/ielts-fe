@@ -4,6 +4,8 @@ import AssignmentWritingDraftView from "@/components/writing/assignment/Assignme
 import AssignmentWritingGradingView from "@/components/writing/assignment/AssignmentWritingGradingView";
 import AttemptMemberSelect from "@/components/writing/assignment/AttemptMemberSelect";
 import WritingResultView from "@/components/writing/practice/PracticeWritingResultView";
+import { useAssignmentPresence } from "@/hooks/useAssignmentPresence";
+import { useAuth } from "@/hooks/useAuth";
 import { assignmentWritingAttemptQueries } from "@/lib/queries/assignmentWritingAttemptQueries";
 import { myMembershipQueries } from "@/lib/queries/courseMemberQueries";
 import { writingAssignmentQueries } from "@/lib/queries/writingAssignmentQueries";
@@ -12,6 +14,10 @@ import { useParams } from "next/navigation";
 
 export default function AssignmentWritingAttemptPage() {
     const { courseId, assignmentId, attemptId } = useParams<{ courseId: string; assignmentId: string; attemptId: string }>();
+
+    const { user } = useAuth();
+
+    const onlineUserIds = useAssignmentPresence(assignmentId, user?.id);
 
     const assignmentQuery = useQuery(writingAssignmentQueries.detail(courseId, assignmentId));
     const attemptQuery = useQuery(assignmentWritingAttemptQueries.detail(courseId, assignmentId, attemptId));
@@ -45,7 +51,12 @@ export default function AssignmentWritingAttemptPage() {
         return (
             <div className="flex flex-col gap-4">
                 <div className="flex justify-end">
-                    <AttemptMemberSelect courseId={courseId} assignmentId={assignment.id} attemptId={attemptId} />
+                    <AttemptMemberSelect
+                        courseId={courseId}
+                        assignmentId={assignment.id}
+                        attemptId={attemptId}
+                        onlineUserIds={onlineUserIds}
+                    />
                 </div>
 
                 <AssignmentWritingDraftView

@@ -9,9 +9,10 @@ type AttemptMemberSelectProps = {
     courseId: string;
     assignmentId: string;
     attemptId: string;
+    onlineUserIds: string[];
 };
 
-export default function AttemptMemberSelect({ courseId, assignmentId, attemptId } : AttemptMemberSelectProps) {
+export default function AttemptMemberSelect({ courseId, assignmentId, attemptId, onlineUserIds } : AttemptMemberSelectProps) {
     const t = useTranslations("writing.assignment.attemptMemberSelect");
     const tCommon = useTranslations("writing.common");
     const tRole = useTranslations("courses.member.role");
@@ -51,6 +52,9 @@ export default function AttemptMemberSelect({ courseId, assignmentId, attemptId 
         label: (
             <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-1.5">
+                    <span className={`size-2 flex-none rounded-full ${
+                        onlineUserIds.includes(member.id) ? "bg-success" : "bg-border"
+                    }`} />
                     <span className="truncate">{member.fullName}</span>
                     {member.id === user?.id && (
                         <span className="flex-none text-muted">({t("you")})</span>
