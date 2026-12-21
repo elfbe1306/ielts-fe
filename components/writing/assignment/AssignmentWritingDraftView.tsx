@@ -19,9 +19,10 @@ type AssignmentWritingDraftViewProps = {
     assignment: WritingAssignment;
     attempt: WritingAttempt;
     canCorrect: boolean;
+    readOnly: boolean;
 };
 
-export default function AssignmentWritingDraftView({ assignment, attempt, canCorrect } : AssignmentWritingDraftViewProps) {
+export default function AssignmentWritingDraftView({ assignment, attempt, canCorrect, readOnly } : AssignmentWritingDraftViewProps) {
     const canUseAi = assignment.allowAi;
 
     const [editor, setEditor] = useState<Editor | null>(null);
@@ -83,6 +84,7 @@ export default function AssignmentWritingDraftView({ assignment, attempt, canCor
             <Splitter.Panel size={sizes[1]} min="30%">
                 <div className="h-full p-6">
                     <AssignmentWritingEditor
+                        readOnly={readOnly}
                         isCorrectionPanelOpen={showCorrectionPanel}
                         onToggleCorrectionPanel={canUseAi ? handleToggleCorrectionPanel : undefined}
                         canCorrect={canCorrect}

@@ -10,9 +10,10 @@ type AttemptMemberSelectProps = {
     assignmentId: string;
     attemptId: string;
     onlineUserIds: string[];
+    onChange: (member: AssignmentMember) => void;
 };
 
-export default function AttemptMemberSelect({ courseId, assignmentId, attemptId, onlineUserIds } : AttemptMemberSelectProps) {
+export default function AttemptMemberSelect({ courseId, assignmentId, attemptId, onlineUserIds, onChange } : AttemptMemberSelectProps) {
     const t = useTranslations("writing.assignment.attemptMemberSelect");
     const tCommon = useTranslations("writing.common");
     const tRole = useTranslations("courses.member.role");
@@ -47,6 +48,13 @@ export default function AttemptMemberSelect({ courseId, assignmentId, attemptId,
         return <span className="font-medium text-fg">{tCommon("attemptStatus.DRAFT")}</span>;
     };
 
+    const handleChange = (memberId: string) => {
+        const member = members.find((item) => item.id === memberId);
+        if (!member) return;
+
+        onChange(member);
+    };
+
     const options = members.map((member) => ({
         value: member.id,
         label: (
@@ -71,7 +79,7 @@ export default function AttemptMemberSelect({ courseId, assignmentId, attemptId,
         <div className="w-100">
             <SelectInput<string>
                 value={selected?.id ?? ""}
-                onChange={() => {}}
+                onChange={handleChange}
                 options={options}
             />
         </div>

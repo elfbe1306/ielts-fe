@@ -65,7 +65,10 @@
     "notFound": {
         "title": "Page not found",
         "subtitle": "This page doesn't exist, was removed, or you don't have access to it.",
-        "backToDashboard": "Back to dashboard"
+        "backToDashboard": "Back to dashboard",
+        "backToCourses": "Back to courses",
+        "backToCourse": "Back to course",
+        "backToAssignment": "Back to assignment"
     },
     "practices": {
         "title": "Practice",
@@ -350,11 +353,6 @@
                 "detail": "Course detail",
                 "essay": "Essay",
                 "attempt": "Attempt"
-            },
-            "notFound": {
-                "title": "Content not found",
-                "subtitle": "This course or assignment doesn't exist or has been deleted.",
-                "backToCourses": "Back to courses"
             },
             "tabs": {
                 "weeks": "Weeks",

@@ -65,7 +65,10 @@
     "notFound": {
         "title": "Không tìm thấy trang",
         "subtitle": "Trang này không tồn tại, đã bị xoá, hoặc bạn không có quyền truy cập.",
-        "backToDashboard": "Về trang tổng quan"
+        "backToDashboard": "Về trang tổng quan",
+        "backToCourses": "Quay lại danh sách khoá học",
+        "backToCourse": "Quay lại khoá học",
+        "backToAssignment": "Quay lại bài tập"
     },
     "practices": {
         "title": "Luyện tập",
@@ -350,11 +353,6 @@
                 "detail": "Chi tiết khoá học",
                 "essay": "Bài viết",
                 "attempt": "Bài làm"
-            },
-            "notFound": {
-                "title": "Không tìm thấy nội dung",
-                "subtitle": "Khoá học hoặc bài tập này không tồn tại hoặc đã bị xoá.",
-                "backToCourses": "Quay lại danh sách khoá học"
             },
             "tabs": {
                 "weeks": "Tuần học",

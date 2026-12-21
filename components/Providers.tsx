@@ -21,6 +21,14 @@ async function handleUnauthorized(error: unknown) {
     window.location.replace(`/${document.documentElement.lang}${ROUTES.signIn}`);
 }
 
+function shouldRetry(failureCount: number, error: unknown) {
+    if (error instanceof ApiError && error.status >= 400 && error.status < 500) {
+        return false;
+    } else {
+        return failureCount < 2;
+    }
+}
+
 export default function Providers({ children }: ProviderProps) {
     const [queryClient] = useState(
         () =>
@@ -31,6 +39,7 @@ export default function Providers({ children }: ProviderProps) {
                     queries: {
                         staleTime: 60 * 1000,
                         refetchOnWindowFocus: false,
+                        retry: shouldRetry
                     },
                 },
             })
