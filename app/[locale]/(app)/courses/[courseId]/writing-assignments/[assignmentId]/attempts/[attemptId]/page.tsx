@@ -1,9 +1,7 @@
 "use client";
 
-import AssignmentWritingDraftView from "@/components/writing/assignment/AssignmentWritingDraftView";
-import AssignmentWritingGradingView from "@/components/writing/assignment/AssignmentWritingGradingView";
 import AttemptMemberSelect from "@/components/writing/assignment/AttemptMemberSelect";
-import WritingResultView from "@/components/writing/practice/PracticeWritingResultView";
+import AssignmentWritingResultView from "@/components/writing/assignment/AssignmentWritingResultView";
 import { useAssignmentPresence } from "@/hooks/useAssignmentPresence";
 import { useAuth } from "@/hooks/useAuth";
 import { isNotFoundError } from "@/lib/api/error";
@@ -15,6 +13,7 @@ import { ROUTES } from "@/lib/route";
 import { AssignmentMember } from "@/types/assignment-member-type";
 import { useQuery } from "@tanstack/react-query";
 import { notFound, useParams } from "next/navigation";
+import AssignmentWritingWorkspaceView from "@/components/writing/assignment/AssignmentWritingWorkspaceView";
 
 export default function AssignmentWritingAttemptPage() {
     const { courseId, assignmentId, attemptId } = useParams<{ courseId: string; assignmentId: string; attemptId: string }>();
@@ -67,33 +66,29 @@ export default function AssignmentWritingAttemptPage() {
 
     const readOnly = !isStaff && !isOwner;
 
-    if (attempt.status === "DRAFT") {
-        return (
-            <div className="flex flex-col gap-4">
-                <div className="flex justify-end">
-                    <AttemptMemberSelect
-                        courseId={courseId}
-                        assignmentId={assignment.id}
-                        attemptId={attemptId}
-                        onlineUserIds={onlineUserIds}
-                        onChange={handleSelectMember}
-                    />
-                </div>
+    return (
+        <div className="flex flex-col gap-4">
+            <div className="flex justify-end">
+                <AttemptMemberSelect
+                    courseId={courseId}
+                    assignmentId={assignment.id}
+                    attemptId={attemptId}
+                    onlineUserIds={onlineUserIds}
+                    onChange={handleSelectMember}
+                />
+            </div>
 
-                <AssignmentWritingDraftView
+            {attempt.status === "GRADED" ? (
+                <AssignmentWritingResultView key={attempt.id} attempt={attempt} />
+            ) : (
+                <AssignmentWritingWorkspaceView
                     key={attempt.id}
                     assignment={assignment}
                     attempt={attempt}
                     canCorrect={isStaff}
                     readOnly={readOnly}
                 />
-            </div>
-        );
-    }
-
-    if (attempt.status === "SUBMITTED") {
-        return <AssignmentWritingGradingView assignment={assignment} attempt={attempt} />;
-    }
-
-    return <WritingResultView question={assignment.writingQuestion} attempt={attempt} />;
+            )}
+        </div>
+    );
 }

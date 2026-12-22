@@ -19,14 +19,14 @@ type PanelSize = number | string;
 const SIZES_TWO_PANELS: PanelSize[] = ["40%", "60%"];
 const SIZES_THREE_PANELS: PanelSize[] = ["25%", "50%", "25%"];
 
-type AssignmentWritingDraftViewProps = {
+type AssignmentWritingWorkspaceViewProps = {
     assignment: WritingAssignment;
     attempt: WritingAttempt;
     canCorrect: boolean;
     readOnly: boolean;
 };
 
-export default function AssignmentWritingDraftView({ assignment, attempt, canCorrect, readOnly } : AssignmentWritingDraftViewProps) {
+export default function AssignmentWritingWorkspaceView({ assignment, attempt, canCorrect, readOnly } : AssignmentWritingWorkspaceViewProps) {
     const canUseAi = assignment.allowAi;
 
     const { user } = useAuth();
