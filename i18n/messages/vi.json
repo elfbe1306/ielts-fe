@@ -171,7 +171,8 @@
             "applied": "Đã thêm {count} lỗi",
             "skipped": "{count} lỗi không tìm thấy vị trí trong bài nên đã bỏ qua",
             "noCorrections": "Không tìm thấy lỗi nào",
-            "emptyEssay": "Hãy viết bài trước khi sửa bằng AI"
+            "emptyEssay": "Hãy viết bài trước khi sửa bằng AI",
+            "otherRunning": "{name} đang sửa bằng AI, chờ một chút nhé"
         },
         "submitAttempt": {
             "emptyEssay": "Hãy viết bài trước khi nộp",

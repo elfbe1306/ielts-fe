@@ -1,8 +1,9 @@
 import { Placeholder, Selection as BlurSelection } from "@tiptap/extensions";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
-import { Extension } from "@tiptap/core";
-import { Plugin } from "@tiptap/pm/state";
 import StarterKit from "@tiptap/starter-kit";
+import Collaboration from "@tiptap/extension-collaboration";
+import CollaborationCaret from "@tiptap/extension-collaboration-caret";
+import type { HocuspocusProvider } from "@hocuspocus/provider";
 import { Switch } from "antd";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -25,16 +26,15 @@ const EDITOR_CLASS = [
     "[&_p.is-editor-empty:first-child::before]:h-0",
 ].join(" ");
 
-const ReadOnlyContent = Extension.create({
-    name: "readOnlyContent",
-    addProseMirrorPlugins() {
-        return [
-            new Plugin({
-                filterTransaction: (tr) => !tr.docChanged,
-            }),
-        ];
-    },
-});
+const CARET_COLORS = ["#2563eb", "#db2777", "#16a34a", "#ea580c", "#7c3aed", "#0891b2", "#ca8a04", "#dc2626"];
+
+function caretColorOf(userId: string): string {
+    let sum = 0;
+    for (const char of userId) {
+        sum += char.charCodeAt(0);
+    }
+    return CARET_COLORS[sum % CARET_COLORS.length];
+}
 
 function countWords(text: string): number {
     const trimmed = text.trim();
@@ -42,6 +42,8 @@ function countWords(text: string): number {
 }
 
 type AssignmentWritingEditorProps = {
+    provider: HocuspocusProvider;
+    currentUser: { id: string; name: string };
     readOnly?: boolean;
     isCorrectionPanelOpen?: boolean;
     onToggleCorrectionPanel?: () => void;
@@ -49,7 +51,6 @@ type AssignmentWritingEditorProps = {
     isCorrectionMode?: boolean;
     onToggleCorrectionMode?: () => void;
     onEditorChange?: (editor: Editor | null) => void;
-    initialContent?: string | null;
     onContentChange?: (content: string) => void;
     saveStatus?: SaveStatus | null;
     onFix?: () => void;
@@ -59,6 +60,8 @@ type AssignmentWritingEditorProps = {
 }
 
 export default function AssignmentWritingEditor({
+    provider,
+    currentUser,
     readOnly = false,
     isCorrectionPanelOpen = false,
     onToggleCorrectionPanel,
@@ -66,7 +69,6 @@ export default function AssignmentWritingEditor({
     isCorrectionMode = false,
     onToggleCorrectionMode,
     onEditorChange,
-    initialContent,
     onContentChange,
     saveStatus,
     onFix,
@@ -95,13 +97,18 @@ export default function AssignmentWritingEditor({
                 code: false,
                 horizontalRule: false,
                 link: false,
+                undoRedo: false,
             }),
             Placeholder.configure({ placeholder: t("placeholder") }),
             BlurSelection.configure({ className: "bg-highlight/40" }),
             CorrectionMark,
-            ...(readOnly ? [ReadOnlyContent] : []),
+            Collaboration.configure({ document: provider.document }),
+            CollaborationCaret.configure({
+                provider,
+                user: { name: currentUser.name, color: caretColorOf(currentUser.id) },
+            }),
         ],
-        content: initialContent ? JSON.parse(initialContent) : undefined,
+        editable: !readOnly,
         onCreate: ({ editor }) => {
             setWordCount(countWords(editor.getText()));
         },

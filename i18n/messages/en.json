@@ -171,7 +171,8 @@
             "applied": "Added {count} corrections",
             "skipped": "{count} corrections could not be located in the essay and were skipped",
             "noCorrections": "No mistakes found",
-            "emptyEssay": "Write your essay before using AI fix"
+            "emptyEssay": "Write your essay before using AI fix",
+            "otherRunning": "{name} is running AI fixes, please wait a moment"
         },
         "submitAttempt": {
             "emptyEssay": "Write your essay before submitting",
