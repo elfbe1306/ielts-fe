@@ -55,7 +55,7 @@ export default function CoursesPage() {
                     <h1 className="font-serif font-bold text-2xl mb-1">
                         {t("list.title")}
                     </h1>
-                    <p className="text-muted text-sm">
+                    <p className="font-serif text-muted text-sm">
                         {t(isTeacher ? "list.subtitle.teacher" : "list.subtitle.student")}
                     </p>
                 </div>

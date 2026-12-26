@@ -583,5 +583,25 @@
                 "updateSuccess": "Cập nhật đề thành công"
             }
         }
+    },
+    "dashboard": {
+        "teacher": {
+            "title": "Tổng quan",
+            "subtitle": "Theo dõi hoạt động giảng dạy và tình hình lớp học của bạn.",
+            "stats": {
+                "pending": {
+                    "label": "Bài chờ chấm",
+                    "unit": "bài"
+                },
+                "courses": {
+                    "label": "Khoá học đang mở",
+                    "unit": "khoá"
+                },
+                "students": {
+                    "label": "Học viên",
+                    "unit": "người"
+                }
+            }
+        }
     }
 }

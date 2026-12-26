@@ -94,19 +94,19 @@ export default function WritingQuestionBankPage() {
                                 style={{ objectFit: "cover", borderRadius: 10, border: "1px solid var(--color-border)" }}
                             />
                         ) : (
-                            <div className="flex h-16 w-16 items-center justify-center rounded-[10px] border border-border bg-surface text-muted">
+                            <div className="font-serifflex h-16 w-16 items-center justify-center rounded-[10px] border border-border bg-surface text-muted">
                                 <AlignLeftIcon width={22} height={22} />
                             </div>
                         )}
                     </div>
 
                     <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-fg">{record.title}</p>
+                        <p className="font-serif truncate text-sm font-semibold text-fg">{record.title}</p>
                         <Tooltip
                             placement="topLeft"
                             title={<span className="whitespace-pre-line">{record.prompt}</span>}
                         >
-                            <p className="mt-0.5 truncate text-sm text-muted">{record.prompt}</p>
+                            <p className="font-serif mt-0.5 truncate text-sm text-muted">{record.prompt}</p>
                         </Tooltip>
                         <div className="mt-2 flex items-center gap-2">
                             <Tag color={TASK_TYPE_COLORS[record.taskType]} style={{ marginInlineEnd: 0, fontSize: 14 }}>
